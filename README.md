@@ -74,13 +74,15 @@ npm run dev         # 打开 http://127.0.0.1:5173
 - 独立教师账号注册 / 登录（`/teacher`，独立 Cookie 会话）；家庭版学生端导航不出现教师入口。
 - 创建课堂房间并生成 4 位房间码、自定义小组（2–6 个，可追加）、把学生昵称加入小组、开始 / 结束 / 重新开始课堂。
 - 按小组查看完成情况（勾选完成、移除学生、每组进度条与人次统计）；每 8 秒自动刷新；`GET /api/room/:code` 提供房间码公开只读信息，可用于教室大屏。
+- **学生自助加入（第三阶段）**：公开页面 `/join`（无需登录）输入 4 位房间码 → 填写昵称 → 选择小组 → 进入「我的挑战」页，可看到所在小组与组内进度并点击「我完成了」；教师端实时看到自助加入的学生（带「自助加入」标签）。同一房间内昵称唯一，重复输入同一昵称会回到原来的学生凭证；每房间最多 60 人，同 IP 有简单限流；已结束房间、或老师关闭「允许学生自助加入」开关后不能新加入。
+- 教师端房间页提供「允许学生自助加入」开关（默认开）和「加入码链接」（`/join?code=XXXX`）文本，方便投屏或发到班级群。
 - 只记录昵称与完成情况；进校课堂版去商业化、不向学生收费、无广告。
 
 ### 家长端
 
 - 注册 / 登录（scrypt 密码哈希 + HttpOnly Cookie 会话）、监护同意记录。
 - 多孩子档案的创建、编辑（昵称 / 年级 / 每日时长提醒）、切换、删除（级联清理）。
-- **真实统计报告**：完成关卡、首次作答题目数、首次正确率（只算每题第一次作答）、有效学习时长（90 秒空闲不计入，心跳累计）、复练次数、错题掌握数。
+- **真实统计报告**：完成关卡、首次作答题目数、首次正确率（只算每题第一次作答）、有效学习时长（90 秒空闲不计入，心跳累计）、复练次数、错题掌握数、提示词追问次数（统计作答 JSON 的 `__followups`）。
 - **AI 素养六力雷达** + 12 项框架指标覆盖情况 + 薄弱知识点 + 近 7 天学习节奏 + 徽章。
 - 报告按 本周 / 本月 / 全部 筛选；导出 CSV；打印报告；成长摘要（Mock 或真实模型，只发送脱敏统计）。
 - 数据导出（JSON）与删除孩子及关联数据。
@@ -113,10 +115,10 @@ Vesper Pod(启明舱)/
 │   ├── api.ts        fetch 封装与类型
 │   ├── components/   题型渲染器、原创 SVG 场景 / 图标 / 小芽、朗读按钮
 │   ├── lib/          状态上下文、语音朗读工具
-│   └── pages/        Login / Home / Map / Level / Wrong / Report / Workshop / Admin / Teacher
+│   └── pages/        Login / Home / Map / Level / Wrong / Report / Workshop / Admin / Teacher / Join
 ├── content/          六岛 JSON（36 关、144 题）与 meta.json（12 项指标）
 ├── scripts/          内容生成、开发模式、演示进度、截图、UI 冒烟
-├── tests/            engine / content / api 三组测试
+├── tests/            engine / content / api / speech / teacher / room-join 六组测试
 ├── docs/             截图、功能清单、优化说明、已知问题
 ├── server/data/      SQLite 数据文件（已 gitignore）
 ├── .env.example
@@ -137,7 +139,7 @@ Vesper Pod(启明舱)/
 | 9 种题型 | 10 种（新增 `sim_train` 分类器实验） | 已实现并测试校验 |
 | 图表 Recharts | 原生 SVG 雷达图 + CSS 柱状图 | 主动优化：减少依赖与包体 |
 | 端点清单 | 全部端点已实现（见 `server/src/routes.ts`） | 含额外的 `/api/sim/classifier`、`/api/projects/:id`、`/api/admin/reviews` |
-| 单元 / 集成 / E2E | 27 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟 | `npm test` 含 API 全流程集成测试 |
+| 单元 / 集成 / E2E | 42 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟 | `npm test` 含 API 全流程集成测试 |
 | AI Mock + OpenAI 兼容 | `server/src/ai.ts` | 真实模型需配置 `.env`（见下） |
 
 ### 启用真实模型（可选）
@@ -165,16 +167,17 @@ AI_MAX_RETRIES=1
 
 ```text
 $ npm test
-ℹ tests 37
-ℹ pass 37
+ℹ tests 42
+ℹ pass 42
 ℹ fail 0
 ```
 
 - `tests/engine.test.ts`：10 种题型评分、规则表准确率、星星规则、心跳上限。
 - `tests/content.test.ts`：36 关 / 144 题规模、四段式结构、答案与 payload 一致性、12 项指标全覆盖、不泄露答案标记。
-- `tests/api.test.ts`：真实启动服务进程 + 临时数据库，覆盖 验收 A/B/C/D/E/G/H 与级联删除。
+- `tests/api.test.ts`：真实启动服务进程 + 临时数据库，覆盖 验收 A/B/C/D/E/G/H 与级联删除；含提示词追问次数入报告（`D2`）。
 - `tests/speech.test.ts`：朗读可用性检测、中文语音选择、空文本与异常降级。
 - `tests/teacher.test.ts`：教师端注册、房间码、分组、添加学生、开始 / 结束、完成标记、房间码公开查询、跨教师隔离。
+- `tests/room-join.test.ts`：学生自助加入（房间码校验、昵称、分组、重名复用凭证）、学生「我完成了」与教师端统计、自助开关关闭 403、已结束房间不能加入 / 完成。
 
 浏览器冒烟（真实点击完成 `know-l1` 四步并结算）：
 
@@ -185,7 +188,7 @@ $ node scripts/ui-smoke.mjs
 结果：10/10 通过
 ```
 
-运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、手机端首页）。
+运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、手机端首页）。
 
 ---
 

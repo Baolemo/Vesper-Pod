@@ -109,6 +109,7 @@ export interface ReportData {
     retryCount: number;
     wrongTotal: number;
     wrongMastered: number;
+    promptFollowups: number;
   };
   radar: { key: string; name: string; scene: string; ability: string; color: string; score: number; attempted: number; completed: number }[];
   coverage: { covered: number; total: number; items: { code: string; dimension: string; name: string; covered: boolean }[] };

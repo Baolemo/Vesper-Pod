@@ -234,7 +234,8 @@ CREATE TABLE IF NOT EXISTS rooms (
   status TEXT NOT NULL DEFAULT 'waiting',
   created_at TEXT NOT NULL,
   started_at TEXT,
-  ended_at TEXT
+  ended_at TEXT,
+  allow_self_join INTEGER NOT NULL DEFAULT 1
 );
 CREATE TABLE IF NOT EXISTS room_groups (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -249,7 +250,9 @@ CREATE TABLE IF NOT EXISTS room_members (
   group_id INTEGER NOT NULL,
   nickname TEXT NOT NULL,
   completed INTEGER NOT NULL DEFAULT 0,
-  joined_at TEXT NOT NULL
+  joined_at TEXT NOT NULL,
+  student_token TEXT,
+  self_joined INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_attempts_child ON attempts (child_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_questions_level ON questions (level_id, seq);
@@ -261,7 +264,22 @@ export function getDb(): DatabaseSync {
   mkdirSync(dirname(path), { recursive: true });
   db = new DatabaseSync(path);
   db.exec(SCHEMA);
+  migrate(db);
   return db;
+}
+
+const COLUMN_MIGRATIONS: { table: string; column: string; ddl: string }[] = [
+  { table: "rooms", column: "allow_self_join", ddl: "allow_self_join INTEGER NOT NULL DEFAULT 1" },
+  { table: "room_members", column: "student_token", ddl: "student_token TEXT" },
+  { table: "room_members", column: "self_joined", ddl: "self_joined INTEGER NOT NULL DEFAULT 0" },
+];
+
+function migrate(d: DatabaseSync): void {
+  for (const m of COLUMN_MIGRATIONS) {
+    const cols = d.prepare(`PRAGMA table_info(${m.table})`).all() as { name: string }[];
+    if (!cols.some((c) => c.name === m.column)) d.exec(`ALTER TABLE ${m.table} ADD COLUMN ${m.ddl}`);
+  }
+  d.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_room_members_token ON room_members (student_token)`);
 }
 
 export function closeDb(): void {

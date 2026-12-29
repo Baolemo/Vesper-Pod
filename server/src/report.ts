@@ -58,6 +58,7 @@ interface AttemptRow {
   step: string;
   correct: number;
   created_at: string;
+  answer: string;
 }
 
 export function computeReport(childId: number, period: Period) {
@@ -69,7 +70,7 @@ export function computeReport(childId: number, period: Period) {
   const startIso = start ? start.toISOString() : "0000-01-01T00:00:00.000Z";
 
   const allAttempts = db
-    .prepare(`SELECT question_id, level_id, question_version, step, correct, created_at FROM attempts WHERE child_id = ? ORDER BY created_at ASC`)
+    .prepare(`SELECT question_id, level_id, question_version, step, correct, created_at, answer FROM attempts WHERE child_id = ? ORDER BY created_at ASC`)
     .all(childId) as unknown as AttemptRow[];
 
   const firstAttempts = new Map<string, AttemptRow>();
@@ -81,6 +82,15 @@ export function computeReport(childId: number, period: Period) {
   const questions = firstInPeriod.length;
   const correctFirst = firstInPeriod.filter((a) => a.correct === 1).length;
   const firstAccuracy = questions ? Math.round((correctFirst / questions) * 100) : 0;
+
+  // 提示词追问次数：统计周期内每次作答 JSON 中的 __followups 长度
+  let promptFollowups = 0;
+  for (const a of allAttempts) {
+    if (!inPeriod(a.created_at)) continue;
+    const parsed = parseJson<any>(a.answer, null);
+    const list = parsed && typeof parsed === "object" ? parsed.__followups : null;
+    if (Array.isArray(list)) promptFollowups += list.length;
+  }
 
   const levelsCompleted = (
     db.prepare(`SELECT COUNT(*) AS n FROM level_progress WHERE child_id = ? AND status = 'completed'`).get(childId) as { n: number }
@@ -203,6 +213,7 @@ export function computeReport(childId: number, period: Period) {
       retryCount: retryTotal,
       wrongTotal,
       wrongMastered,
+      promptFollowups,
     },
     radar,
     coverage,
@@ -224,6 +235,7 @@ export function reportToCsv(report: NonNullable<ReturnType<typeof computeReport>
   rows.push(["首次答对题目数", String(report.stats.correctFirst)]);
   rows.push(["首次正确率", `${report.stats.firstAccuracy}%`]);
   rows.push(["有效学习时长（分钟）", String(report.stats.minutes)]);
+  rows.push(["提示词追问次数", String(report.stats.promptFollowups)]);
   rows.push(["错题总数", String(report.stats.wrongTotal)]);
   rows.push(["已掌握错题", String(report.stats.wrongMastered)]);
   rows.push(["复练次数", String(report.stats.retryCount)]);

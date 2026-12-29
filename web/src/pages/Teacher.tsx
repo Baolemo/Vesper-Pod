@@ -7,13 +7,14 @@ interface Group {
   id: number;
   name: string;
   color: string;
-  members: { id: number; nickname: string; completed: boolean }[];
+  members: { id: number; nickname: string; completed: boolean; selfJoined?: boolean }[];
 }
 interface Room {
   id: number;
   code: string;
   name: string;
   status: "waiting" | "active" | "ended";
+  allowSelfJoin: boolean;
   createdAt: string;
   startedAt: string | null;
   endedAt: string | null;
@@ -260,6 +261,23 @@ function TeacherConsole({ teacher, onLogout }: { teacher: any; onLogout: () => v
                   </div>
                 </div>
 
+                <div className="room-join-box">
+                  <label className="join-toggle">
+                    <input
+                      type="checkbox"
+                      checked={selected.allowSelfJoin}
+                      onChange={(e) =>
+                        act(
+                          () => api<Room>(`/api/teacher/rooms/${selected.id}`, { method: "PATCH", body: { allowSelfJoin: e.target.checked } }),
+                          e.target.checked ? "已开启学生自助加入" : "已关闭学生自助加入",
+                        )
+                      }
+                    />
+                    <span>允许学生自助加入</span>
+                  </label>
+                  <code>{window.location.origin}/join?code={selected.code}</code>
+                </div>
+
                 <div className="add-member">
                   <input className="input input-sm" value={memberName} maxLength={12} placeholder="学生昵称（勿填真实姓名）" onChange={(e) => setMemberName(e.target.value)} aria-label="学生昵称" />
                   <select className="select input-sm" value={memberGroup} onChange={(e) => setMemberGroup(e.target.value === "" ? "" : Number(e.target.value))} aria-label="选择小组">
@@ -298,6 +316,7 @@ function TeacherConsole({ teacher, onLogout }: { teacher: any; onLogout: () => v
                                 {m.completed ? <CheckIcon size={12} /> : ""}
                               </button>
                               <span className="rg-name">{m.nickname}</span>
+                              {m.selfJoined && <span className="self-tag">自助加入</span>}
                               <button
                                 type="button"
                                 className="member-del"

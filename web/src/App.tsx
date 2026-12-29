@@ -12,6 +12,7 @@ import Report from "./pages/Report";
 import Workshop from "./pages/Workshop";
 import Admin from "./pages/Admin";
 import Teacher from "./pages/Teacher";
+import Join from "./pages/Join";
 
 const CHILD_KEY = "vesper.currentChild";
 
@@ -64,13 +65,15 @@ function Shell() {
     }
   }, []);
 
+  const standalone = location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") || location.pathname.startsWith("/join");
+
   useEffect(() => {
-    if (location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher")) {
+    if (standalone) {
       setReady(true);
       return;
     }
     void refresh();
-  }, [refresh, location.pathname]);
+  }, [refresh, standalone]);
 
   useEffect(() => {
     if (currentChildId) {
@@ -96,10 +99,11 @@ function Shell() {
 
   return (
     <AppCtx.Provider value={state}>
-      {location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") ? (
+      {standalone ? (
         <Routes>
           <Route path="/admin" element={<Admin />} />
           <Route path="/teacher" element={<Teacher />} />
+          <Route path="/join" element={<Join />} />
         </Routes>
       ) : !ready ? (
         <div className="boot">正在打开启明舱…</div>

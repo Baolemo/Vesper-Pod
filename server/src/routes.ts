@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { getDb, nowIso, parseJson, todayKey, tx } from "./db.ts";
 import {
   ADMIN_COOKIE,
@@ -101,6 +102,12 @@ function makeRoomCode(): string {
 }
 
 const GROUP_COLORS = ["#6C5BC9", "#3BBFA4", "#F0A94A", "#E88AA0", "#5B9BE6", "#8B7BD8"];
+const MAX_ROOM_MEMBERS = 60;
+
+function studentToken(): string {
+  return randomBytes(24).toString("hex");
+}
+
 function roomView(room: any) {
   const db = getDb();
   const groups = db.prepare(`SELECT * FROM room_groups WHERE room_id = ? ORDER BY sort, id`).all(room.id) as any[];
@@ -110,6 +117,7 @@ function roomView(room: any) {
     code: room.code,
     name: room.name,
     status: room.status,
+    allowSelfJoin: room.allow_self_join !== 0,
     createdAt: room.created_at,
     startedAt: room.started_at,
     endedAt: room.ended_at,
@@ -117,9 +125,52 @@ function roomView(room: any) {
       id: g.id,
       name: g.name,
       color: g.color,
-      members: members.filter((m) => m.group_id === g.id).map((m) => ({ id: m.id, nickname: m.nickname, completed: m.completed === 1 })),
+      members: members
+        .filter((m) => m.group_id === g.id)
+        .map((m) => ({ id: m.id, nickname: m.nickname, completed: m.completed === 1, selfJoined: m.self_joined === 1 })),
     })),
     totals: { members: members.length, completed: members.filter((m) => m.completed === 1).length },
+  };
+}
+
+function roomByCode(code: string) {
+  const room = getDb().prepare(`SELECT * FROM rooms WHERE code = ?`).get(code) as any;
+  if (!room) throw new HttpError(404, "ROOM_NOT_FOUND", "没有找到这个房间码，请检查一下是不是输错了");
+  return room;
+}
+
+function studentMember(room: any, token: string) {
+  const member = getDb().prepare(`SELECT * FROM room_members WHERE room_id = ? AND student_token = ?`).get(room.id, token) as any;
+  if (!member) throw new HttpError(401, "STUDENT_TOKEN_INVALID", "登录信息已失效，请重新输入房间码加入");
+  return member;
+}
+
+function studentMeView(room: any, member: any) {
+  const db = getDb();
+  const group = db.prepare(`SELECT id, name, color FROM room_groups WHERE id = ?`).get(member.group_id) as any;
+  const members = db.prepare(`SELECT id, nickname, completed FROM room_members WHERE room_id = ? AND group_id = ? ORDER BY id`).all(room.id, member.group_id) as any[];
+  const completed = members.filter((m) => m.completed === 1).length;
+  return {
+    room: { code: room.code, name: room.name, status: room.status },
+    me: { id: member.id, nickname: member.nickname, completed: member.completed === 1 },
+    group: {
+      id: member.group_id,
+      name: group?.name ?? "",
+      color: group?.color ?? GROUP_COLORS[0],
+      members: members.map((m) => ({ id: m.id, nickname: m.nickname, completed: m.completed === 1 })),
+      completed,
+      total: members.length,
+    },
+  };
+}
+
+function joinResult(room: any, member: any, existing: boolean) {
+  const group = getDb().prepare(`SELECT id, name FROM room_groups WHERE id = ?`).get(member.group_id) as any;
+  return {
+    studentToken: member.student_token,
+    existing,
+    member: { id: member.id, nickname: member.nickname, groupId: member.group_id, groupName: group?.name ?? "", completed: member.completed === 1 },
+    room: { code: room.code, name: room.name, status: room.status },
   };
 }
 
@@ -1057,6 +1108,14 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
       const owner = requireTeacher(req);
       return ok(roomView(ownedRoom(owner.id, Number(m[1]))));
     }
+    if (m && method === "PATCH") {
+      const owner = requireTeacher(req);
+      const room = ownedRoom(owner.id, Number(m[1]));
+      if (body?.allowSelfJoin !== undefined) {
+        db.prepare(`UPDATE rooms SET allow_self_join = ? WHERE id = ?`).run(body.allowSelfJoin ? 1 : 0, room.id);
+      }
+      return ok(roomView(db.prepare(`SELECT * FROM rooms WHERE id = ?`).get(room.id)));
+    }
     if (m && method === "DELETE") {
       const owner = requireTeacher(req);
       const room = ownedRoom(owner.id, Number(m[1]));
@@ -1129,7 +1188,65 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
       const room = db.prepare(`SELECT * FROM rooms WHERE code = ?`).get(m[1]) as any;
       if (!room) throw new HttpError(404, "ROOM_NOT_FOUND", "没有找到这个房间码");
       const view = roomView(room);
-      return ok({ name: view.name, code: view.code, status: view.status, groups: view.groups, totals: view.totals, teacher: undefined });
+      return ok({ name: view.name, code: view.code, status: view.status, allowSelfJoin: view.allowSelfJoin, groups: view.groups, totals: view.totals, teacher: undefined });
+    }
+
+    /* ---- 学生端：自助加入课堂 ---- */
+    m = path.match(/^\/api\/room\/([A-Z0-9]{4})\/join$/);
+    if (m && method === "POST") {
+      const room = roomByCode(m[1]);
+      if (!rateLimit(`room-join:${req.ip}`, 30, 60000)) throw new HttpError(429, "RATE_LIMITED", "操作太快了，请稍等一下再试");
+      if (room.status === "ended") throw new HttpError(400, "ROOM_ENDED", "这节课堂已经结束啦，谢谢你的参与");
+      const nickname = String(body?.nickname ?? "").trim().slice(0, 12);
+      if (!nickname) throw new HttpError(400, "BAD_NICKNAME", "请填写昵称（不要填真实姓名）");
+
+      const existing = db.prepare(`SELECT * FROM room_members WHERE room_id = ? AND nickname = ?`).get(room.id, nickname) as any;
+      if (existing) {
+        let token = existing.student_token as string | null;
+        if (!token) {
+          token = studentToken();
+          db.prepare(`UPDATE room_members SET student_token = ? WHERE id = ?`).run(token, existing.id);
+        }
+        return ok(joinResult(room, { ...existing, student_token: token }, true));
+      }
+
+      if (room.allow_self_join === 0) throw new HttpError(403, "SELF_JOIN_DISABLED", "老师暂时关闭了自助加入，请举手告诉老师");
+      const total = (db.prepare(`SELECT COUNT(*) AS n FROM room_members WHERE room_id = ?`).get(room.id) as { n: number }).n;
+      if (total >= MAX_ROOM_MEMBERS) throw new HttpError(400, "ROOM_FULL", "这个房间已经超过 60 人啦，请举手告诉老师");
+
+      let groupId: number;
+      if (body?.groupId === undefined || body?.groupId === null || body?.groupId === "") {
+        const first = db.prepare(`SELECT id FROM room_groups WHERE room_id = ? ORDER BY sort, id LIMIT 1`).get(room.id) as { id: number } | undefined;
+        if (!first) throw new HttpError(400, "NO_GROUP", "这个房间还没有分好小组，请稍后再试");
+        groupId = first.id;
+      } else {
+        groupId = Number(body.groupId);
+        const group = db.prepare(`SELECT id FROM room_groups WHERE id = ? AND room_id = ?`).get(groupId, room.id);
+        if (!group) throw new HttpError(400, "BAD_GROUP", "请选择这个房间里的一个小组");
+      }
+
+      const token = studentToken();
+      const res = db
+        .prepare(`INSERT INTO room_members (room_id, group_id, nickname, completed, joined_at, student_token, self_joined) VALUES (?, ?, ?, 0, ?, ?, 1)`)
+        .run(room.id, groupId, nickname, nowIso(), token);
+      const member = db.prepare(`SELECT * FROM room_members WHERE id = ?`).get(Number(res.lastInsertRowid)) as any;
+      return ok(joinResult(room, member, false), 201);
+    }
+
+    m = path.match(/^\/api\/room\/([A-Z0-9]{4})\/me$/);
+    if (m && method === "GET") {
+      const room = roomByCode(m[1]);
+      const member = studentMember(room, String(req.query.get("token") ?? "").trim());
+      return ok(studentMeView(room, member));
+    }
+
+    m = path.match(/^\/api\/room\/([A-Z0-9]{4})\/me\/complete$/);
+    if (m && method === "POST") {
+      const room = roomByCode(m[1]);
+      if (room.status === "ended") throw new HttpError(400, "ROOM_ENDED", "这节课堂已经结束啦，谢谢你的参与");
+      const member = studentMember(room, String(body?.token ?? req.query.get("token") ?? "").trim());
+      db.prepare(`UPDATE room_members SET completed = 1 WHERE id = ?`).run(member.id);
+      return ok(studentMeView(room, { ...member, completed: 1 }));
     }
 
     return fail(404, "NOT_FOUND", "接口不存在");

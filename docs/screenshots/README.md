@@ -14,6 +14,7 @@
 | 08b-level-followup.png | 对话岛提示词积木 + 多轮追问 |
 | 09-admin.png | 内容管理后台 |
 | 11-teacher.png | 教师端 · 课堂合作挑战 |
+| 12-join.png | 学生自助加入课堂 · 我的挑战（公开页 `/join`） |
 | 10-mobile-home.png | 手机端首页（390×844） |
 
 重新生成：启动服务后运行 `node scripts/screenshots.mjs`。

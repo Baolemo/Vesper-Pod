@@ -123,6 +123,7 @@ export default function Report() {
             <Stat label="首次作答题目" value={report.stats.questions} unit="题" delta={`首次答对 ${report.stats.correctFirst} 题`} />
             <Stat label="首次正确率" value={report.stats.firstAccuracy} unit="%" delta="只统计每道题的第一次作答" />
             <Stat label="有效学习时长" value={report.stats.minutes} unit="分钟" delta={`复练 ${report.stats.retryCount} 次 · 空闲不计时`} />
+            <Stat label="提示词追问" value={report.stats.promptFollowups} unit="次" delta="对话岛多轮追问互动次数" />
           </div>
 
           <div className="report-grid">

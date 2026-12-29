@@ -204,6 +204,35 @@ test("D 报告：统计与实际作答一致，导出 CSV 与数据导出可用"
   assert.equal(r2.json.data.stats.minutes, 3);
 });
 
+test("D2 成长报告：提示词追问次数从作答 JSON 的 __followups 统计", async () => {
+  const c = await parent.call("POST", "/api/children", { nickname: "追问测", grade: 3 });
+  assert.equal(c.status, 201);
+  const cid = c.json.data.id;
+
+  const a1 = await parent.call("POST", "/api/levels/know-l1/attempts", {
+    childId: cid,
+    questionId: "know-l1-observe",
+    answer: { value: "手电筒", __followups: ["能再说详细一点吗？", "可以举个例子吗？"] },
+    idempotencyKey: "fu-1",
+  });
+  assert.equal(a1.status, 200);
+  const a2 = await parent.call("POST", "/api/levels/know-l1/attempts", {
+    childId: cid,
+    questionId: "know-l1-predict",
+    answer: { value: "猫", __followups: ["为什么？"] },
+    idempotencyKey: "fu-2",
+  });
+  assert.equal(a2.status, 200);
+
+  const r = await parent.call("GET", `/api/children/${cid}/report?period=all`);
+  assert.equal(r.status, 200);
+  assert.equal(r.json.data.stats.promptFollowups, 3);
+
+  const csv = await parent.call("GET", `/api/children/${cid}/report/export?period=all`);
+  assert.ok(csv.text.includes("提示词追问次数"));
+  await parent.call("DELETE", `/api/children/${cid}`);
+});
+
 test("E 内容后台：生成候选题 → 机检 → 人工审核发布；草稿/下架不进学生端", async () => {
   assert.equal((await admin.call("GET", "/api/admin/questions")).status, 401);
   const login = await admin.call("POST", "/api/admin/login", { email: "admin@demo.local", password: "Admin1234!" });

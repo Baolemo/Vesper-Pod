@@ -139,6 +139,28 @@ await evaluate(`document.querySelector(".room-item")?.click()`);
 await sleep(400);
 await shot("11-teacher.png");
 
+// 学生自助加入课堂（公开页面，不需要家长登录）
+const joinCode = await evaluate(`(async () => {
+  const rooms = await (await fetch("/api/teacher/rooms")).json();
+  const active = rooms.data?.find((r) => r.status !== "ended");
+  if (active) return active.code;
+  const r = await (await fetch("/api/teacher/rooms",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"三年级 AI 素养合作课",groupCount:4})})).json();
+  const room = r.data;
+  await fetch("/api/teacher/rooms/" + room.id + "/members",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nickname:"小满",groupId:room.groups[0].id})});
+  await fetch("/api/teacher/rooms/" + room.id + "/start",{method:"POST"});
+  return room.code;
+})()`);
+const joinReady = await evaluate(`(async () => {
+  const code = ${JSON.stringify(joinCode)};
+  const j = await (await fetch("/api/room/" + code + "/join", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nickname:"小星"})})).json();
+  if (!j.ok) return false;
+  localStorage.setItem("vesper.join." + code, j.data.studentToken);
+  return true;
+})()`);
+console.log("join ready:", joinReady, joinCode);
+await goto("/join?code=" + joinCode, 1400);
+await shot("12-join.png");
+
 // 手机端
 await viewport(390, 844, true);
 await goto("/", 1600);
