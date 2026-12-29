@@ -106,6 +106,7 @@ export default function Login() {
             {busy ? "请稍候…" : mode === "login" ? "进入启明舱" : "注册并进入"}
           </button>
           {mode === "login" && <p className="muted small auth-hint">演示账号：parent@demo.local / Demo1234!</p>}
+          <p className="auth-admin-link"><Link className="play-entry" to="/play">先和小芽玩小游戏 →</Link></p>
           <p className="auth-admin-link">
             <Link to="/admin">内容管理员入口 →</Link>
           </p>

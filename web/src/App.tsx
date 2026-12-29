@@ -13,6 +13,7 @@ import Workshop from "./pages/Workshop";
 import Admin from "./pages/Admin";
 import Teacher from "./pages/Teacher";
 import Join from "./pages/Join";
+import Play from "./pages/Play";
 
 const CHILD_KEY = "vesper.currentChild";
 
@@ -65,7 +66,7 @@ function Shell() {
     }
   }, []);
 
-  const standalone = location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") || location.pathname.startsWith("/join");
+  const standalone = location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") || location.pathname.startsWith("/join") || location.pathname === "/play";
 
   useEffect(() => {
     if (standalone) {
@@ -104,6 +105,7 @@ function Shell() {
           <Route path="/admin" element={<Admin />} />
           <Route path="/teacher" element={<Teacher />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/play" element={<Play />} />
         </Routes>
       ) : !ready ? (
         <div className="boot">正在打开启明舱…</div>
@@ -162,6 +164,7 @@ function TopBar() {
             探索首页
           </NavLink>
           <NavLink to="/map">探险地图</NavLink>
+          <NavLink to="/play">小游戏</NavLink>
           <NavLink to="/workshop">创作工坊</NavLink>
           <NavLink to="/wrong">错题本</NavLink>
           <NavLink to="/report">成长档案</NavLink>

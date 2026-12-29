@@ -94,6 +94,7 @@ export default function Home() {
                 去探险地图 <ArrowIcon size={18} color="#3B2F6B" />
               </Link>
             )}
+            <Link className="hero-ghost" to="/play">玩一会儿小游戏</Link>
             <Link className="hero-ghost" to="/map">
               今日任务 · {nextLevel ? nextLevel.title : "选择一座岛"}
             </Link>
