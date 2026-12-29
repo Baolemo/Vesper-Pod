@@ -84,9 +84,34 @@ export function useChallengeRun(gameId: GameId) {
     [solved, attempts, gameId, childId],
   );
 
+  const markAllSolved = useCallback(
+    (stars: number, score: number) => {
+      const next: Record<string, LevelRecord> = {};
+      let changed = false;
+      for (let i = 0; i < CHALLENGE_LEVEL_COUNT; i++) {
+        next[String(i)] = solved[String(i)] ?? { stars, score, attempts: attempts + 1 };
+        if (!solved[String(i)]) changed = true;
+      }
+      if (!changed) return;
+      setSolved(next);
+      writeDraft(gameId, childId, { level: CHALLENGE_LEVEL_COUNT - 1, solved: next });
+      addChallengeBadge(gameId);
+      void reportRun(childId, {
+        gameId,
+        level: CHALLENGE_LEVEL_COUNT,
+        completed: true,
+        attempts: attempts + 1,
+        stars,
+        score,
+        insight: CHALLENGE_INSIGHTS[gameId],
+      });
+    },
+    [solved, attempts, gameId, childId],
+  );
+
   const isSolved = useCallback((i: number) => Boolean(solved[String(i)]), [solved]);
   const solvedFlags = [0, 1, 2].map((i) => Boolean(solved[String(i)]));
   const allSolved = solvedFlags.every(Boolean);
 
-  return { childId, level, setLevel, solved, solvedFlags, allSolved, attempts, countAttempt, markSolved, isSolved, loaded };
+  return { childId, level, setLevel, solved, solvedFlags, allSolved, attempts, countAttempt, markSolved, markAllSolved, isSolved, loaded };
 }
