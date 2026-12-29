@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "title": "启明舱 Vesper Pod · AI 素养示范课程",
+  "islands": [
+    {
+      "key": "know",
+      "name": "认识岛",
+      "scene": "智能启航港",
+      "tagline": "AI 是什么？它能做什么、不能做什么？",
+      "ability": "AI 认知力",
+      "color": "lav",
+      "icon": "compass"
+    },
+    {
+      "key": "data",
+      "name": "数据岛",
+      "scene": "数据果园",
+      "tagline": "给 AI 喂数据，看看数据怎样影响它",
+      "ability": "数据感知力",
+      "color": "mint",
+      "icon": "data"
+    },
+    {
+      "key": "train",
+      "name": "训练岛",
+      "scene": "训练场",
+      "tagline": "亲手训练小芽，发现它为什么会犯错",
+      "ability": "模型理解力",
+      "color": "peach",
+      "icon": "train"
+    },
+    {
+      "key": "talk",
+      "name": "对话岛",
+      "scene": "回声电台",
+      "tagline": "学会把话说清楚，让 AI 听懂你",
+      "ability": "人机协作力",
+      "color": "sky",
+      "icon": "chat"
+    },
+    {
+      "key": "detect",
+      "name": "辨别岛",
+      "scene": "真相灯塔",
+      "tagline": "AI 说的都是真的吗？练就火眼金睛",
+      "ability": "辨别判断力",
+      "color": "butter",
+      "icon": "detect"
+    },
+    {
+      "key": "create",
+      "name": "创造岛",
+      "scene": "创客工坊",
+      "tagline": "用 AI 帮自己创作，并诚实说明",
+      "ability": "创造责任力",
+      "color": "rose",
+      "icon": "create"
+    }
+  ],
+  "indicators": [
+    {
+      "code": "V1",
+      "dimension": "价值观",
+      "name": "以人为本",
+      "primary_req": "理解 AI 能提供帮助但不能替代人的思考、判断与选择；初步形成安全恰当使用意识"
+    },
+    {
+      "code": "V2",
+      "dimension": "价值观",
+      "name": "可持续发展",
+      "primary_req": "认识 AI 可能带来资源消耗、信息失真与机会不均，愿意节约与分享"
+    },
+    {
+      "code": "K3",
+      "dimension": "知识",
+      "name": "人工智能基本原理",
+      "primary_req": "了解语音识别、图像分类、内容生成；知道 AI 需要数据学习；在互动体验中认识其能力与边界"
+    },
+    {
+      "code": "K4",
+      "dimension": "知识",
+      "name": "人工智能与社会发展",
+      "primary_req": "了解 AI 在家庭、学校和社区的应用及隐私、资源等问题"
+    },
+    {
+      "code": "S5",
+      "dimension": "技能",
+      "name": "问题界定与拆解能力",
+      "primary_req": "能把日常简单问题转化为可以向 AI 提出的明确问题"
+    },
+    {
+      "code": "S6",
+      "dimension": "技能",
+      "name": "人机交互与引导能力",
+      "primary_req": "调整提问方式、补充关键信息或重新表达，获得更合适的结果"
+    },
+    {
+      "code": "S7",
+      "dimension": "技能",
+      "name": "内容甄别与评估能力",
+      "primary_req": "结合生活常识识别明显违背事实或常理之处，并做简单修改"
+    },
+    {
+      "code": "S8",
+      "dimension": "技能",
+      "name": "实践反思与优化能力",
+      "primary_req": "回顾任务过程，说明有效做法与可改进之处"
+    },
+    {
+      "code": "T9",
+      "dimension": "思维",
+      "name": "计算思维",
+      "primary_req": "把任务分解为步骤，理解顺序、条件、循环与输入—处理—输出"
+    },
+    {
+      "code": "T10",
+      "dimension": "思维",
+      "name": "系统思维",
+      "primary_req": "描述 AI 系统涉及的主要参与者、设备、数据和使用场景"
+    },
+    {
+      "code": "T11",
+      "dimension": "思维",
+      "name": "批判性思维",
+      "primary_req": "对生成内容保持审慎，借助常识或比较发现不合理处并说明理由"
+    },
+    {
+      "code": "T12",
+      "dimension": "思维",
+      "name": "创新发展思维",
+      "primary_req": "想象 AI 的新用途，通过创造与合作让技术服务现实需求"
+    }
+  ]
+}

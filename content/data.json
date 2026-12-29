@@ -1,0 +1,1089 @@
+{
+  "island": "data",
+  "levels": [
+    {
+      "id": "data-l1",
+      "islandKey": "data",
+      "seq": 1,
+      "title": "给水果贴标签",
+      "summary": "给数据贴上正确的标签，小芽才知道那是什么。",
+      "knowledgePoints": [
+        "data_definition",
+        "data_label"
+      ],
+      "indicators": [
+        "K3",
+        "T10"
+      ],
+      "minutes": 7,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "data-l1-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "data-l1-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "data-l1-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "data-l1-explain"
+        }
+      ]
+    },
+    {
+      "id": "data-l2",
+      "islandKey": "data",
+      "seq": 2,
+      "title": "数据大扫除",
+      "summary": "找出糊掉、贴错、重复的「脏数据」。",
+      "knowledgePoints": [
+        "data_quality"
+      ],
+      "indicators": [
+        "K3",
+        "V2"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "data-l2-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "data-l2-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "data-l2-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "data-l2-explain"
+        }
+      ]
+    },
+    {
+      "id": "data-l3",
+      "islandKey": "data",
+      "seq": 3,
+      "title": "一样多才公平",
+      "summary": "数据要均衡，小芽才不会偏向某一边。",
+      "knowledgePoints": [
+        "data_balance"
+      ],
+      "indicators": [
+        "K3",
+        "T9"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "data-l3-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "data-l3-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "data-l3-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "data-l3-explain"
+        }
+      ]
+    },
+    {
+      "id": "data-l4",
+      "islandKey": "data",
+      "seq": 4,
+      "title": "偏食的小芽",
+      "summary": "只见过一种数据，小芽会怎样？",
+      "knowledgePoints": [
+        "data_bias"
+      ],
+      "indicators": [
+        "V1",
+        "T11"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "data-l4-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "data-l4-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "data-l4-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "data-l4-explain"
+        }
+      ]
+    },
+    {
+      "id": "data-l5",
+      "islandKey": "data",
+      "seq": 5,
+      "title": "数据体检表",
+      "summary": "像医生一样，给数据集做一次体检。",
+      "knowledgePoints": [
+        "data_quality",
+        "data_bias"
+      ],
+      "indicators": [
+        "K3",
+        "T11"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "data-l5-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "data-l5-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "data-l5-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "data-l5-explain"
+        }
+      ]
+    },
+    {
+      "id": "data-l6",
+      "islandKey": "data",
+      "seq": 6,
+      "title": "果园丰收大挑战",
+      "summary": "数据问题都能解决，你已经是果园小专家了。",
+      "knowledgePoints": [
+        "review_data"
+      ],
+      "indicators": [
+        "K3",
+        "T9",
+        "S8"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "data-l6-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "data-l6-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "data-l6-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "data-l6-explain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "data-l1-observe",
+      "levelId": "data-l1",
+      "step": "observe",
+      "seq": 0,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把水果和它的样子配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "红红的、圆圆的"
+          },
+          {
+            "id": "l1",
+            "text": "黄黄的、弯弯的"
+          },
+          {
+            "id": "l2",
+            "text": "一串一串、紫色的"
+          },
+          {
+            "id": "l3",
+            "text": "毛茸茸、棕色的"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "香蕉"
+          },
+          {
+            "id": "r0",
+            "text": "苹果"
+          },
+          {
+            "id": "r3",
+            "text": "猕猴桃"
+          },
+          {
+            "id": "r2",
+            "text": "葡萄"
+          }
+        ]
+      },
+      "answer": {
+        "红红的、圆圆的": "苹果",
+        "黄黄的、弯弯的": "香蕉",
+        "一串一串、紫色的": "葡萄",
+        "毛茸茸、棕色的": "猕猴桃"
+      },
+      "explanation": "标签就像水果的名字牌，帮小芽认出每张照片是什么。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l1-predict",
+      "levelId": "data-l1",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "要让小芽认识苹果，最需要给它什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "很多张苹果的照片和「苹果」这个标签"
+          },
+          {
+            "id": "b",
+            "text": "一张苹果的贴纸"
+          },
+          {
+            "id": "c",
+            "text": "一个真的苹果"
+          }
+        ]
+      },
+      "answer": "很多张苹果的照片和「苹果」这个标签",
+      "explanation": "AI 需要很多带标签的例子，才能学会「苹果」的样子。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l1-try",
+      "levelId": "data-l1",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "给小动物贴上正确的标签。",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "橘猫"
+          },
+          {
+            "id": "it1",
+            "text": "金毛"
+          },
+          {
+            "id": "it2",
+            "text": "灰猫"
+          },
+          {
+            "id": "it3",
+            "text": "柴犬"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "猫"
+          },
+          {
+            "id": "c1",
+            "text": "狗"
+          }
+        ]
+      },
+      "answer": {
+        "橘猫": "猫",
+        "灰猫": "猫",
+        "金毛": "狗",
+        "柴犬": "狗"
+      },
+      "explanation": "贴对了标签，小芽才能分清猫和狗。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l1-explain",
+      "levelId": "data-l1",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "「标签」是做什么用的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "告诉小芽这张图是什么"
+          },
+          {
+            "id": "b",
+            "text": "把照片变漂亮"
+          },
+          {
+            "id": "c",
+            "text": "给照片打分"
+          }
+        ]
+      },
+      "answer": "告诉小芽这张图是什么",
+      "explanation": "标签就是给数据写的答案，小芽靠它知道自己该学什么。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l2-observe",
+      "levelId": "data-l2",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪一张是「脏数据」？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一张糊掉看不清的猫照片"
+          },
+          {
+            "id": "b",
+            "text": "一张清楚的猫照片"
+          },
+          {
+            "id": "c",
+            "text": "一张清楚的狗照片"
+          }
+        ]
+      },
+      "answer": "一张糊掉看不清的猫照片",
+      "explanation": "糊掉的照片看不清内容，会让小芽学得糊里糊涂。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l2-predict",
+      "levelId": "data-l2",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "脏数据会让小芽变成什么样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "学得糊里糊涂，容易认错"
+          },
+          {
+            "id": "b",
+            "text": "变得更聪明"
+          },
+          {
+            "id": "c",
+            "text": "不会受到影响"
+          }
+        ]
+      },
+      "answer": "学得糊里糊涂，容易认错",
+      "explanation": "数据脏了，学出来的本领也会出问题。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l2-try",
+      "levelId": "data-l2",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "哪些是干净数据，哪些是脏数据？",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "清晰的猫照片"
+          },
+          {
+            "id": "it1",
+            "text": "模糊的照片"
+          },
+          {
+            "id": "it2",
+            "text": "标签贴错的图"
+          },
+          {
+            "id": "it3",
+            "text": "重复的图片"
+          },
+          {
+            "id": "it4",
+            "text": "干净的狗照片"
+          },
+          {
+            "id": "it5",
+            "text": "拍歪的照片"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "干净数据"
+          },
+          {
+            "id": "c1",
+            "text": "脏数据"
+          }
+        ]
+      },
+      "answer": {
+        "清晰的猫照片": "干净数据",
+        "干净的狗照片": "干净数据",
+        "模糊的照片": "脏数据",
+        "标签贴错的图": "脏数据",
+        "重复的图片": "脏数据",
+        "拍歪的照片": "脏数据"
+      },
+      "explanation": "清楚、正确、不重复，才算干净数据。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l2-explain",
+      "levelId": "data-l2",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么要给数据「大扫除」？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "干净的数据能让小芽学得更准"
+          },
+          {
+            "id": "b",
+            "text": "为了让电脑变快"
+          },
+          {
+            "id": "c",
+            "text": "为了让照片更好看"
+          }
+        ]
+      },
+      "answer": "干净的数据能让小芽学得更准",
+      "explanation": "把脏数据挑出来，小芽才能学到正确的样子。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l3-observe",
+      "levelId": "data-l3",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "果园里有 6 张苹果图、2 张梨图，小芽更容易认识谁？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "苹果"
+          },
+          {
+            "id": "b",
+            "text": "梨"
+          },
+          {
+            "id": "c",
+            "text": "一样容易"
+          }
+        ]
+      },
+      "answer": "苹果",
+      "explanation": "看得多的那种，小芽更容易记住。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l3-predict",
+      "levelId": "data-l3",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "要让小芽也认识梨，最好的办法是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "再给梨多拍一些照片"
+          },
+          {
+            "id": "b",
+            "text": "把苹果的照片都删掉"
+          },
+          {
+            "id": "c",
+            "text": "给它看更多的苹果"
+          }
+        ]
+      },
+      "answer": "再给梨多拍一些照片",
+      "explanation": "让两种水果的照片数量差不多，小芽才会都认识。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l3-try",
+      "levelId": "data-l3",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "苹果图和梨图一样多，各有 6 张，一共是 ___ 张照片。",
+      "payload": {
+        "parts": [
+          "苹果图和梨图一样多，各有 6 张，一共是 ",
+          " 张照片。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "12",
+              "8",
+              "6"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "12"
+      ],
+      "explanation": "6 + 6 = 12，数据均衡就是每种都差不多多。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l3-explain",
+      "levelId": "data-l3",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "数据为什么要均衡？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不然小芽会偏向看得多的那种"
+          },
+          {
+            "id": "b",
+            "text": "因为照片会占地方"
+          },
+          {
+            "id": "c",
+            "text": "因为数字要好看"
+          }
+        ]
+      },
+      "answer": "不然小芽会偏向看得多的那种",
+      "explanation": "数量差太多，小芽就会「偏食」。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l4-observe",
+      "levelId": "data-l4",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽只看过红苹果的照片。给它一张青苹果，它会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "可能认不出来"
+          },
+          {
+            "id": "b",
+            "text": "一定认得很准"
+          },
+          {
+            "id": "c",
+            "text": "会把它变成红色"
+          }
+        ]
+      },
+      "answer": "可能认不出来",
+      "explanation": "它以为苹果都是红的，没见过青苹果就认不出来了。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l4-predict",
+      "levelId": "data-l4",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "只看过一种数据，小芽会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "只认得那一种，别的不认识"
+          },
+          {
+            "id": "b",
+            "text": "什么都能认"
+          },
+          {
+            "id": "c",
+            "text": "更聪明"
+          }
+        ]
+      },
+      "answer": "只认得那一种，别的不认识",
+      "explanation": "数据太单一，小芽的本领就只覆盖那一种情况。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l4-try",
+      "levelId": "data-l4",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把「偏食的小芽」的故事排好顺序。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "小芽以为苹果都是红的"
+          },
+          {
+            "id": "i2",
+            "text": "看到青苹果就不认识了"
+          },
+          {
+            "id": "i0",
+            "text": "只喂红苹果的照片"
+          },
+          {
+            "id": "i3",
+            "text": "给它补上青苹果的照片"
+          }
+        ]
+      },
+      "answer": [
+        "只喂红苹果的照片",
+        "小芽以为苹果都是红的",
+        "看到青苹果就不认识了",
+        "给它补上青苹果的照片"
+      ],
+      "explanation": "数据不全面，小芽就会形成偏见；补上缺少的数据，就能改正。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l4-explain",
+      "levelId": "data-l4",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "「数据偏见」是怎么来的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "数据不全面，缺了某些情况"
+          },
+          {
+            "id": "b",
+            "text": "小芽太懒了"
+          },
+          {
+            "id": "c",
+            "text": "照片拍得太多了"
+          }
+        ]
+      },
+      "answer": "数据不全面，缺了某些情况",
+      "explanation": "偏见不是小芽故意的，而是给它的数据不够全面。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l5-observe",
+      "levelId": "data-l5",
+      "step": "observe",
+      "seq": 0,
+      "type": "hotspot",
+      "difficulty": 1,
+      "prompt": "在数据体检表里找出 3 个有问题的样本，点出来吧！",
+      "payload": {
+        "scene": "data-check",
+        "spots": [
+          {
+            "id": "rotten",
+            "x": 18,
+            "y": 58,
+            "label": "烂掉的苹果"
+          },
+          {
+            "id": "mislabel",
+            "x": 52,
+            "y": 68,
+            "label": "标签贴错的图"
+          },
+          {
+            "id": "blurry",
+            "x": 81,
+            "y": 56,
+            "label": "模糊的图"
+          }
+        ]
+      },
+      "answer": [
+        "rotten",
+        "mislabel",
+        "blurry"
+      ],
+      "explanation": "烂的、贴错标签的、模糊的，都是需要处理的问题数据。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l5-predict",
+      "levelId": "data-l5",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "发现有问题数据，应该怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "把它挑出来，修改或删掉"
+          },
+          {
+            "id": "b",
+            "text": "假装没看见"
+          },
+          {
+            "id": "c",
+            "text": "再复制几张"
+          }
+        ]
+      },
+      "answer": "把它挑出来，修改或删掉",
+      "explanation": "问题数据留在里面，小芽就会学错。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l5-try",
+      "levelId": "data-l5",
+      "step": "try",
+      "seq": 2,
+      "type": "multi_select",
+      "difficulty": 1,
+      "prompt": "哪些是「好数据」的标准？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "照片清晰看得清"
+          },
+          {
+            "id": "b",
+            "text": "标签贴得正确"
+          },
+          {
+            "id": "c",
+            "text": "各种情况都有一些"
+          },
+          {
+            "id": "d",
+            "text": "同一张照片重复很多次"
+          }
+        ]
+      },
+      "answer": [
+        "照片清晰看得清",
+        "标签贴得正确",
+        "各种情况都有一些"
+      ],
+      "explanation": "清晰、正确、多样，才是好数据；重复也算问题。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l5-explain",
+      "levelId": "data-l5",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "数据体检多久做一次比较好？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "每次收集数据时都检查一下"
+          },
+          {
+            "id": "b",
+            "text": "永远不用检查"
+          },
+          {
+            "id": "c",
+            "text": "等小芽出错再说"
+          }
+        ]
+      },
+      "answer": "每次收集数据时都检查一下",
+      "explanation": "从一开始就检查，比出错后再补救更省力。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l6-observe",
+      "levelId": "data-l6",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "要给小芽认识三种水果，每种拍多少张才不容易偏食？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "每种差不多一样多"
+          },
+          {
+            "id": "b",
+            "text": "只拍最喜欢的一种"
+          },
+          {
+            "id": "c",
+            "text": "随便拍，越多越好"
+          }
+        ]
+      },
+      "answer": "每种差不多一样多",
+      "explanation": "数量均衡，小芽才会把三种水果都认好。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l6-predict",
+      "levelId": "data-l6",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "数据是不是越多越好？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "要又多又准确多样"
+          },
+          {
+            "id": "b",
+            "text": "越多越好，不用管质量"
+          },
+          {
+            "id": "c",
+            "text": "越少越好"
+          }
+        ]
+      },
+      "answer": "要又多又准确多样",
+      "explanation": "多而准确多样才有用，脏数据再多也帮不上忙。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l6-try",
+      "levelId": "data-l6",
+      "step": "try",
+      "seq": 2,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把数据问题和解决办法配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "照片太模糊"
+          },
+          {
+            "id": "l1",
+            "text": "标签贴错"
+          },
+          {
+            "id": "l2",
+            "text": "梨的照片太少"
+          },
+          {
+            "id": "l3",
+            "text": "有重复照片"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "和老师一起核对"
+          },
+          {
+            "id": "r0",
+            "text": "重新拍一张清楚的"
+          },
+          {
+            "id": "r3",
+            "text": "删掉重复的"
+          },
+          {
+            "id": "r2",
+            "text": "特意多拍几张梨"
+          }
+        ]
+      },
+      "answer": {
+        "照片太模糊": "重新拍一张清楚的",
+        "标签贴错": "和老师一起核对",
+        "梨的照片太少": "特意多拍几张梨",
+        "有重复照片": "删掉重复的"
+      },
+      "explanation": "找到问题，用对办法，数据就会越来越好。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "data-l6-explain",
+      "levelId": "data-l6",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "这个单元你最大的发现是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "数据越好，AI 学得越好"
+          },
+          {
+            "id": "b",
+            "text": "AI 不用学就会"
+          },
+          {
+            "id": "c",
+            "text": "数据越多越乱"
+          }
+        ]
+      },
+      "answer": "数据越好，AI 学得越好",
+      "explanation": "数据是 AI 的粮食，质量决定它学得好不好。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    }
+  ]
+}

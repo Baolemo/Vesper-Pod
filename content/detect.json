@@ -1,0 +1,1081 @@
+{
+  "island": "detect",
+  "levels": [
+    {
+      "id": "detect-l1",
+      "islandKey": "detect",
+      "seq": 1,
+      "title": "真假大侦探：哪张照片是 AI 画的",
+      "summary": "找出 AI 生成图片的常见破绽。",
+      "knowledgePoints": [
+        "ai_image_clues"
+      ],
+      "indicators": [
+        "S7",
+        "T11"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "detect-l1-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "detect-l1-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "detect-l1-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "detect-l1-explain"
+        }
+      ]
+    },
+    {
+      "id": "detect-l2",
+      "islandKey": "detect",
+      "seq": 2,
+      "title": "文字侦探：一本正经的错话",
+      "summary": "AI 也会编出看起来很真的错话。",
+      "knowledgePoints": [
+        "ai_hallucination"
+      ],
+      "indicators": [
+        "S7",
+        "T11"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "detect-l2-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "detect-l2-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "detect-l2-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "detect-l2-explain"
+        }
+      ]
+    },
+    {
+      "id": "detect-l3",
+      "islandKey": "detect",
+      "seq": 3,
+      "title": "声音侦探：这真的是妈妈的声音吗",
+      "summary": "声音也能被模仿，听到熟人声音也要核实。",
+      "knowledgePoints": [
+        "deepfake"
+      ],
+      "indicators": [
+        "S7",
+        "V1"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "detect-l3-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "detect-l3-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "detect-l3-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "detect-l3-explain"
+        }
+      ]
+    },
+    {
+      "id": "detect-l4",
+      "islandKey": "detect",
+      "seq": 4,
+      "title": "隐私盾牌：不能告诉 AI 的三件事",
+      "summary": "保护好自己的个人信息。",
+      "knowledgePoints": [
+        "privacy"
+      ],
+      "indicators": [
+        "V1",
+        "V2"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "detect-l4-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "detect-l4-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "detect-l4-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "detect-l4-explain"
+        }
+      ]
+    },
+    {
+      "id": "detect-l5",
+      "islandKey": "detect",
+      "seq": 5,
+      "title": "三个问题：信不信，先查证",
+      "summary": "用三个问题，核实一条消息。",
+      "knowledgePoints": [
+        "verification"
+      ],
+      "indicators": [
+        "S7",
+        "T11"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "detect-l5-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "detect-l5-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "detect-l5-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "detect-l5-explain"
+        }
+      ]
+    },
+    {
+      "id": "detect-l6",
+      "islandKey": "detect",
+      "seq": 6,
+      "title": "真相灯塔大挑战",
+      "summary": "把辨别本领都用上，成为真相小卫士。",
+      "knowledgePoints": [
+        "review_detect"
+      ],
+      "indicators": [
+        "S7",
+        "T11",
+        "V1"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "detect-l6-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "detect-l6-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "detect-l6-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "detect-l6-explain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "detect-l1-observe",
+      "levelId": "detect-l1",
+      "step": "observe",
+      "seq": 0,
+      "type": "hotspot",
+      "difficulty": 1,
+      "prompt": "照片 B 是 AI 画的，找出 3 处破绽，点一点吧！",
+      "payload": {
+        "scene": "cat-photo",
+        "spots": [
+          {
+            "id": "paw",
+            "x": 46,
+            "y": 82,
+            "label": "多出来的脚趾"
+          },
+          {
+            "id": "ear",
+            "x": 52,
+            "y": 26,
+            "label": "奇怪的耳朵"
+          },
+          {
+            "id": "poster",
+            "x": 86,
+            "y": 16,
+            "label": "看不懂的文字"
+          }
+        ]
+      },
+      "answer": [
+        "paw",
+        "ear",
+        "poster"
+      ],
+      "explanation": "多出来的脚趾、第三只耳朵、乱码的文字，都是 AI 图片常见的破绽。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l1-predict",
+      "levelId": "detect-l1",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "一张照片看着很像真的，就一定是真的吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不一定，AI 也能画得很像"
+          },
+          {
+            "id": "b",
+            "text": "一定是真的"
+          },
+          {
+            "id": "c",
+            "text": "一定是假的"
+          }
+        ]
+      },
+      "answer": "不一定，AI 也能画得很像",
+      "explanation": "AI 很会「画得像」，但细节常常对不上，要多看几眼。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l1-try",
+      "levelId": "detect-l1",
+      "step": "try",
+      "seq": 2,
+      "type": "multi_select",
+      "difficulty": 1,
+      "prompt": "哪些是 AI 图片常见的破绽？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "手指脚趾的数量不对"
+          },
+          {
+            "id": "b",
+            "text": "文字写着看不懂的乱码"
+          },
+          {
+            "id": "c",
+            "text": "耳朵多了一只"
+          },
+          {
+            "id": "d",
+            "text": "光线和影子对不上"
+          },
+          {
+            "id": "e",
+            "text": "照片太清楚"
+          }
+        ]
+      },
+      "answer": [
+        "手指脚趾的数量不对",
+        "文字写着看不懂的乱码",
+        "耳朵多了一只",
+        "光线和影子对不上"
+      ],
+      "explanation": "细节不自然，是 AI 图片最容易露馅的地方。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l1-explain",
+      "levelId": "detect-l1",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "发现一张可疑的图片，你会怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "先别急着转发，多找找证据"
+          },
+          {
+            "id": "b",
+            "text": "马上发给同学"
+          },
+          {
+            "id": "c",
+            "text": "当成真的"
+          }
+        ]
+      },
+      "answer": "先别急着转发，多找找证据",
+      "explanation": "转发之前先核实，是负责任的网上行为。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l2-observe",
+      "levelId": "detect-l2",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽说：「长城是月球上唯一能看见的人造建筑。」这句话对吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不对，这是常见的错误说法"
+          },
+          {
+            "id": "b",
+            "text": "对，书上写着"
+          },
+          {
+            "id": "c",
+            "text": "不确定，反正很厉害"
+          }
+        ]
+      },
+      "answer": "不对，这是常见的错误说法",
+      "explanation": "从月球上用眼睛看不到长城，这是流传很广的错误说法。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l2-predict",
+      "levelId": "detect-l2",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "AI 说话时一本正经，就一定是真的吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不一定，AI 会编出看起来很像真的错话"
+          },
+          {
+            "id": "b",
+            "text": "一定是真的"
+          },
+          {
+            "id": "c",
+            "text": "一定都是假的"
+          }
+        ]
+      },
+      "answer": "不一定，AI 会编出看起来很像真的错话",
+      "explanation": "AI 并不「知道」真假，它只是把话说得顺，所以必须核实。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l2-try",
+      "levelId": "detect-l2",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "把下面这些说法分一分类。",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "月亮绕着地球转"
+          },
+          {
+            "id": "it1",
+            "text": "水烧到 100 摄氏度会开"
+          },
+          {
+            "id": "it2",
+            "text": "企鹅会飞"
+          },
+          {
+            "id": "it3",
+            "text": "长城从月球上能看到"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "是真的"
+          },
+          {
+            "id": "c1",
+            "text": "是假的"
+          }
+        ]
+      },
+      "answer": {
+        "月亮绕着地球转": "是真的",
+        "水烧到 100 摄氏度会开": "是真的",
+        "企鹅会飞": "是假的",
+        "长城从月球上能看到": "是假的"
+      },
+      "explanation": "用生活常识和知识就能判断出明显的错话。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l2-explain",
+      "levelId": "detect-l2",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "遇到 AI 说的奇怪知识，应该怎么办？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "查字典、问老师，或者上网查一查"
+          },
+          {
+            "id": "b",
+            "text": "直接相信"
+          },
+          {
+            "id": "c",
+            "text": "抄下来交作业"
+          }
+        ]
+      },
+      "answer": "查字典、问老师，或者上网查一查",
+      "explanation": "多查证一次，就离真相更近一步。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l3-observe",
+      "levelId": "detect-l3",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "电话里听到「妈妈」的声音让你马上转账，你应该怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "先挂掉，打妈妈平时的号码确认"
+          },
+          {
+            "id": "b",
+            "text": "马上转账"
+          },
+          {
+            "id": "c",
+            "text": "跟她多聊一会儿就转"
+          }
+        ]
+      },
+      "answer": "先挂掉，打妈妈平时的号码确认",
+      "explanation": "声音可以被 AI 模仿，遇到要钱、要密码的，一定要先核实。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l3-predict",
+      "levelId": "detect-l3",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "AI 能模仿别人的声音吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "能，所以听到声音也要核实"
+          },
+          {
+            "id": "b",
+            "text": "不能"
+          },
+          {
+            "id": "c",
+            "text": "只能模仿动物的"
+          }
+        ]
+      },
+      "answer": "能，所以听到声音也要核实",
+      "explanation": "技术可以把声音模仿得很像，所以核实更重要。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l3-try",
+      "levelId": "detect-l3",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把核实声音的步骤排好顺序。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "用自己知道的号码打回去"
+          },
+          {
+            "id": "i2",
+            "text": "问一件只有你们知道的事"
+          },
+          {
+            "id": "i0",
+            "text": "先挂断电话"
+          },
+          {
+            "id": "i3",
+            "text": "确认之后再决定"
+          }
+        ]
+      },
+      "answer": [
+        "先挂断电话",
+        "用自己知道的号码打回去",
+        "问一件只有你们知道的事",
+        "确认之后再决定"
+      ],
+      "explanation": "遇到可疑的电话，按这个顺序做最安全。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l3-explain",
+      "levelId": "detect-l3",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "声音侦探最重要的原则是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "先核实，再相信"
+          },
+          {
+            "id": "b",
+            "text": "听到就是真的"
+          },
+          {
+            "id": "c",
+            "text": "声音像就是本人"
+          }
+        ]
+      },
+      "answer": "先核实，再相信",
+      "explanation": "再像的声音也可能是假的，核实永远是第一步。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l4-observe",
+      "levelId": "detect-l4",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪句话可以对 AI 说？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我想做一个关于月亮的故事"
+          },
+          {
+            "id": "b",
+            "text": "我家住在太阳路 8 号"
+          },
+          {
+            "id": "c",
+            "text": "妈妈的手机号是……"
+          }
+        ]
+      },
+      "answer": "我想做一个关于月亮的故事",
+      "explanation": "兴趣爱好可以做话题，住址和手机号不能随便说。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l4-predict",
+      "levelId": "detect-l4",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "把家庭住址告诉 AI，会有什么风险？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "可能会泄露给不该知道的人"
+          },
+          {
+            "id": "b",
+            "text": "会让 AI 更聪明"
+          },
+          {
+            "id": "c",
+            "text": "一点风险也没有"
+          }
+        ]
+      },
+      "answer": "可能会泄露给不该知道的人",
+      "explanation": "个人信息一旦泄露，可能被用来做坏事。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l4-try",
+      "levelId": "detect-l4",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "哪些信息可以说，哪些绝对不能说？",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "我的昵称"
+          },
+          {
+            "id": "it1",
+            "text": "家庭住址"
+          },
+          {
+            "id": "it2",
+            "text": "学校名称"
+          },
+          {
+            "id": "it3",
+            "text": "喜欢的颜色"
+          },
+          {
+            "id": "it4",
+            "text": "妈妈的手机号"
+          },
+          {
+            "id": "it5",
+            "text": "账号密码"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "可以说"
+          },
+          {
+            "id": "c1",
+            "text": "不能说"
+          }
+        ]
+      },
+      "answer": {
+        "我的昵称": "可以说",
+        "喜欢的颜色": "可以说",
+        "家庭住址": "不能说",
+        "学校名称": "不能说",
+        "妈妈的手机号": "不能说",
+        "账号密码": "不能说"
+      },
+      "explanation": "住址、学校、手机号、密码都是要保护的隐私。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l4-explain",
+      "levelId": "detect-l4",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "保护隐私是谁的责任？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我自己和爸爸妈妈一起"
+          },
+          {
+            "id": "b",
+            "text": "只有老师"
+          },
+          {
+            "id": "c",
+            "text": "AI 自己"
+          }
+        ]
+      },
+      "answer": "我自己和爸爸妈妈一起",
+      "explanation": "保护隐私是每个人的事，遇到拿不准的，先问爸爸妈妈。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l5-observe",
+      "levelId": "detect-l5",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "网上看到一条消息，第一步应该做什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "先看看是谁发的、有没有来源"
+          },
+          {
+            "id": "b",
+            "text": "马上转发给朋友"
+          },
+          {
+            "id": "c",
+            "text": "相信它"
+          }
+        ]
+      },
+      "answer": "先看看是谁发的、有没有来源",
+      "explanation": "来源不清的消息，要先打个问号。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l5-predict",
+      "levelId": "detect-l5",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "一条消息说「明天会下糖果雨」，你会怎么想？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "先怀疑，这违背常识"
+          },
+          {
+            "id": "b",
+            "text": "马上准备好袋子接着"
+          },
+          {
+            "id": "c",
+            "text": "发到班级群里"
+          }
+        ]
+      },
+      "answer": "先怀疑，这违背常识",
+      "explanation": "违背常识的消息，多半有问题。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l5-try",
+      "levelId": "detect-l5",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把核实一条消息的顺序排好。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "有没有证据"
+          },
+          {
+            "id": "i2",
+            "text": "别的网站怎么说"
+          },
+          {
+            "id": "i0",
+            "text": "这条消息是谁说的"
+          },
+          {
+            "id": "i3",
+            "text": "再决定信不信"
+          }
+        ]
+      },
+      "answer": [
+        "这条消息是谁说的",
+        "有没有证据",
+        "别的网站怎么说",
+        "再决定信不信"
+      ],
+      "explanation": "来源、证据、旁证，一步步核实。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l5-explain",
+      "levelId": "detect-l5",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "核实消息的「三个问题」是哪三个？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "来源是谁？细节对吗？别处能找到吗？"
+          },
+          {
+            "id": "b",
+            "text": "好看吗？热闹吗？朋友转了吗？"
+          },
+          {
+            "id": "c",
+            "text": "谁说的？谁转的？谁点赞了？"
+          }
+        ]
+      },
+      "answer": "来源是谁？细节对吗？别处能找到吗？",
+      "explanation": "记住这三个问题，就能挡掉很多假消息。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l6-observe",
+      "levelId": "detect-l6",
+      "step": "observe",
+      "seq": 0,
+      "type": "multi_select",
+      "difficulty": 1,
+      "prompt": "遇到 AI 生成的内容，哪些做法是对的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "看看是谁说的、有没有来源"
+          },
+          {
+            "id": "b",
+            "text": "用常识判断是否合理"
+          },
+          {
+            "id": "c",
+            "text": "找别的资料核对一下"
+          },
+          {
+            "id": "d",
+            "text": "看着很真就直接相信"
+          }
+        ]
+      },
+      "answer": [
+        "看看是谁说的、有没有来源",
+        "用常识判断是否合理",
+        "找别的资料核对一下"
+      ],
+      "explanation": "核实三部曲：看来源、用常识、找旁证。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l6-predict",
+      "levelId": "detect-l6",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪一条更像是 AI 编出来的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "听起来很顺，但查不到任何来源的故事"
+          },
+          {
+            "id": "b",
+            "text": "新闻里报道过的真实事件"
+          },
+          {
+            "id": "c",
+            "text": "课本上写着的知识"
+          }
+        ]
+      },
+      "answer": "听起来很顺，但查不到任何来源的故事",
+      "explanation": "来源查不到、又很「顺」的内容，最需要小心。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l6-try",
+      "levelId": "detect-l6",
+      "step": "try",
+      "seq": 2,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把可疑情况和核实办法配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "图片很奇怪"
+          },
+          {
+            "id": "l1",
+            "text": "文字很夸张"
+          },
+          {
+            "id": "l2",
+            "text": "声音像熟人"
+          },
+          {
+            "id": "l3",
+            "text": "有人要隐私"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "搜索原始出处"
+          },
+          {
+            "id": "r0",
+            "text": "放大看细节"
+          },
+          {
+            "id": "r3",
+            "text": "马上停下来，告诉家长"
+          },
+          {
+            "id": "r2",
+            "text": "用熟悉的号码回拨"
+          }
+        ]
+      },
+      "answer": {
+        "图片很奇怪": "放大看细节",
+        "文字很夸张": "搜索原始出处",
+        "声音像熟人": "用熟悉的号码回拨",
+        "有人要隐私": "马上停下来，告诉家长"
+      },
+      "explanation": "不同的问题，用不同的办法核实。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "detect-l6-explain",
+      "levelId": "detect-l6",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "学完这一岛，你想对自己说什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "先想再信，先查再转"
+          },
+          {
+            "id": "b",
+            "text": "看到就信"
+          },
+          {
+            "id": "c",
+            "text": "大家都转我就转"
+          }
+        ]
+      },
+      "answer": "先想再信，先查再转",
+      "explanation": "这就是真相小卫士的口诀。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    }
+  ]
+}

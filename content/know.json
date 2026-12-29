@@ -1,0 +1,1113 @@
+{
+  "island": "know",
+  "levels": [
+    {
+      "id": "know-l1",
+      "islandKey": "know",
+      "seq": 1,
+      "title": "身边的 AI 大搜寻",
+      "summary": "在生活里找一找，哪些东西用到了人工智能。",
+      "knowledgePoints": [
+        "ai_everyday",
+        "ai_definition"
+      ],
+      "indicators": [
+        "K4",
+        "K3"
+      ],
+      "minutes": 7,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "know-l1-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "know-l1-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "know-l1-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "know-l1-explain"
+        }
+      ]
+    },
+    {
+      "id": "know-l2",
+      "islandKey": "know",
+      "seq": 2,
+      "title": "会听会看会说话",
+      "summary": "认识语音识别、图像分类和内容生成三种常见本领。",
+      "knowledgePoints": [
+        "ai_capability"
+      ],
+      "indicators": [
+        "K3"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "know-l2-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "know-l2-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "know-l2-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "know-l2-explain"
+        }
+      ]
+    },
+    {
+      "id": "know-l3",
+      "islandKey": "know",
+      "seq": 3,
+      "title": "AI 能做什么，不能做什么",
+      "summary": "知道 AI 有本事，也有做不到和不该替我们决定的事。",
+      "knowledgePoints": [
+        "ai_boundary",
+        "human_agency"
+      ],
+      "indicators": [
+        "V1",
+        "T11"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "know-l3-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "know-l3-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "know-l3-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "know-l3-explain"
+        }
+      ]
+    },
+    {
+      "id": "know-l4",
+      "islandKey": "know",
+      "seq": 4,
+      "title": "人机大 PK",
+      "summary": "比一比，AI 和人的本领各有什么不同。",
+      "knowledgePoints": [
+        "human_agency",
+        "ai_capability"
+      ],
+      "indicators": [
+        "V1",
+        "T11"
+      ],
+      "minutes": 7,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "know-l4-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "know-l4-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "know-l4-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "know-l4-explain"
+        }
+      ]
+    },
+    {
+      "id": "know-l5",
+      "islandKey": "know",
+      "seq": 5,
+      "title": "AI 的一天",
+      "summary": "从早到晚，找一找 AI 帮我们做的事，也想一想它带来的问题。",
+      "knowledgePoints": [
+        "ai_society"
+      ],
+      "indicators": [
+        "K4",
+        "V2"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "know-l5-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "know-l5-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "know-l5-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "know-l5-explain"
+        }
+      ]
+    },
+    {
+      "id": "know-l6",
+      "islandKey": "know",
+      "seq": 6,
+      "title": "智能灯塔大挑战",
+      "summary": "把这一岛学到的本领用起来。",
+      "knowledgePoints": [
+        "review_know"
+      ],
+      "indicators": [
+        "K3",
+        "K4",
+        "T10"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "know-l6-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "know-l6-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "know-l6-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "know-l6-explain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "know-l1-observe",
+      "levelId": "know-l1",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪一样最可能用到了人工智能？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "手电筒"
+          },
+          {
+            "id": "b",
+            "text": "会聊天的智能音箱"
+          },
+          {
+            "id": "c",
+            "text": "铅笔"
+          },
+          {
+            "id": "d",
+            "text": "雨伞"
+          }
+        ]
+      },
+      "answer": "会聊天的智能音箱",
+      "explanation": "智能音箱能听懂你说的话、还能回答问题，这用到了语音识别和内容生成。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l1-predict",
+      "levelId": "know-l1",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "你猜：小芽要认识一只猫，最需要什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一张猫的贴纸"
+          },
+          {
+            "id": "b",
+            "text": "很多张猫的照片"
+          },
+          {
+            "id": "c",
+            "text": "一节新电池"
+          }
+        ]
+      },
+      "answer": "很多张猫的照片",
+      "explanation": "AI 要从很多例子里找规律，数据就是它的「粮食」。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l1-try",
+      "levelId": "know-l1",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "把下面的东西分一分：哪些用到了 AI？",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "语音助手"
+          },
+          {
+            "id": "it1",
+            "text": "人脸解锁"
+          },
+          {
+            "id": "it2",
+            "text": "推荐动画"
+          },
+          {
+            "id": "it3",
+            "text": "扫地机器人"
+          },
+          {
+            "id": "it4",
+            "text": "铅笔"
+          },
+          {
+            "id": "it5",
+            "text": "雨伞"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "用了 AI"
+          },
+          {
+            "id": "c1",
+            "text": "没用 AI"
+          }
+        ]
+      },
+      "answer": {
+        "语音助手": "用了 AI",
+        "人脸解锁": "用了 AI",
+        "推荐动画": "用了 AI",
+        "扫地机器人": "用了 AI",
+        "铅笔": "没用 AI",
+        "雨伞": "没用 AI"
+      },
+      "explanation": "AI 会「听、看、推荐、自己找路」，铅笔和雨伞不会思考。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l1-explain",
+      "levelId": "know-l1",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么说智能音箱用到了 AI？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "它会发光"
+          },
+          {
+            "id": "b",
+            "text": "它能听懂你说的话"
+          },
+          {
+            "id": "c",
+            "text": "它是塑料做的"
+          }
+        ]
+      },
+      "answer": "它能听懂你说的话",
+      "explanation": "听懂人说话是语音识别，这是 AI 的本领。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l2-observe",
+      "levelId": "know-l2",
+      "step": "observe",
+      "seq": 0,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把 AI 的本领和它做的事配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "语音识别"
+          },
+          {
+            "id": "l1",
+            "text": "图像分类"
+          },
+          {
+            "id": "l2",
+            "text": "内容生成"
+          },
+          {
+            "id": "l3",
+            "text": "语音合成"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "认出照片里是一只猫"
+          },
+          {
+            "id": "r0",
+            "text": "把你说的话变成文字"
+          },
+          {
+            "id": "r3",
+            "text": "把文字读出来"
+          },
+          {
+            "id": "r2",
+            "text": "写出一段小故事"
+          }
+        ]
+      },
+      "answer": {
+        "语音识别": "把你说的话变成文字",
+        "图像分类": "认出照片里是一只猫",
+        "内容生成": "写出一段小故事",
+        "语音合成": "把文字读出来"
+      },
+      "explanation": "这些都是 AI 最常见的本领，它们各自负责不同的事。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l2-predict",
+      "levelId": "know-l2",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽能听懂「打开台灯」，主要靠哪种本领？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "语音识别"
+          },
+          {
+            "id": "b",
+            "text": "图像分类"
+          },
+          {
+            "id": "c",
+            "text": "内容生成"
+          }
+        ]
+      },
+      "answer": "语音识别",
+      "explanation": "把声音变成文字并理解意思，是语音识别的本领。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l2-try",
+      "levelId": "know-l2",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "小芽把一张照片认成了「___」，因为它在学习时看过很多 ___ 的照片。",
+      "payload": {
+        "parts": [
+          "小芽把一张照片认成了「",
+          "」，因为它在学习时看过很多",
+          "的照片。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "猫",
+              "冰箱"
+            ]
+          },
+          {
+            "options": [
+              "猫",
+              "冰箱"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "猫",
+        "猫"
+      ],
+      "explanation": "看过很多猫的照片，它才能把「猫」和照片里的样子连起来。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l2-explain",
+      "levelId": "know-l2",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "手机刷脸解锁，用到了哪种 AI 本领？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "图像分类"
+          },
+          {
+            "id": "b",
+            "text": "语音合成"
+          },
+          {
+            "id": "c",
+            "text": "内容生成"
+          }
+        ]
+      },
+      "answer": "图像分类",
+      "explanation": "刷脸先把你的样子「看」清楚，再判断是不是你，属于图像分类。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l3-observe",
+      "levelId": "know-l3",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪件事，小芽一定做不好？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一秒钟算很多道口算题"
+          },
+          {
+            "id": "b",
+            "text": "替你决定今天穿哪件衣服"
+          },
+          {
+            "id": "c",
+            "text": "从照片里认出猫"
+          }
+        ]
+      },
+      "answer": "替你决定今天穿哪件衣服",
+      "explanation": "穿什么衣服要看你的心情和需要，还要自己负责，这类事要人来决定。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l3-predict",
+      "levelId": "know-l3",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "你猜：AI 写的故事一定对吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一定对"
+          },
+          {
+            "id": "b",
+            "text": "不一定，要自己检查"
+          },
+          {
+            "id": "c",
+            "text": "肯定都是错的"
+          }
+        ]
+      },
+      "answer": "不一定，要自己检查",
+      "explanation": "AI 会写错，也会编出看起来很像真的内容，要认真检查。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l3-try",
+      "levelId": "know-l3",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "遇到 AI 给出了一个答案，你会怎么做？把顺序排好。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "用常识判断"
+          },
+          {
+            "id": "i2",
+            "text": "查查资料"
+          },
+          {
+            "id": "i0",
+            "text": "先自己想一想"
+          },
+          {
+            "id": "i3",
+            "text": "再决定信不信"
+          }
+        ]
+      },
+      "answer": [
+        "先自己想一想",
+        "用常识判断",
+        "查查资料",
+        "再决定信不信"
+      ],
+      "explanation": "先动脑、再核实，最后才做决定，这是使用 AI 的好习惯。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l3-explain",
+      "levelId": "know-l3",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么说 AI 不能替我们做决定？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "AI 没有自己的想法和责任"
+          },
+          {
+            "id": "b",
+            "text": "AI 不会说话"
+          },
+          {
+            "id": "c",
+            "text": "AI 太贵了"
+          }
+        ]
+      },
+      "answer": "AI 没有自己的想法和责任",
+      "explanation": "决定要由人来负责，AI 只是帮我们想办法的工具。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l4-observe",
+      "levelId": "know-l4",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪件事是 AI 更擅长的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一秒钟算出上千道算式"
+          },
+          {
+            "id": "b",
+            "text": "安慰难过的朋友"
+          },
+          {
+            "id": "c",
+            "text": "决定要不要养一只猫"
+          }
+        ]
+      },
+      "answer": "一秒钟算出上千道算式",
+      "explanation": "AI 算得又快又准，但安慰人、做决定需要人来完成。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l4-predict",
+      "levelId": "know-l4",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "人比 AI 强的地方，主要是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "会关心别人、有主意、敢负责"
+          },
+          {
+            "id": "b",
+            "text": "打字更快"
+          },
+          {
+            "id": "c",
+            "text": "永远不会累"
+          }
+        ]
+      },
+      "answer": "会关心别人、有主意、敢负责",
+      "explanation": "人有感情、有创造力，也要为自己的决定负责。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l4-try",
+      "levelId": "know-l4",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "哪些是 AI 更擅长的，哪些是更擅长的？",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "算得又快又准"
+          },
+          {
+            "id": "it1",
+            "text": "记住很多资料"
+          },
+          {
+            "id": "it2",
+            "text": "关心别人的心情"
+          },
+          {
+            "id": "it3",
+            "text": "想出新点子"
+          },
+          {
+            "id": "it4",
+            "text": "承担责任"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "AI 更擅长"
+          },
+          {
+            "id": "c1",
+            "text": "人更擅长"
+          }
+        ]
+      },
+      "answer": {
+        "算得又快又准": "AI 更擅长",
+        "记住很多资料": "AI 更擅长",
+        "关心别人的心情": "人更擅长",
+        "想出新点子": "人更擅长",
+        "承担责任": "人更擅长"
+      },
+      "explanation": "AI 擅长计算和记忆，人擅长关心、创新和负责。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l4-explain",
+      "levelId": "know-l4",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "AI 帮你算出答案后，最后拍板的人是谁？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我自己"
+          },
+          {
+            "id": "b",
+            "text": "AI"
+          },
+          {
+            "id": "c",
+            "text": "手机"
+          }
+        ]
+      },
+      "answer": "我自己",
+      "explanation": "人机合作中，最终决定的人是我们自己。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l5-observe",
+      "levelId": "know-l5",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "早上，妈妈用手机刷脸解锁，用到了 AI 的哪种本领？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "图像分类"
+          },
+          {
+            "id": "b",
+            "text": "内容生成"
+          },
+          {
+            "id": "c",
+            "text": "语音合成"
+          }
+        ]
+      },
+      "answer": "图像分类",
+      "explanation": "刷脸先要「看见」并认出脸，属于图像分类。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l5-predict",
+      "levelId": "know-l5",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "AI 让生活更方便，也可能带来什么问题？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "隐私可能泄露，还可能看到假消息"
+          },
+          {
+            "id": "b",
+            "text": "电费会变少"
+          },
+          {
+            "id": "c",
+            "text": "手机会变重"
+          }
+        ]
+      },
+      "answer": "隐私可能泄露，还可能看到假消息",
+      "explanation": "方便的同时也要注意保护隐私、辨别真假。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l5-try",
+      "levelId": "know-l5",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把 AI 帮你安排上学的过程排好顺序。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "查询今天的天气"
+          },
+          {
+            "id": "i2",
+            "text": "推荐一条不堵车的上学路线"
+          },
+          {
+            "id": "i0",
+            "text": "闹钟叫醒我"
+          },
+          {
+            "id": "i3",
+            "text": "提醒我带雨伞"
+          }
+        ]
+      },
+      "answer": [
+        "闹钟叫醒我",
+        "查询今天的天气",
+        "推荐一条不堵车的上学路线",
+        "提醒我带雨伞"
+      ],
+      "explanation": "AI 可以按顺序帮我们把事情安排得更好。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l5-explain",
+      "levelId": "know-l5",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "使用 AI 时，下面哪件事最应该注意？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不轻易把家庭住址和密码告诉 AI"
+          },
+          {
+            "id": "b",
+            "text": "让它帮我写作业"
+          },
+          {
+            "id": "c",
+            "text": "把声音调到最大"
+          }
+        ]
+      },
+      "answer": "不轻易把家庭住址和密码告诉 AI",
+      "explanation": "住址、密码这些私人信息要保护好，不能随便告诉 AI。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l6-observe",
+      "levelId": "know-l6",
+      "step": "observe",
+      "seq": 0,
+      "type": "hotspot",
+      "difficulty": 1,
+      "prompt": "客厅里藏着 4 样用到 AI 的东西，点出来吧！",
+      "payload": {
+        "scene": "ai-home",
+        "spots": [
+          {
+            "id": "speaker",
+            "x": 8,
+            "y": 74,
+            "label": "智能音箱"
+          },
+          {
+            "id": "phone",
+            "x": 82,
+            "y": 12,
+            "label": "刷脸手机"
+          },
+          {
+            "id": "vacuum",
+            "x": 67,
+            "y": 76,
+            "label": "扫地机器人"
+          },
+          {
+            "id": "tv",
+            "x": 45,
+            "y": 22,
+            "label": "能听懂话的电视"
+          }
+        ]
+      },
+      "answer": [
+        "speaker",
+        "phone",
+        "vacuum",
+        "tv"
+      ],
+      "explanation": "智能音箱、刷脸手机、扫地机器人和能听懂话的电视，都用到了 AI。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l6-predict",
+      "levelId": "know-l6",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "如果 AI 把你的话听错了，最可能的原因是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "周围太吵或你说话太快"
+          },
+          {
+            "id": "b",
+            "text": "它今天没有电"
+          },
+          {
+            "id": "c",
+            "text": "它不想理你"
+          }
+        ]
+      },
+      "answer": "周围太吵或你说话太快",
+      "explanation": "声音太吵、说得太快会影响语音识别，说清楚、慢一点更容易听懂。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l6-try",
+      "levelId": "know-l6",
+      "step": "try",
+      "seq": 2,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把 AI 的本领和它的用处配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "语音识别"
+          },
+          {
+            "id": "l1",
+            "text": "图像分类"
+          },
+          {
+            "id": "l2",
+            "text": "内容生成"
+          },
+          {
+            "id": "l3",
+            "text": "推荐系统"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "刷脸开门"
+          },
+          {
+            "id": "r0",
+            "text": "对着音箱点歌"
+          },
+          {
+            "id": "r3",
+            "text": "猜你喜欢看的动画"
+          },
+          {
+            "id": "r2",
+            "text": "让 AI 写一首小诗"
+          }
+        ]
+      },
+      "answer": {
+        "语音识别": "对着音箱点歌",
+        "图像分类": "刷脸开门",
+        "内容生成": "让 AI 写一首小诗",
+        "推荐系统": "猜你喜欢看的动画"
+      },
+      "explanation": "不同的 AI 本领，解决生活里不同的小问题。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "know-l6-explain",
+      "levelId": "know-l6",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "这个单元学完，你觉得 AI 是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "会从数据里学本事的工具，需要人来用它、管它"
+          },
+          {
+            "id": "b",
+            "text": "比人更厉害的主人"
+          },
+          {
+            "id": "c",
+            "text": "只会聊天的玩具"
+          }
+        ]
+      },
+      "answer": "会从数据里学本事的工具，需要人来用它、管它",
+      "explanation": "AI 是有本领的工具，人是使用它、管理它的主人。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    }
+  ]
+}

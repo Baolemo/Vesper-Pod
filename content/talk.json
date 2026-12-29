@@ -1,0 +1,1143 @@
+{
+  "island": "talk",
+  "levels": [
+    {
+      "id": "talk-l1",
+      "islandKey": "talk",
+      "seq": 1,
+      "title": "一句魔法指令",
+      "summary": "把话说清楚，小芽才知道你想做什么。",
+      "knowledgePoints": [
+        "prompt_task"
+      ],
+      "indicators": [
+        "S5",
+        "S6"
+      ],
+      "minutes": 7,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "talk-l1-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "talk-l1-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "talk-l1-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "talk-l1-explain"
+        }
+      ]
+    },
+    {
+      "id": "talk-l2",
+      "islandKey": "talk",
+      "seq": 2,
+      "title": "我的魔法指令",
+      "summary": "用「角色 + 任务 + 细节 + 格式」四块积木拼出提示词。",
+      "knowledgePoints": [
+        "prompt_role",
+        "prompt_detail",
+        "prompt_format"
+      ],
+      "indicators": [
+        "S5",
+        "S6"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "talk-l2-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "talk-l2-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "talk-l2-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "talk-l2-explain"
+        }
+      ]
+    },
+    {
+      "id": "talk-l3",
+      "islandKey": "talk",
+      "seq": 3,
+      "title": "再追问一句：多轮交互",
+      "summary": "结果不满意？告诉它哪里要改。",
+      "knowledgePoints": [
+        "prompt_followup"
+      ],
+      "indicators": [
+        "S6",
+        "S8"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "talk-l3-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "talk-l3-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "talk-l3-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "talk-l3-explain"
+        }
+      ]
+    },
+    {
+      "id": "talk-l4",
+      "islandKey": "talk",
+      "seq": 4,
+      "title": "给小芽当老师：补充关键信息",
+      "summary": "关键信息越清楚，结果越好。",
+      "knowledgePoints": [
+        "prompt_detail"
+      ],
+      "indicators": [
+        "S6"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "talk-l4-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "talk-l4-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "talk-l4-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "talk-l4-explain"
+        }
+      ]
+    },
+    {
+      "id": "talk-l5",
+      "islandKey": "talk",
+      "seq": 5,
+      "title": "换个说法试试：重新表达",
+      "summary": "同一个意思，换一种说法，结果可能不一样。",
+      "knowledgePoints": [
+        "prompt_rewrite"
+      ],
+      "indicators": [
+        "S6",
+        "S8"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "talk-l5-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "talk-l5-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "talk-l5-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "talk-l5-explain"
+        }
+      ]
+    },
+    {
+      "id": "talk-l6",
+      "islandKey": "talk",
+      "seq": 6,
+      "title": "电台直播夜",
+      "summary": "在人机协作里，完成一次清楚的表达。",
+      "knowledgePoints": [
+        "review_talk"
+      ],
+      "indicators": [
+        "S5",
+        "S6",
+        "V1"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "talk-l6-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "talk-l6-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "talk-l6-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "talk-l6-explain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "talk-l1-observe",
+      "levelId": "talk-l1",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "你想让小芽画一只猫，哪句话最清楚？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "画一只橘色的短毛猫，坐在绿色沙发上"
+          },
+          {
+            "id": "b",
+            "text": "画个东西"
+          },
+          {
+            "id": "c",
+            "text": "猫"
+          }
+        ]
+      },
+      "answer": "画一只橘色的短毛猫，坐在绿色沙发上",
+      "explanation": "越具体，小芽越容易懂。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l1-predict",
+      "levelId": "talk-l1",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么要把话说清楚？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "小芽只能按你说的去做"
+          },
+          {
+            "id": "b",
+            "text": "因为话长比较好听"
+          },
+          {
+            "id": "c",
+            "text": "因为小芽会猜"
+          }
+        ]
+      },
+      "answer": "小芽只能按你说的去做",
+      "explanation": "提示词就是你给 AI 的「魔法指令」，说清楚才画得对。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l1-try",
+      "levelId": "talk-l1",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "你说得越 ___，小芽越容易听懂。",
+      "payload": {
+        "parts": [
+          "你说得越 ",
+          "，小芽越容易听懂。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "清楚",
+              "大声"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "清楚"
+      ],
+      "explanation": "清楚、具体是提示词最重要的品质。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l1-explain",
+      "levelId": "talk-l1",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪句话最能让小芽画对？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "画一只戴着红围巾的白色小猫，在雪地里"
+          },
+          {
+            "id": "b",
+            "text": "画一只动物"
+          },
+          {
+            "id": "c",
+            "text": "快画"
+          }
+        ]
+      },
+      "answer": "画一只戴着红围巾的白色小猫，在雪地里",
+      "explanation": "有颜色、有装饰、有地点，画面就清楚了。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l2-observe",
+      "levelId": "talk-l2",
+      "step": "observe",
+      "seq": 0,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把提示词四要素和它的意思配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "角色"
+          },
+          {
+            "id": "l1",
+            "text": "任务"
+          },
+          {
+            "id": "l2",
+            "text": "细节"
+          },
+          {
+            "id": "l3",
+            "text": "格式"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "告诉 AI 要做什么"
+          },
+          {
+            "id": "r0",
+            "text": "告诉 AI 它是谁"
+          },
+          {
+            "id": "r3",
+            "text": "告诉它结果长什么样"
+          },
+          {
+            "id": "r2",
+            "text": "补充颜色、数量、地点"
+          }
+        ]
+      },
+      "answer": {
+        "角色": "告诉 AI 它是谁",
+        "任务": "告诉 AI 要做什么",
+        "细节": "补充颜色、数量、地点",
+        "格式": "告诉它结果长什么样"
+      },
+      "explanation": "四块积木，拼出一条完整的魔法指令。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l2-predict",
+      "levelId": "talk-l2",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "只说「画一只鲸鱼」，小芽会画出什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一条普通的鲸鱼，没有特别的样子"
+          },
+          {
+            "id": "b",
+            "text": "一只有翅膀的鲸鱼"
+          },
+          {
+            "id": "c",
+            "text": "一只猫"
+          }
+        ]
+      },
+      "answer": "一条普通的鲸鱼，没有特别的样子",
+      "explanation": "没有细节和格式，小芽只能给你一条最普通的鲸鱼。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l2-try",
+      "levelId": "talk-l2",
+      "step": "try",
+      "seq": 2,
+      "type": "prompt_builder",
+      "difficulty": 1,
+      "prompt": "让小芽画一只「会飞的鲸鱼」。选一选每块积木吧！",
+      "payload": {
+        "intro": "你是一位 {role}，请画一只会飞的鲸鱼，要有 {detail}，用 {format} 画出来。",
+        "slots": [
+          {
+            "key": "role",
+            "label": "角色",
+            "options": [
+              {
+                "text": "儿童插画师",
+                "ok": true
+              },
+              {
+                "text": "随便",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "detail",
+            "label": "细节",
+            "options": [
+              {
+                "text": "蓝色夜空和星星",
+                "ok": true
+              },
+              {
+                "text": "没有",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "format",
+            "label": "格式",
+            "options": [
+              {
+                "text": "卡通风格",
+                "ok": true
+              },
+              {
+                "text": "随便",
+                "ok": false
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "role": [
+          "儿童插画师"
+        ],
+        "detail": [
+          "蓝色夜空和星星"
+        ],
+        "format": [
+          "卡通风格"
+        ]
+      },
+      "explanation": "角色、细节、格式都选对了，小芽就能画出你想要的鲸鱼。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l2-explain",
+      "levelId": "talk-l2",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "四块积木里，哪一块告诉小芽「你是谁」？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "角色"
+          },
+          {
+            "id": "b",
+            "text": "任务"
+          },
+          {
+            "id": "c",
+            "text": "细节"
+          }
+        ]
+      },
+      "answer": "角色",
+      "explanation": "「你是一位儿童插画师」就是在给小芽分配角色。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l3-observe",
+      "levelId": "talk-l3",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽画完了，你觉得不太对，应该怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "告诉它哪里要改，再试一次"
+          },
+          {
+            "id": "b",
+            "text": "关掉它"
+          },
+          {
+            "id": "c",
+            "text": "直接放弃"
+          }
+        ]
+      },
+      "answer": "告诉它哪里要改，再试一次",
+      "explanation": "跟 AI 对话可以多轮进行，不满意就继续追问。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l3-predict",
+      "levelId": "talk-l3",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "追问的时候，说什么最有帮助？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "具体说清楚哪里不满意"
+          },
+          {
+            "id": "b",
+            "text": "说「不好，再画」"
+          },
+          {
+            "id": "c",
+            "text": "不说话"
+          }
+        ]
+      },
+      "answer": "具体说清楚哪里不满意",
+      "explanation": "越具体，小芽越知道怎么改。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l3-try",
+      "levelId": "talk-l3",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把追问修改的步骤排好顺序。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "说出问题"
+          },
+          {
+            "id": "i2",
+            "text": "提出修改"
+          },
+          {
+            "id": "i0",
+            "text": "先看结果"
+          },
+          {
+            "id": "i3",
+            "text": "看看新结果"
+          }
+        ]
+      },
+      "answer": [
+        "先看结果",
+        "说出问题",
+        "提出修改",
+        "看看新结果"
+      ],
+      "explanation": "这就是多轮交互：看结果、说问题、提修改、再检查。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l3-explain",
+      "levelId": "talk-l3",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪一句追问最好？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "把雨伞换成彩虹色，再加一朵云"
+          },
+          {
+            "id": "b",
+            "text": "再画一次"
+          },
+          {
+            "id": "c",
+            "text": "不好"
+          }
+        ]
+      },
+      "answer": "把雨伞换成彩虹色，再加一朵云",
+      "explanation": "说清楚要改什么、改成什么，才有用。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l4-observe",
+      "levelId": "talk-l4",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽讲故事开头太长了，怎么告诉它？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "把开头改短一点，直接从小兔子出门开始"
+          },
+          {
+            "id": "b",
+            "text": "重写"
+          },
+          {
+            "id": "c",
+            "text": "不要了"
+          }
+        ]
+      },
+      "answer": "把开头改短一点，直接从小兔子出门开始",
+      "explanation": "明确说改哪里、改成什么。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l4-predict",
+      "levelId": "talk-l4",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "补充信息能帮助小芽吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "能，关键信息越清楚结果越好"
+          },
+          {
+            "id": "b",
+            "text": "不能，它记不住"
+          },
+          {
+            "id": "c",
+            "text": "只对画画有用"
+          }
+        ]
+      },
+      "answer": "能，关键信息越清楚结果越好",
+      "explanation": "把关键信息补上，AI 才能给出更合适的结果。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l4-try",
+      "levelId": "talk-l4",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "把你的要求 ___ 给小芽：主角是小芽，地点是月球，时间是晚上。",
+      "payload": {
+        "parts": [
+          "把你的要求 ",
+          " 给小芽：主角是小芽，地点是月球，时间是晚上。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "补充",
+              "删除"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "补充"
+      ],
+      "explanation": "补充关键信息，是让 AI 听懂的好办法。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l4-explain",
+      "levelId": "talk-l4",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "下面哪句话补充了关键信息？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "小芽今年 8 岁，住在月球快递站，喜欢蓝色"
+          },
+          {
+            "id": "b",
+            "text": "小芽很好"
+          },
+          {
+            "id": "c",
+            "text": "小芽是个机器人"
+          }
+        ]
+      },
+      "answer": "小芽今年 8 岁，住在月球快递站，喜欢蓝色",
+      "explanation": "年龄、地点、喜好都是具体的关键信息。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l5-observe",
+      "levelId": "talk-l5",
+      "step": "observe",
+      "seq": 0,
+      "type": "matching",
+      "difficulty": 1,
+      "prompt": "把模糊的说法和更清楚的说法配对吧。",
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "画个好看的东西"
+          },
+          {
+            "id": "l1",
+            "text": "讲个故事"
+          },
+          {
+            "id": "l2",
+            "text": "写一句祝福"
+          },
+          {
+            "id": "l3",
+            "text": "做个游戏"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "讲一个 50 字以内、小兔子找胡萝卜的故事"
+          },
+          {
+            "id": "r0",
+            "text": "画一张有向日葵的明信片"
+          },
+          {
+            "id": "r3",
+            "text": "做一个点击配对的小游戏"
+          },
+          {
+            "id": "r2",
+            "text": "写一句送给妈妈的生日祝福，10 字以内"
+          }
+        ]
+      },
+      "answer": {
+        "画个好看的东西": "画一张有向日葵的明信片",
+        "讲个故事": "讲一个 50 字以内、小兔子找胡萝卜的故事",
+        "写一句祝福": "写一句送给妈妈的生日祝福，10 字以内",
+        "做个游戏": "做一个点击配对的小游戏"
+      },
+      "explanation": "越清楚的说法，越容易得到满意的结果。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l5-predict",
+      "levelId": "talk-l5",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "同一个意思换一种说法，小芽的回答会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "可能不一样，有时会更好"
+          },
+          {
+            "id": "b",
+            "text": "一定一个字都不变"
+          },
+          {
+            "id": "c",
+            "text": "会变得更糟"
+          }
+        ]
+      },
+      "answer": "可能不一样，有时会更好",
+      "explanation": "多试几种说法，常常能得到更好的结果。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l5-try",
+      "levelId": "talk-l5",
+      "step": "try",
+      "seq": 2,
+      "type": "prompt_builder",
+      "difficulty": 1,
+      "prompt": "请小芽写一个「小芽送快递」的故事，把指令说具体。",
+      "payload": {
+        "intro": "你是一位 {role}，请写一个关于小芽送快递的故事，{detail}，用 {format} 写。",
+        "slots": [
+          {
+            "key": "role",
+            "label": "角色",
+            "options": [
+              {
+                "text": "儿童故事作家",
+                "ok": true
+              },
+              {
+                "text": "路人",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "detail",
+            "label": "细节",
+            "options": [
+              {
+                "text": "50 字以内，结局很温暖",
+                "ok": true
+              },
+              {
+                "text": "随便写",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "format",
+            "label": "格式",
+            "options": [
+              {
+                "text": "三句话",
+                "ok": true
+              },
+              {
+                "text": "随便",
+                "ok": false
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "role": [
+          "儿童故事作家"
+        ],
+        "detail": [
+          "50 字以内，结局很温暖"
+        ],
+        "format": [
+          "三句话"
+        ]
+      },
+      "explanation": "角色、细节、格式都具体，小芽写的故事会更合你的心意。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l5-explain",
+      "levelId": "talk-l5",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "跟 AI 说话，最重要的是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "说清楚、说具体"
+          },
+          {
+            "id": "b",
+            "text": "说得越快越好"
+          },
+          {
+            "id": "c",
+            "text": "说得越短越好"
+          }
+        ]
+      },
+      "answer": "说清楚、说具体",
+      "explanation": "清楚具体，是提示词的灵魂。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l6-observe",
+      "levelId": "talk-l6",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "节目开场，你要向听众介绍自己，哪一句最清楚？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "大家好，我是三年级的小满，今天想聊一聊 AI 怎样帮我们学习"
+          },
+          {
+            "id": "b",
+            "text": "大家好"
+          },
+          {
+            "id": "c",
+            "text": "我是我"
+          }
+        ]
+      },
+      "answer": "大家好，我是三年级的小满，今天想聊一聊 AI 怎样帮我们学习",
+      "explanation": "有身份、有主题、有内容，听众一下就明白。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l6-predict",
+      "levelId": "talk-l6",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "如果小芽答非所问，你会怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "换一种说法再问一次"
+          },
+          {
+            "id": "b",
+            "text": "大声吼它"
+          },
+          {
+            "id": "c",
+            "text": "再也不用了"
+          }
+        ]
+      },
+      "answer": "换一种说法再问一次",
+      "explanation": "重新表达需求，是人机协作里重要的本领。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l6-try",
+      "levelId": "talk-l6",
+      "step": "try",
+      "seq": 2,
+      "type": "prompt_builder",
+      "difficulty": 1,
+      "prompt": "写一段电台开场白，让小芽帮你把话组织好。",
+      "payload": {
+        "intro": "{role}，请帮我写一段电台开场白，{detail}，用 {format}。",
+        "slots": [
+          {
+            "key": "role",
+            "label": "角色",
+            "options": [
+              {
+                "text": "电台主持人",
+                "ok": true
+              },
+              {
+                "text": "陌生人",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "detail",
+            "label": "细节",
+            "options": [
+              {
+                "text": "要提到小芽和 AI 小知识",
+                "ok": true
+              },
+              {
+                "text": "不用提",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "format",
+            "label": "格式",
+            "options": [
+              {
+                "text": "两句话",
+                "ok": true
+              },
+              {
+                "text": "越乱越好",
+                "ok": false
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "role": [
+          "电台主持人"
+        ],
+        "detail": [
+          "要提到小芽和 AI 小知识"
+        ],
+        "format": [
+          "两句话"
+        ]
+      },
+      "explanation": "把四块积木拼齐，开场白就清楚了。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "talk-l6-explain",
+      "levelId": "talk-l6",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "人机合作里，谁来做最后的决定？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我"
+          },
+          {
+            "id": "b",
+            "text": "AI"
+          },
+          {
+            "id": "c",
+            "text": "小芽"
+          }
+        ]
+      },
+      "answer": "我",
+      "explanation": "AI 帮忙想、帮忙做，最后决定和负责的还是人。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    }
+  ]
+}

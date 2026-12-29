@@ -1,0 +1,991 @@
+{
+  "island": "train",
+  "levels": [
+    {
+      "id": "train-l1",
+      "islandKey": "train",
+      "seq": 1,
+      "title": "什么是学习？小芽的成长",
+      "summary": "认识「输入—处理—输出」，看看小芽是怎样学会的。",
+      "knowledgePoints": [
+        "training_loop"
+      ],
+      "indicators": [
+        "K3",
+        "T9"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "train-l1-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "train-l1-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "train-l1-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "train-l1-explain"
+        }
+      ]
+    },
+    {
+      "id": "train-l2",
+      "islandKey": "train",
+      "seq": 2,
+      "title": "喂数据：猫猫狗狗大集合",
+      "summary": "给每张照片贴对标签，再喂给小芽。",
+      "knowledgePoints": [
+        "sample_label"
+      ],
+      "indicators": [
+        "K3",
+        "T9"
+      ],
+      "minutes": 7,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "train-l2-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "train-l2-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "train-l2-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "train-l2-explain"
+        }
+      ]
+    },
+    {
+      "id": "train-l3",
+      "islandKey": "train",
+      "seq": 3,
+      "title": "教小芽认猫狗",
+      "summary": "亲手喂数据、点训练、看准确率，再给它考试。",
+      "knowledgePoints": [
+        "training_test",
+        "sample_label"
+      ],
+      "indicators": [
+        "K3",
+        "T9"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "train-l3-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "train-l3-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "train-l3-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "train-l3-explain"
+        }
+      ]
+    },
+    {
+      "id": "train-l4",
+      "islandKey": "train",
+      "seq": 4,
+      "title": "偏食的小芽：数据偏见",
+      "summary": "只见过一种数据，AI 就会偏向它。",
+      "knowledgePoints": [
+        "bias_fairness"
+      ],
+      "indicators": [
+        "V1",
+        "T11"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "train-l4-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "train-l4-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "train-l4-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "train-l4-explain"
+        }
+      ]
+    },
+    {
+      "id": "train-l5",
+      "islandKey": "train",
+      "seq": 5,
+      "title": "多练几遍：训练轮数",
+      "summary": "练习次数越多，小芽就一定越厉害吗？",
+      "knowledgePoints": [
+        "iterate"
+      ],
+      "indicators": [
+        "K3",
+        "S8"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "train-l5-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "train-l5-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "train-l5-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "train-l5-explain"
+        }
+      ]
+    },
+    {
+      "id": "train-l6",
+      "islandKey": "train",
+      "seq": 6,
+      "title": "小芽大考：准确率挑战",
+      "summary": "冲一冲准确率，做一次完整的小考。",
+      "knowledgePoints": [
+        "review_train"
+      ],
+      "indicators": [
+        "K3",
+        "T9",
+        "S8"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "train-l6-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "train-l6-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "train-l6-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "train-l6-explain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "train-l1-observe",
+      "levelId": "train-l1",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽认猫的本领是天生就会的吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不是，是看了很多猫的照片学会的"
+          },
+          {
+            "id": "b",
+            "text": "是出生就会的"
+          },
+          {
+            "id": "c",
+            "text": "是别人告诉它一次就会的"
+          }
+        ]
+      },
+      "answer": "不是，是看了很多猫的照片学会的",
+      "explanation": "AI 不是天生就会，它要通过数据学习。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l1-predict",
+      "levelId": "train-l1",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽学习的正确顺序是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "输入 → 处理 → 输出"
+          },
+          {
+            "id": "b",
+            "text": "输出 → 输入 → 处理"
+          },
+          {
+            "id": "c",
+            "text": "处理 → 输出 → 输入"
+          }
+        ]
+      },
+      "answer": "输入 → 处理 → 输出",
+      "explanation": "先给它数据（输入），它找规律（处理），再给出判断（输出）。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l1-try",
+      "levelId": "train-l1",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把小芽学认猫的步骤排好顺序。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "小芽找出猫的特征"
+          },
+          {
+            "id": "i2",
+            "text": "小芽判断「这是猫」"
+          },
+          {
+            "id": "i3",
+            "text": "得到对错反馈"
+          },
+          {
+            "id": "i0",
+            "text": "给小芽看猫的照片"
+          },
+          {
+            "id": "i4",
+            "text": "再调整自己的想法"
+          }
+        ]
+      },
+      "answer": [
+        "给小芽看猫的照片",
+        "小芽找出猫的特征",
+        "小芽判断「这是猫」",
+        "得到对错反馈",
+        "再调整自己的想法"
+      ],
+      "explanation": "这就是 AI 学习的过程：看数据、做判断、得反馈、再调整。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l1-explain",
+      "levelId": "train-l1",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "「输入—处理—输出」里，「输入」指的是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "给小芽看的数据"
+          },
+          {
+            "id": "b",
+            "text": "小芽的答案"
+          },
+          {
+            "id": "c",
+            "text": "小芽的电池"
+          }
+        ]
+      },
+      "answer": "给小芽看的数据",
+      "explanation": "输入就是交到小芽手里的东西：图片、声音、文字。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l2-observe",
+      "levelId": "train-l2",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽想学认狗，应该喂它什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "很多狗的照片"
+          },
+          {
+            "id": "b",
+            "text": "很多猫的照片"
+          },
+          {
+            "id": "c",
+            "text": "很多汽车的照片"
+          }
+        ]
+      },
+      "answer": "很多狗的照片",
+      "explanation": "要学什么，就喂什么数据。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l2-predict",
+      "levelId": "train-l2",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "喂给小芽的图片，标签贴错了会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "小芽会学会错的答案"
+          },
+          {
+            "id": "b",
+            "text": "小芽会更聪明"
+          },
+          {
+            "id": "c",
+            "text": "没有影响"
+          }
+        ]
+      },
+      "answer": "小芽会学会错的答案",
+      "explanation": "标签错了，小芽学的就是错的，输出也会错。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l2-try",
+      "levelId": "train-l2",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "给小动物贴上正确的标签，再喂给小芽。",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "金毛"
+          },
+          {
+            "id": "it1",
+            "text": "柯基"
+          },
+          {
+            "id": "it2",
+            "text": "橘猫"
+          },
+          {
+            "id": "it3",
+            "text": "布偶猫"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "狗"
+          },
+          {
+            "id": "c1",
+            "text": "猫"
+          }
+        ]
+      },
+      "answer": {
+        "金毛": "狗",
+        "柯基": "狗",
+        "橘猫": "猫",
+        "布偶猫": "猫"
+      },
+      "explanation": "标签正确，样本均衡，小芽才学得准。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l2-explain",
+      "levelId": "train-l2",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "给小芽喂数据的人应该怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "认真负责，标签要贴对"
+          },
+          {
+            "id": "b",
+            "text": "越快越好，随便贴"
+          },
+          {
+            "id": "c",
+            "text": "只挑自己喜欢的贴"
+          }
+        ]
+      },
+      "answer": "认真负责，标签要贴对",
+      "explanation": "喂数据的人就像老师，要认真、耐心、细心。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l3-observe",
+      "levelId": "train-l3",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽学认猫狗时，谁来告诉它答案对不对？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我们给它正确的标签"
+          },
+          {
+            "id": "b",
+            "text": "它自己猜"
+          },
+          {
+            "id": "c",
+            "text": "手机屏幕"
+          }
+        ]
+      },
+      "answer": "我们给它正确的标签",
+      "explanation": "正确的标签让小芽知道自己的判断对不对。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l3-predict",
+      "levelId": "train-l3",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "只给小芽看 4 张图片，它能认出新图片吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不能，看太少学不会"
+          },
+          {
+            "id": "b",
+            "text": "能，看几张就会"
+          },
+          {
+            "id": "c",
+            "text": "肯定能，它很聪明"
+          }
+        ]
+      },
+      "answer": "不能，看太少学不会",
+      "explanation": "样本太少，小芽很难找到规律。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l3-try",
+      "levelId": "train-l3",
+      "step": "try",
+      "seq": 2,
+      "type": "sim_train",
+      "difficulty": 2,
+      "prompt": "动手实验：选一选要喂的图片，点「开始训练」，看看准确率怎样变化。",
+      "payload": {
+        "simulator": "classifier",
+        "classes": [
+          "猫",
+          "狗"
+        ],
+        "samples": 8,
+        "tests": 3,
+        "minAccuracy": 80,
+        "rule": "table_v1"
+      },
+      "answer": {
+        "minAccuracy": 80
+      },
+      "explanation": "猫狗照片都有、数量多，小芽才认得准；数据偏食或太少，准确率就会下降。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l3-explain",
+      "levelId": "train-l3",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么猫和狗的照片都要有？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "数据均衡，小芽才不会只认一种"
+          },
+          {
+            "id": "b",
+            "text": "因为照片好看"
+          },
+          {
+            "id": "c",
+            "text": "因为小芽喜欢热闹"
+          }
+        ]
+      },
+      "answer": "数据均衡，小芽才不会只认一种",
+      "explanation": "两类数据都有，小芽才学得全面。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l4-observe",
+      "levelId": "train-l4",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "只喂猫的照片，小芽看到狗会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "很可能把它也认成猫"
+          },
+          {
+            "id": "b",
+            "text": "一定会认成狗"
+          },
+          {
+            "id": "c",
+            "text": "不会做判断"
+          }
+        ]
+      },
+      "answer": "很可能把它也认成猫",
+      "explanation": "它只学过猫的样子，就会把别的也往猫上靠。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l4-predict",
+      "levelId": "train-l4",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "怎样让小芽认识狗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "给它看狗的照片"
+          },
+          {
+            "id": "b",
+            "text": "再多看一点猫的照片"
+          },
+          {
+            "id": "c",
+            "text": "把灯打开"
+          }
+        ]
+      },
+      "answer": "给它看狗的照片",
+      "explanation": "缺什么数据就补什么数据，这是改正偏见最直接的办法。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l4-try",
+      "levelId": "train-l4",
+      "step": "try",
+      "seq": 2,
+      "type": "multi_select",
+      "difficulty": 1,
+      "prompt": "哪些做法能减少数据偏见？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "每一类样本数量差不多"
+          },
+          {
+            "id": "b",
+            "text": "样本种类多一些"
+          },
+          {
+            "id": "c",
+            "text": "只拍早上的照片"
+          },
+          {
+            "id": "d",
+            "text": "只拍一种猫"
+          }
+        ]
+      },
+      "answer": [
+        "每一类样本数量差不多",
+        "样本种类多一些"
+      ],
+      "explanation": "种类多样、数量均衡，才能减少偏见。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l4-explain",
+      "levelId": "train-l4",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "听到 AI 有「偏见」，是什么意思？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "因为数据不全面，它对某些东西判断不准"
+          },
+          {
+            "id": "b",
+            "text": "AI 脾气不好"
+          },
+          {
+            "id": "c",
+            "text": "AI 不喜欢说话"
+          }
+        ]
+      },
+      "answer": "因为数据不全面，它对某些东西判断不准",
+      "explanation": "偏见来自不全面的数据，而不是 AI 的脾气。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l5-observe",
+      "levelId": "train-l5",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽练了 1 遍和练了 3 遍，可能有什么不同？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "练得多，认得更准一些"
+          },
+          {
+            "id": "b",
+            "text": "练得越多越糊涂"
+          },
+          {
+            "id": "c",
+            "text": "完全一样"
+          }
+        ]
+      },
+      "answer": "练得多，认得更准一些",
+      "explanation": "在数据合适的情况下，多练几遍能帮小芽找到更稳定的规律。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l5-predict",
+      "levelId": "train-l5",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "那是不是练得越多越好？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "要看数据好不好，练太多也可能学歪"
+          },
+          {
+            "id": "b",
+            "text": "是的，练一万遍最好"
+          },
+          {
+            "id": "c",
+            "text": "是的，练得越多越聪明"
+          }
+        ]
+      },
+      "answer": "要看数据好不好，练太多也可能学歪",
+      "explanation": "关键不在多，而在数据好不好；练过头还可能把错误也背下来。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l5-try",
+      "levelId": "train-l5",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "考试的时候，要用小芽 ___ 见过的图片来测它到底学会了没有。",
+      "payload": {
+        "parts": [
+          "考试的时候，要用小芽 ",
+          " 见过的图片来测它到底学会了没有。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "没",
+              "已经"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "没"
+      ],
+      "explanation": "用没见过的图片，才能测出它是真的学会了，还是只是记住了。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l5-explain",
+      "levelId": "train-l5",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么考试要用没见过的图片？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "见过的可能只是背下来了"
+          },
+          {
+            "id": "b",
+            "text": "因为图片不够用"
+          },
+          {
+            "id": "c",
+            "text": "因为小芽喜欢新图片"
+          }
+        ]
+      },
+      "answer": "见过的可能只是背下来了",
+      "explanation": "没见过的图片才能看出它是不是真的会认。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l6-observe",
+      "levelId": "train-l6",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "「准确率」是什么意思？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "认对的题目占全部题目的比例"
+          },
+          {
+            "id": "b",
+            "text": "小芽做对了多少张练习"
+          },
+          {
+            "id": "c",
+            "text": "小芽跑得多快"
+          }
+        ]
+      },
+      "answer": "认对的题目占全部题目的比例",
+      "explanation": "比如 100 题里答对 88 题，准确率就是 88%。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l6-predict",
+      "levelId": "train-l6",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "如果准确率是八成，小芽答 10 题会答对几题？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "8 题"
+          },
+          {
+            "id": "b",
+            "text": "10 题"
+          },
+          {
+            "id": "c",
+            "text": "2 题"
+          }
+        ]
+      },
+      "answer": "8 题",
+      "explanation": "八成就等于 80%，10 题的 80% 是 8 题。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l6-try",
+      "levelId": "train-l6",
+      "step": "try",
+      "seq": 2,
+      "type": "sim_train",
+      "difficulty": 2,
+      "prompt": "最后一场大考：试着喂入更多更好的样本，让小芽的准确率达到 85% 以上！",
+      "payload": {
+        "simulator": "classifier",
+        "classes": [
+          "猫",
+          "狗"
+        ],
+        "samples": 8,
+        "tests": 3,
+        "minAccuracy": 85,
+        "rule": "table_v1"
+      },
+      "answer": {
+        "minAccuracy": 85
+      },
+      "explanation": "数据齐全、数量充足，准确率会更高。讨论一下：85% 已经够好了吗？还有哪些办法能让它更准？",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "train-l6-explain",
+      "levelId": "train-l6",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽考了 88 分，你会怎么想？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "再看看它认别的东西怎么样，继续改进数据"
+          },
+          {
+            "id": "b",
+            "text": "它已经天下无敌了"
+          },
+          {
+            "id": "c",
+            "text": "把它的分数藏起来"
+          }
+        ]
+      },
+      "answer": "再看看它认别的东西怎么样，继续改进数据",
+      "explanation": "准确率高是好事，但真本事还要在更多地方检验。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    }
+  ]
+}

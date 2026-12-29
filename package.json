@@ -1,0 +1,31 @@
+{
+  "name": "vesper-pod",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "启明舱 Vesper Pod · 小学生 AI 素养游戏化学习平台",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node --watch server/src/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "start": "node server/src/index.ts",
+    "seed": "node server/src/seed.ts",
+    "content": "node scripts/build-content.mjs",
+    "test": "node --test tests/",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,1044 @@
+{
+  "island": "create",
+  "levels": [
+    {
+      "id": "create-l1",
+      "islandKey": "create",
+      "seq": 1,
+      "title": "我的 AI 绘本：小芽的月球快递",
+      "summary": "和小芽一起，把三格绘本写完。",
+      "knowledgePoints": [
+        "ai_co_creation",
+        "prompt_role"
+      ],
+      "indicators": [
+        "T12",
+        "S8",
+        "S6"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "create-l1-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "create-l1-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "create-l1-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "create-l1-explain"
+        }
+      ]
+    },
+    {
+      "id": "create-l2",
+      "islandKey": "create",
+      "seq": 2,
+      "title": "设计数学小游戏",
+      "summary": "把游戏规则说清楚，别人才能玩明白。",
+      "knowledgePoints": [
+        "ai_rule_design"
+      ],
+      "indicators": [
+        "T9",
+        "S5"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "create-l2-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "create-l2-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "create-l2-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "create-l2-explain"
+        }
+      ]
+    },
+    {
+      "id": "create-l3",
+      "islandKey": "create",
+      "seq": 3,
+      "title": "我的 AI 安全海报",
+      "summary": "用一句话，把安全知识说清楚。",
+      "knowledgePoints": [
+        "ai_poster"
+      ],
+      "indicators": [
+        "S5",
+        "T12"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "create-l3-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "create-l3-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "create-l3-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "create-l3-explain"
+        }
+      ]
+    },
+    {
+      "id": "create-l4",
+      "islandKey": "create",
+      "seq": 4,
+      "title": "给 AI 的建议打分：哪里要改",
+      "summary": "学会判断 AI 的建议好不好。",
+      "knowledgePoints": [
+        "evaluate_ai"
+      ],
+      "indicators": [
+        "T11",
+        "S7",
+        "S8"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "create-l4-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "create-l4-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "create-l4-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "create-l4-explain"
+        }
+      ]
+    },
+    {
+      "id": "create-l5",
+      "islandKey": "create",
+      "seq": 5,
+      "title": "写下我的 AI 协作声明",
+      "summary": "诚实说明：哪些是 AI 帮的，哪些是我自己想的。",
+      "knowledgePoints": [
+        "ai_declaration"
+      ],
+      "indicators": [
+        "S8",
+        "V1"
+      ],
+      "minutes": 8,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "create-l5-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "create-l5-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "create-l5-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "create-l5-explain"
+        }
+      ]
+    },
+    {
+      "id": "create-l6",
+      "islandKey": "create",
+      "seq": 6,
+      "title": "创客发布会",
+      "summary": "大方展示作品，诚实说出你的想法。",
+      "knowledgePoints": [
+        "review_create"
+      ],
+      "indicators": [
+        "T12",
+        "S8",
+        "V1"
+      ],
+      "minutes": 9,
+      "status": "published",
+      "steps": [
+        {
+          "key": "observe",
+          "label": "观察",
+          "questionId": "create-l6-observe"
+        },
+        {
+          "key": "predict",
+          "label": "预测",
+          "questionId": "create-l6-predict"
+        },
+        {
+          "key": "try",
+          "label": "尝试",
+          "questionId": "create-l6-try"
+        },
+        {
+          "key": "explain",
+          "label": "解释",
+          "questionId": "create-l6-explain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "create-l1-observe",
+      "levelId": "create-l1",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "你想让小芽帮你写绘本，第一步应该做什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "想好主角、地点和想要的结果"
+          },
+          {
+            "id": "b",
+            "text": "直接说「写个故事」"
+          },
+          {
+            "id": "c",
+            "text": "把书合上"
+          }
+        ]
+      },
+      "answer": "想好主角、地点和想要的结果",
+      "explanation": "先想清楚要什么，才能给 AI 说清楚。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l1-predict",
+      "levelId": "create-l1",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽给的故事建议，应该怎么用？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "选一个再修改，让它变成我自己的"
+          },
+          {
+            "id": "b",
+            "text": "一字不改地交上去"
+          },
+          {
+            "id": "c",
+            "text": "全部丢掉"
+          }
+        ]
+      },
+      "answer": "选一个再修改，让它变成我自己的",
+      "explanation": "AI 给建议，我来选择和修改，这才是真正的合作。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l1-try",
+      "levelId": "create-l1",
+      "step": "try",
+      "seq": 2,
+      "type": "prompt_builder",
+      "difficulty": 1,
+      "prompt": "写三格绘本的开头，把提示词说清楚。",
+      "payload": {
+        "intro": "{role}，请帮我写一个三格绘本，主角是 {detail}，用 {format} 来写。",
+        "slots": [
+          {
+            "key": "role",
+            "label": "角色",
+            "options": [
+              {
+                "text": "儿童故事作家",
+                "ok": true
+              },
+              {
+                "text": "路人",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "detail",
+            "label": "细节",
+            "options": [
+              {
+                "text": "小芽机器人送月球快递，结局很温暖",
+                "ok": true
+              },
+              {
+                "text": "随便",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "key": "format",
+            "label": "格式",
+            "options": [
+              {
+                "text": "每格一两句话",
+                "ok": true
+              },
+              {
+                "text": "越长越好",
+                "ok": false
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "role": [
+          "儿童故事作家"
+        ],
+        "detail": [
+          "小芽机器人送月球快递，结局很温暖"
+        ],
+        "format": [
+          "每格一两句话"
+        ]
+      },
+      "explanation": "角色、细节、格式都清楚，小芽写的绘本才合你的心意。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l1-explain",
+      "levelId": "create-l1",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "为什么说这篇绘本是「我和小芽一起完成的」？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "因为小芽给了建议，我做了选择和修改"
+          },
+          {
+            "id": "b",
+            "text": "因为小芽全帮我做了"
+          },
+          {
+            "id": "c",
+            "text": "因为是我一个人写的"
+          }
+        ]
+      },
+      "answer": "因为小芽给了建议，我做了选择和修改",
+      "explanation": "AI 是帮手，作品的灵魂来自你自己。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l2-observe",
+      "levelId": "create-l2",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "想让小芽做个「凑十」小游戏，哪条规则最清楚？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "点击两张数字卡片，加起来等于 10 就得分"
+          },
+          {
+            "id": "b",
+            "text": "做一个好玩的游戏"
+          },
+          {
+            "id": "c",
+            "text": "弄点数字"
+          }
+        ]
+      },
+      "answer": "点击两张数字卡片，加起来等于 10 就得分",
+      "explanation": "规则要说清楚做什么、怎样算对。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l2-predict",
+      "levelId": "create-l2",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "游戏规则写得太复杂，会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "同学们不知道怎么玩"
+          },
+          {
+            "id": "b",
+            "text": "游戏会更好玩"
+          },
+          {
+            "id": "c",
+            "text": "小芽会很开心"
+          }
+        ]
+      },
+      "answer": "同学们不知道怎么玩",
+      "explanation": "规则越清楚，别人越容易上手。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l2-try",
+      "levelId": "create-l2",
+      "step": "try",
+      "seq": 2,
+      "type": "drag_classify",
+      "difficulty": 1,
+      "prompt": "哪些是设计游戏必须说清楚的？",
+      "payload": {
+        "items": [
+          {
+            "id": "it0",
+            "text": "游戏目标"
+          },
+          {
+            "id": "it1",
+            "text": "怎么算赢"
+          },
+          {
+            "id": "it2",
+            "text": "有几个关卡"
+          },
+          {
+            "id": "it3",
+            "text": "页面用什么颜色"
+          }
+        ],
+        "categories": [
+          {
+            "id": "c0",
+            "text": "必须说清楚"
+          },
+          {
+            "id": "c1",
+            "text": "可有可无"
+          }
+        ]
+      },
+      "answer": {
+        "游戏目标": "必须说清楚",
+        "怎么算赢": "必须说清楚",
+        "有几个关卡": "必须说清楚",
+        "页面用什么颜色": "可有可无"
+      },
+      "explanation": "目标、规则、难度必须清楚，颜色只是锦上添花。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l2-explain",
+      "levelId": "create-l2",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "你设计的小游戏，谁来决定能不能发布？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我自己检查，再请老师或家长帮忙看"
+          },
+          {
+            "id": "b",
+            "text": "小芽说发就发"
+          },
+          {
+            "id": "c",
+            "text": "不用给任何人看"
+          }
+        ]
+      },
+      "answer": "我自己检查，再请老师或家长帮忙看",
+      "explanation": "作品要自己负责，也要请大人一起把关。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l3-observe",
+      "levelId": "create-l3",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "海报上最醒目的一句话应该是？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不把家庭住址告诉 AI"
+          },
+          {
+            "id": "b",
+            "text": "今天天气很好"
+          },
+          {
+            "id": "c",
+            "text": "请给我点赞"
+          }
+        ]
+      },
+      "answer": "不把家庭住址告诉 AI",
+      "explanation": "海报的主题句要短、要清楚、能一下子记住。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l3-predict",
+      "levelId": "create-l3",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "海报的标题短一点好，还是长一点好？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "短一点，一下就能记住"
+          },
+          {
+            "id": "b",
+            "text": "越长越好"
+          },
+          {
+            "id": "c",
+            "text": "越复杂越好"
+          }
+        ]
+      },
+      "answer": "短一点，一下就能记住",
+      "explanation": "标题短而有力，别人才会停下来看。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l3-try",
+      "levelId": "create-l3",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "补全海报上的安全提示：保护隐私，___ 不说。",
+      "payload": {
+        "parts": [
+          "保护隐私，",
+          " 不说。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "住址",
+              "天气"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "住址"
+      ],
+      "explanation": "住址是最需要保护的隐私之一。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l3-explain",
+      "levelId": "create-l3",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "做海报时，小芽给了建议，你会怎么做？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "参考它，然后改成我自己的想法"
+          },
+          {
+            "id": "b",
+            "text": "照抄不改"
+          },
+          {
+            "id": "c",
+            "text": "完全不听"
+          }
+        ]
+      },
+      "answer": "参考它，然后改成我自己的想法",
+      "explanation": "AI 的建议是灵感，最后的作品要有你的想法。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l4-observe",
+      "levelId": "create-l4",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽提出的第一个故事建议是「用火箭飞上去」。你觉得它怎么样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "有意思，但要看是不是适合小朋友"
+          },
+          {
+            "id": "b",
+            "text": "一定最好"
+          },
+          {
+            "id": "c",
+            "text": "一定最差"
+          }
+        ]
+      },
+      "answer": "有意思，但要看是不是适合小朋友",
+      "explanation": "评价 AI 的建议，要看它是否安全、简单、有意义。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l4-predict",
+      "levelId": "create-l4",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "小芽的建议也可能不合适吗？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "会，可能太复杂，或者不合适"
+          },
+          {
+            "id": "b",
+            "text": "不会，它总是对的"
+          },
+          {
+            "id": "c",
+            "text": "只有画画才会"
+          }
+        ]
+      },
+      "answer": "会，可能太复杂，或者不合适",
+      "explanation": "AI 的建议要人来把关。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l4-try",
+      "levelId": "create-l4",
+      "step": "try",
+      "seq": 2,
+      "type": "multi_select",
+      "difficulty": 1,
+      "prompt": "哪些建议是适合小朋友的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "安全的"
+          },
+          {
+            "id": "b",
+            "text": "简单能看懂的"
+          },
+          {
+            "id": "c",
+            "text": "有趣又有意义的"
+          },
+          {
+            "id": "d",
+            "text": "让人做危险事情的"
+          }
+        ]
+      },
+      "answer": [
+        "安全的",
+        "简单能看懂的",
+        "有趣又有意义的"
+      ],
+      "explanation": "安全、简单、有趣，是好建议的三把尺子。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l4-explain",
+      "levelId": "create-l4",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "给小芽建议打分的标准是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "安全、有趣、我能看明白"
+          },
+          {
+            "id": "b",
+            "text": "越长越好"
+          },
+          {
+            "id": "c",
+            "text": "越难越好"
+          }
+        ]
+      },
+      "answer": "安全、有趣、我能看明白",
+      "explanation": "用这三把尺子，就能选出好建议。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l5-observe",
+      "levelId": "create-l5",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "「AI 协作声明」是做什么用的？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "说明哪些是 AI 帮的、哪些是我自己想的"
+          },
+          {
+            "id": "b",
+            "text": "给作品打分"
+          },
+          {
+            "id": "c",
+            "text": "让作品更好看"
+          }
+        ]
+      },
+      "answer": "说明哪些是 AI 帮的、哪些是我自己想的",
+      "explanation": "声明让大家知道你怎样使用了 AI，这是诚实的表现。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l5-predict",
+      "levelId": "create-l5",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "没有写协作声明的作品会怎样？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "别人不知道想法是谁的"
+          },
+          {
+            "id": "b",
+            "text": "会变得更漂亮"
+          },
+          {
+            "id": "c",
+            "text": "一点也不影响"
+          }
+        ]
+      },
+      "answer": "别人不知道想法是谁的",
+      "explanation": "写清楚分工，是对自己和读者的尊重。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l5-try",
+      "levelId": "create-l5",
+      "step": "try",
+      "seq": 2,
+      "type": "fill_blank",
+      "difficulty": 1,
+      "prompt": "补全声明：这篇绘本里，小芽给了我 ___，我选择了这个建议，并修改了 ___。",
+      "payload": {
+        "parts": [
+          "这篇绘本里，小芽给了我 ",
+          "，我选择了这个建议，并修改了 ",
+          "。"
+        ],
+        "blanks": [
+          {
+            "options": [
+              "三个建议",
+              "一块糖"
+            ]
+          },
+          {
+            "options": [
+              "结局",
+              "价格"
+            ]
+          }
+        ]
+      },
+      "answer": [
+        "三个建议",
+        "结局"
+      ],
+      "explanation": "把 AI 帮了什么、自己改了什么说清楚，就是一份好声明。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l5-explain",
+      "levelId": "create-l5",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "诚实说明 AI 的帮忙，有什么好处？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "别人会更相信我"
+          },
+          {
+            "id": "b",
+            "text": "会让作品变短"
+          },
+          {
+            "id": "c",
+            "text": "一点用都没有"
+          }
+        ]
+      },
+      "answer": "别人会更相信我",
+      "explanation": "诚实是最好的名片，也是负责任的创造。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l6-observe",
+      "levelId": "create-l6",
+      "step": "observe",
+      "seq": 0,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "发布会上介绍你的作品，最应该说清楚的是什么？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我做了什么、我的想法是什么"
+          },
+          {
+            "id": "b",
+            "text": "我用了多久"
+          },
+          {
+            "id": "c",
+            "text": "我的作品最漂亮"
+          }
+        ]
+      },
+      "answer": "我做了什么、我的想法是什么",
+      "explanation": "说清楚作品和想法，听众才能真正了解你。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l6-predict",
+      "levelId": "create-l6",
+      "step": "predict",
+      "seq": 1,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "别人问「这是你自己想的吗」，你会怎么回答？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "诚实说出小芽帮了哪一部分"
+          },
+          {
+            "id": "b",
+            "text": "全说是自己做的"
+          },
+          {
+            "id": "c",
+            "text": "不回答"
+          }
+        ]
+      },
+      "answer": "诚实说出小芽帮了哪一部分",
+      "explanation": "诚实说明分工，反而会让人更信任你。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l6-try",
+      "levelId": "create-l6",
+      "step": "try",
+      "seq": 2,
+      "type": "ordering",
+      "difficulty": 1,
+      "prompt": "把发布会的顺序排好。",
+      "payload": {
+        "items": [
+          {
+            "id": "i1",
+            "text": "介绍想法"
+          },
+          {
+            "id": "i2",
+            "text": "说明 AI 帮了什么"
+          },
+          {
+            "id": "i0",
+            "text": "展示作品"
+          },
+          {
+            "id": "i3",
+            "text": "听取大家的意见"
+          }
+        ]
+      },
+      "answer": [
+        "展示作品",
+        "介绍想法",
+        "说明 AI 帮了什么",
+        "听取大家的意见"
+      ],
+      "explanation": "展示、介绍、说明、听取——完整的发布会。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    },
+    {
+      "id": "create-l6-explain",
+      "levelId": "create-l6",
+      "step": "explain",
+      "seq": 3,
+      "type": "single_choice",
+      "difficulty": 1,
+      "prompt": "这一学期，你和 AI 合作最开心的一件事是？",
+      "payload": {
+        "options": [
+          {
+            "id": "a",
+            "text": "我想到了好点子，AI 帮我把点子做出来"
+          },
+          {
+            "id": "b",
+            "text": "AI 帮我抄完了作业"
+          },
+          {
+            "id": "c",
+            "text": "我什么都没做"
+          }
+        ]
+      },
+      "answer": "我想到了好点子，AI 帮我把点子做出来",
+      "explanation": "你是导演，AI 是助手，好作品来自你们一起。",
+      "version": 1,
+      "status": "published",
+      "sourceType": "original"
+    }
+  ]
+}

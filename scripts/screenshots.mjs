@@ -1,0 +1,116 @@
+// 使用本机 Chrome + CDP 截取真实运行截图（需要服务已启动在 http://127.0.0.1:8788）
+// 运行：node scripts/screenshots.mjs
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const BASE = process.env.BASE_URL ?? "http://127.0.0.1:8788";
+const OUT = resolve(import.meta.dirname, "..", "docs", "screenshots");
+mkdirSync(OUT, { recursive: true });
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+].filter(Boolean);
+const chrome = CHROME_CANDIDATES.find((p) => existsSync(p));
+if (!chrome) {
+  console.error("找不到 Chrome/Edge，跳过截图");
+  process.exit(0);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const port = 9400 + Math.floor(Math.random() * 300);
+const profile = mkdtempSync(join(tmpdir(), "vesper-shot-"));
+const proc = spawn(chrome, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--window-size=1440,900", "about:blank"], { stdio: "ignore" });
+
+let wsUrl;
+for (let i = 0; i < 50; i++) {
+  try {
+    const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+    const page = list.find((t) => t.type === "page");
+    if (page) { wsUrl = page.webSocketDebuggerUrl; break; }
+  } catch {}
+  await sleep(200);
+}
+if (!wsUrl) { console.error("CDP 未就绪"); proc.kill(); process.exit(1); }
+
+const ws = new WebSocket(wsUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0;
+const pending = new Map();
+ws.onmessage = (ev) => {
+  const msg = JSON.parse(ev.data);
+  if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
+};
+const send = (method, params = {}) => new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+const evaluate = async (expression) => {
+  const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+  if (r.result?.exceptionDetails) console.error("eval error:", r.result.exceptionDetails.exception?.description ?? r.result.exceptionDetails.text);
+  return r.result?.result?.value;
+};
+await send("Page.enable");
+await send("Runtime.enable");
+
+async function viewport(width, height, mobile = false) {
+  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
+}
+async function goto(path, wait = 1500) {
+  await send("Page.navigate", { url: BASE + path });
+  await sleep(wait);
+}
+async function shot(name, full = false) {
+  let params = { format: "png", captureBeyondViewport: false };
+  if (full) {
+    const dim = await evaluate("JSON.stringify({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight})");
+    const { w, h } = JSON.parse(dim);
+    params = { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } };
+  }
+  const r = await send("Page.captureScreenshot", params);
+  writeFileSync(join(OUT, name), Buffer.from(r.result.data, "base64"));
+  console.log("saved", name);
+}
+
+await viewport(1440, 900);
+await goto("/login");
+await shot("01-login.png");
+
+// 登录演示家长
+const loginOk = await evaluate(`fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"parent@demo.local",password:"Demo1234!"})}).then(r=>r.ok)`);
+console.log("login:", loginOk);
+
+await goto("/", 1800);
+await shot("02-home.png");
+await goto("/map", 1500);
+await shot("03-map.png");
+await goto("/level/train-l3", 1600);
+await shot("04-level-train.png");
+await goto("/level/data-l5", 1600);
+await shot("05-level-hotspot.png");
+await goto("/level/talk-l2", 1600);
+await shot("05b-level-prompt.png");
+await goto("/wrong", 1500);
+await shot("06-wrong.png");
+await goto("/report", 1800);
+await shot("07-report.png");
+await goto("/workshop", 1600);
+await evaluate(`document.querySelectorAll(".tab-chip")[0]?.click()`);
+await sleep(300);
+await shot("08-workshop.png");
+
+// 管理员
+await goto("/admin", 1200);
+await evaluate(`fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"admin@demo.local",password:"Admin1234!"})}).then(r=>r.ok)`);
+await goto("/admin", 1600);
+await shot("09-admin.png");
+
+// 手机端
+await viewport(390, 844, true);
+await goto("/", 1600);
+await shot("10-mobile-home.png");
+await viewport(1440, 900);
+ws.close();
+proc.kill();
+console.log("截图完成，输出目录：", OUT);

@@ -1,0 +1,982 @@
+import { getDb, nowIso, parseJson, todayKey, tx } from "./db.ts";
+import {
+  ADMIN_COOKIE,
+  SESSION_COOKIE,
+  createSession,
+  destroySession,
+  hashPassword,
+  rateLimit,
+  resolveSession,
+  verifyPassword,
+} from "./auth.ts";
+import { clampHeartbeat, gradeQuestion, simulateClassifier, starsFor } from "./engine.ts";
+import { computeReport, periodStart, reportToCsv, type Period } from "./report.ts";
+import { createAIService, screenContent } from "./ai.ts";
+
+export interface ApiRequest {
+  method: string;
+  path: string;
+  query: URLSearchParams;
+  body: any;
+  cookies: Record<string, string>;
+  ip: string;
+}
+export interface ApiResult {
+  status: number;
+  body: any;
+  headers?: Record<string, string>;
+}
+
+class HttpError extends Error {
+  status: number;
+  code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+const ok = (data: any, status = 200, headers?: Record<string, string>): ApiResult => ({ status, body: { ok: true, data }, headers });
+const fail = (status: number, code: string, message: string): ApiResult => ({ status, body: { ok: false, error: { code, message } } });
+
+const ai = createAIService();
+
+interface ChildRow {
+  id: number;
+  parent_id: number;
+  nickname: string;
+  grade: number;
+  avatar: string;
+  daily_limit_min: number;
+  read_aloud: number;
+}
+interface QuestionRow {
+  id: string;
+  level_id: string;
+  step: string;
+  seq: number;
+  type: string;
+  difficulty: number;
+  prompt: string;
+  payload: string;
+  answer: string;
+  explanation: string;
+  version: number;
+  status: string;
+  source_type: string;
+  source: string | null;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+function requireParent(req: ApiRequest) {
+  const owner = resolveSession(req.cookies[SESSION_COOKIE], "parent");
+  if (!owner) throw new HttpError(401, "UNAUTHENTICATED", "请先登录家长账号");
+  return owner;
+}
+function requireAdmin(req: ApiRequest) {
+  const owner = resolveSession(req.cookies[ADMIN_COOKIE], "admin");
+  if (!owner) throw new HttpError(401, "ADMIN_UNAUTHENTICATED", "请先登录管理员账号");
+  return owner;
+}
+
+function requireChild(req: ApiRequest, parentId: number, childId: number): ChildRow {
+  const child = getDb().prepare(`SELECT * FROM children WHERE id = ?`).get(childId) as unknown as ChildRow | undefined;
+  if (!child || child.parent_id !== parentId) throw new HttpError(404, "CHILD_NOT_FOUND", "找不到这个孩子档案");
+  return child;
+}
+
+function publicQuestion(row: QuestionRow) {
+  return {
+    id: row.id,
+    levelId: row.level_id,
+    step: row.step,
+    seq: row.seq,
+    type: row.type,
+    difficulty: row.difficulty,
+    prompt: row.prompt,
+    payload: parseJson<any>(row.payload, {}),
+    version: row.version,
+  };
+}
+
+/* ---------------- 地图与解锁 ---------------- */
+function islandRows() {
+  return getDb().prepare(`SELECT * FROM islands ORDER BY sort`).all() as unknown as { key: string; name: string; scene: string; tagline: string; ability: string; color: string; icon: string }[];
+}
+function levelRows(islandKey?: string) {
+  const rows = islandKey
+    ? getDb().prepare(`SELECT * FROM levels WHERE island_key = ? ORDER BY seq`).all(islandKey)
+    : getDb().prepare(`SELECT * FROM levels ORDER BY island_key, seq`).all();
+  return rows as unknown as { id: string; island_key: string; seq: number; title: string; summary: string; knowledge_points: string; indicators: string; minutes: number; status: string; steps: string }[];
+}
+function completedLevelIds(childId: number): Set<string> {
+  const rows = getDb().prepare(`SELECT level_id FROM level_progress WHERE child_id = ? AND status = 'completed'`).all(childId) as unknown as { level_id: string }[];
+  return new Set(rows.map((r) => r.level_id));
+}
+function starTotal(childId: number): number {
+  const row = getDb().prepare(`SELECT COALESCE(SUM(amount), 0) AS n FROM star_ledger WHERE child_id = ?`).get(childId) as { n: number };
+  return row.n;
+}
+function starsByLevel(childId: number): Map<string, number> {
+  const rows = getDb().prepare(`SELECT level_id, stars FROM level_progress WHERE child_id = ?`).all(childId) as unknown as { level_id: string; stars: number }[];
+  return new Map(rows.map((r) => [r.level_id, r.stars]));
+}
+function unlockedIslandMap(childId: number) {
+  const islands = islandRows();
+  const levels = levelRows();
+  const done = completedLevelIds(childId);
+  const map = new Map<string, boolean>();
+  islands.forEach((isl, idx) => {
+    if (idx < 2) {
+      map.set(isl.key, true);
+      return;
+    }
+    const prev = islands[idx - 1];
+    const prevDone = levels.filter((l) => l.island_key === prev.key && done.has(l.id)).length;
+    map.set(isl.key, prevDone >= 2);
+  });
+  return map;
+}
+
+function buildMap(childId: number, child: ChildRow) {
+  const islands = islandRows();
+  const levels = levelRows();
+  const done = completedLevelIds(childId);
+  const stars = starsByLevel(childId);
+  const unlocked = unlockedIslandMap(childId);
+  return {
+    child: { id: child.id, nickname: child.nickname, grade: child.grade, avatar: child.avatar, dailyLimitMin: child.daily_limit_min, readAloud: child.read_aloud === 1 },
+    stars: starTotal(childId),
+    islands: islands.map((isl) => {
+      const lvls = levels.filter((l) => l.island_key === isl.key);
+      return {
+        key: isl.key,
+        name: isl.name,
+        scene: isl.scene,
+        tagline: isl.tagline,
+        ability: isl.ability,
+        color: isl.color,
+        icon: isl.icon,
+        unlocked: unlocked.get(isl.key) ?? false,
+        completed: lvls.filter((l) => done.has(l.id)).length,
+        total: lvls.length,
+        levels: lvls.map((l) => ({
+          id: l.id,
+          seq: l.seq,
+          title: l.title,
+          summary: l.summary,
+          minutes: l.minutes,
+          indicators: parseJson<string[]>(l.indicators, []),
+          state: done.has(l.id) ? "completed" : "not_started",
+          stars: stars.get(l.id) ?? 0,
+        })),
+      };
+    }),
+  };
+}
+
+/* ---------------- 徽章 ---------------- */
+const BADGE_CHECKS: { code: string; check: (childId: number) => boolean }[] = [
+  { code: "first_level", check: (c) => completedCount(c) >= 1 },
+  { code: "explorer_6", check: (c) => islandsWithOne(c) >= 6 },
+  { code: "review_master", check: (c) => masteredWrong(c) >= 3 },
+  { code: "eye_of_truth", check: (c) => islandCompleted(c, "detect") >= 3 },
+  { code: "creator", check: (c) => creativeRevisionCount(c) >= 3 },
+  { code: "trainer", check: (c) => islandCompleted(c, "train") >= 6 },
+];
+function completedCount(c: number) {
+  return (getDb().prepare(`SELECT COUNT(*) AS n FROM level_progress WHERE child_id = ? AND status = 'completed'`).get(c) as { n: number }).n;
+}
+function islandsWithOne(c: number) {
+  const done = completedLevelIds(c);
+  const levels = levelRows();
+  return new Set(levels.filter((l) => done.has(l.id)).map((l) => l.island_key)).size;
+}
+function masteredWrong(c: number) {
+  return (getDb().prepare(`SELECT COUNT(*) AS n FROM wrong_questions WHERE child_id = ? AND mastered = 1`).get(c) as { n: number }).n;
+}
+function islandCompleted(c: number, island: string) {
+  const done = completedLevelIds(c);
+  return levelRows(island).filter((l) => done.has(l.id)).length;
+}
+function creativeRevisionCount(c: number) {
+  return (
+    getDb().prepare(`SELECT COUNT(*) AS n FROM creative_revisions r JOIN creative_projects p ON p.id = r.project_id WHERE p.child_id = ?`).get(c) as { n: number }
+  ).n;
+}
+function evaluateBadges(childId: number): { code: string; name: string; description: string }[] {
+  const db = getDb();
+  const earned: { code: string; name: string; description: string }[] = [];
+  for (const b of BADGE_CHECKS) {
+    if (!b.check(childId)) continue;
+    const exists = db.prepare(`SELECT 1 FROM child_badges WHERE child_id = ? AND badge_code = ?`).get(childId, b.code);
+    if (exists) continue;
+    db.prepare(`INSERT INTO child_badges (child_id, badge_code, earned_at) VALUES (?, ?, ?)`).run(childId, b.code, nowIso());
+    const info = db.prepare(`SELECT name, description FROM badges WHERE code = ?`).get(b.code) as { name: string; description: string } | undefined;
+    if (info) earned.push({ code: b.code, name: info.name, description: info.description });
+  }
+  return earned;
+}
+
+/* ---------------- 奖品与完成关卡 ---------------- */
+function completeLevel(childId: number, levelId: string) {
+  const db = getDb();
+  const qs = db.prepare(`SELECT * FROM questions WHERE level_id = ? AND status = 'published' ORDER BY seq`).all(levelId) as unknown as QuestionRow[];
+  if (qs.length === 0) throw new HttpError(404, "LEVEL_EMPTY", "这个关卡还没有题目");
+  const latest = new Map<string, { correct: number }>();
+  for (const q of qs) {
+    const row = db.prepare(`SELECT correct FROM attempts WHERE child_id = ? AND question_id = ? ORDER BY id DESC LIMIT 1`).get(childId, q.id) as { correct: number } | undefined;
+    if (!row) throw new HttpError(400, "STEP_NOT_DONE", "还有步骤没有完成，先把四个步骤都试一遍吧");
+    latest.set(q.id, row);
+  }
+  const predictQ = qs.find((q) => q.step === "predict");
+  const explainQ = qs.find((q) => q.step === "explain");
+  const predictOk = predictQ ? latest.get(predictQ.id)?.correct === 1 : false;
+  const explainOk = explainQ ? latest.get(explainQ.id)?.correct === 1 : false;
+  const stars = starsFor(predictOk, explainOk);
+  const now = nowIso();
+  const newBadges = tx(() => {
+    const prev = db.prepare(`SELECT stars FROM level_progress WHERE child_id = ? AND level_id = ?`).get(childId, levelId) as { stars: number } | undefined;
+    const best = Math.max(prev?.stars ?? 0, stars);
+    db.prepare(
+      `INSERT INTO level_progress (child_id, level_id, stars, status, completed_at, updated_at) VALUES (?, ?, ?, 'completed', ?, ?)
+       ON CONFLICT(child_id, level_id) DO UPDATE SET stars = ?, status = 'completed', completed_at = COALESCE(completed_at, excluded.completed_at), updated_at = excluded.updated_at`,
+    ).run(childId, levelId, best, now, now, best);
+    const insStar = db.prepare(`INSERT OR IGNORE INTO star_ledger (child_id, level_id, reason_key, amount, label, created_at) VALUES (?, ?, ?, ?, ?, ?)`);
+    insStar.run(childId, levelId, "complete", 1, "完成关卡", now);
+    if (predictOk) insStar.run(childId, levelId, "predict", 1, "预测正确", now);
+    if (explainOk) insStar.run(childId, levelId, "explain", 1, "解释完整", now);
+    return evaluateBadges(childId);
+  });
+  return { stars, starTotal: starTotal(childId), newBadges };
+}
+
+/* ---------------- 题目机检 ---------------- */
+function machineCheck(q: any): { ok: boolean; reasons: string[] } {
+  const reasons: string[] = [];
+  const types = ["single_choice", "multi_select", "matching", "ordering", "drag_classify", "fill_blank", "hotspot", "prompt_builder", "canvas_draw", "sim_train"];
+  if (!q || typeof q.prompt !== "string" || !q.prompt.trim()) reasons.push("缺少题干");
+  if (!types.includes(q?.type)) reasons.push("不支持的题型");
+  const p = q?.payload;
+  const a = q?.answer;
+  if (!p || typeof p !== "object") reasons.push("缺少 payload");
+  if (a === undefined || a === null) reasons.push("缺少答案");
+  if (reasons.length === 0) {
+    if (q.type === "single_choice") {
+      const texts = (p.options ?? []).map((o: any) => o.text);
+      if (!texts.includes(a)) reasons.push("答案不在选项中");
+    } else if (q.type === "multi_select") {
+      const texts = (p.options ?? []).map((o: any) => o.text);
+      if (!Array.isArray(a) || a.some((x: string) => !texts.includes(x))) reasons.push("多选答案不在选项中");
+    } else if (q.type === "matching") {
+      const rights = (p.right ?? []).map((o: any) => o.text);
+      if (Object.values(a).some((v) => !rights.includes(v as string))) reasons.push("配对答案不在候选项中");
+    } else if (q.type === "ordering") {
+      const texts = (p.items ?? []).map((o: any) => o.text);
+      if (!Array.isArray(a) || a.length !== texts.length || a.some((x: string) => !texts.includes(x))) reasons.push("排序答案不完整");
+    } else if (q.type === "drag_classify") {
+      const cats = (p.categories ?? []).map((o: any) => o.text);
+      for (const it of p.items ?? []) {
+        if (!a[it.text] || !cats.includes(a[it.text])) reasons.push(`分类项「${it.text}」缺少正确类别`);
+      }
+    } else if (q.type === "fill_blank") {
+      if (!Array.isArray(a) || a.length !== (p.blanks ?? []).length) reasons.push("填空答案数量不符");
+    } else if (q.type === "hotspot") {
+      const ids = (p.spots ?? []).map((s: any) => s.id);
+      if (!Array.isArray(a) || a.some((x: string) => !ids.includes(x))) reasons.push("热点答案不存在");
+    } else if (q.type === "prompt_builder") {
+      for (const s of p.slots ?? []) if (!(a[s.key] ?? []).some((x: any) => (s.options ?? []).some((o: any) => o.text === x && o.ok))) reasons.push(`提示词槽位「${s.label}」缺少合格选项`);
+    }
+  }
+  const screen = screenContent(`${q?.prompt ?? ""} ${q?.explanation ?? ""}`);
+  if (!screen.ok) reasons.push(...screen.reasons);
+  return { ok: reasons.length === 0, reasons };
+}
+
+function adminQuestionView(row: QuestionRow) {
+  return {
+    id: row.id,
+    levelId: row.level_id,
+    step: row.step,
+    seq: row.seq,
+    type: row.type,
+    difficulty: row.difficulty,
+    prompt: row.prompt,
+    payload: parseJson<any>(row.payload, {}),
+    answer: parseJson<any>(row.answer, null),
+    explanation: row.explanation,
+    version: row.version,
+    status: row.status,
+    sourceType: row.source_type,
+    source: row.source,
+    reviewedBy: row.reviewed_by,
+    reviewedAt: row.reviewed_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+/* ---------------- 主路由 ---------------- */
+export async function handleApi(req: ApiRequest): Promise<ApiResult> {
+  const { method, path, query, body } = req;
+  try {
+    const db = getDb();
+
+    if (method === "GET" && path === "/api/health") {
+      return ok({ status: "ok", name: "启明舱 Vesper Pod", time: nowIso() });
+    }
+
+    /* ---- 家长认证 ---- */
+    if (method === "POST" && path === "/api/auth/register") {
+      const email = String(body?.email ?? "").trim().toLowerCase();
+      const password = String(body?.password ?? "");
+      const name = String(body?.name ?? "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, "BAD_EMAIL", "请输入正确的邮箱地址");
+      if (password.length < 8) throw new HttpError(400, "WEAK_PASSWORD", "密码至少需要 8 位");
+      if (!name) throw new HttpError(400, "BAD_NAME", "请填写家长称呼");
+      if (body?.consent !== true) throw new HttpError(400, "CONSENT_REQUIRED", "需要同意儿童个人信息保护规则才能注册");
+      if (!rateLimit(`register:${req.ip}`, 10, 60000)) throw new HttpError(429, "RATE_LIMITED", "操作太快了，请稍后再试");
+      if (db.prepare(`SELECT 1 FROM parents WHERE email = ?`).get(email)) throw new HttpError(409, "EMAIL_TAKEN", "这个邮箱已经注册过了");
+      const now = nowIso();
+      const res = db
+        .prepare(`INSERT INTO parents (email, password_hash, name, created_at) VALUES (?, ?, ?, ?)`)
+        .run(email, hashPassword(password), name, now);
+      const parentId = Number(res.lastInsertRowid);
+      db.prepare(`INSERT INTO consents (parent_id, version, agreed_at, items) VALUES (?, ?, ?, ?)`).run(
+        parentId,
+        "2026-12",
+        now,
+        JSON.stringify(["已阅读并同意《儿童个人信息保护规则》", "已确认是孩子的监护人"]),
+      );
+      const token = createSession("parent", parentId);
+      return ok({ parent: { id: parentId, email, name } }, 201, { "Set-Cookie": cookieFor(SESSION_COOKIE, token) });
+    }
+
+    if (method === "POST" && path === "/api/auth/login") {
+      const email = String(body?.email ?? "").trim().toLowerCase();
+      const password = String(body?.password ?? "");
+      if (!rateLimit(`login:${req.ip}:${email}`, 10, 60000)) throw new HttpError(429, "RATE_LIMITED", "尝试次数太多，请稍后再试");
+      const row = db.prepare(`SELECT id, email, name, password_hash FROM parents WHERE email = ?`).get(email) as
+        | { id: number; email: string; name: string; password_hash: string }
+        | undefined;
+      if (!row || !verifyPassword(password, row.password_hash)) throw new HttpError(401, "BAD_CREDENTIALS", "邮箱或密码不正确");
+      const token = createSession("parent", row.id);
+      return ok({ parent: { id: row.id, email: row.email, name: row.name } }, 200, { "Set-Cookie": cookieFor(SESSION_COOKIE, token) });
+    }
+
+    if (method === "POST" && path === "/api/auth/logout") {
+      destroySession(req.cookies[SESSION_COOKIE] ?? "");
+      return ok({ loggedOut: true }, 200, { "Set-Cookie": cookieFor(SESSION_COOKIE, "", 0) });
+    }
+
+    if (method === "GET" && path === "/api/auth/me") {
+      const owner = requireParent(req);
+      const parent = db.prepare(`SELECT id, email, name FROM parents WHERE id = ?`).get(owner.id) as any;
+      const children = db.prepare(`SELECT id, nickname, grade, avatar, daily_limit_min, read_aloud FROM children WHERE parent_id = ? ORDER BY id`).all(owner.id) as any[];
+      return ok({ parent, children: children.map(childView) });
+    }
+
+    /* ---- 孩子档案 ---- */
+    if (method === "GET" && path === "/api/children") {
+      const owner = requireParent(req);
+      const rows = db.prepare(`SELECT * FROM children WHERE parent_id = ? ORDER BY id`).all(owner.id) as unknown as ChildRow[];
+      return ok(rows.map((c) => ({ ...childView(c), stars: starTotal(c.id), completed: completedLevelIds(c.id).size })));
+    }
+
+    if (method === "POST" && path === "/api/children") {
+      const owner = requireParent(req);
+      const nickname = String(body?.nickname ?? "").trim();
+      const grade = Number(body?.grade ?? 3);
+      if (!nickname || nickname.length > 12) throw new HttpError(400, "BAD_NICKNAME", "昵称需要 1–12 个字（请使用昵称，不要填真实姓名）");
+      if (![1, 2, 3, 4, 5, 6].includes(grade)) throw new HttpError(400, "BAD_GRADE", "年级需要在 1–6 之间");
+      const res = db
+        .prepare(`INSERT INTO children (parent_id, nickname, grade, avatar, daily_limit_min, read_aloud, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+        .run(owner.id, nickname, grade, String(body?.avatar ?? "sprout").slice(0, 20), clampInt(body?.dailyLimitMin, 15, 60, 30), body?.readAloud === false ? 0 : 1, nowIso());
+      return ok({ id: Number(res.lastInsertRowid), nickname, grade }, 201);
+    }
+
+    let m = path.match(/^\/api\/children\/(\d+)$/);
+    if (m && method === "PATCH") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const nickname = body?.nickname !== undefined ? String(body.nickname).trim() : child.nickname;
+      const grade = body?.grade !== undefined ? Number(body.grade) : child.grade;
+      if (!nickname || nickname.length > 12) throw new HttpError(400, "BAD_NICKNAME", "昵称需要 1–12 个字");
+      if (![1, 2, 3, 4, 5, 6].includes(grade)) throw new HttpError(400, "BAD_GRADE", "年级需要在 1–6 之间");
+      db.prepare(`UPDATE children SET nickname = ?, grade = ?, avatar = ?, daily_limit_min = ?, read_aloud = ? WHERE id = ?`).run(
+        nickname,
+        grade,
+        String(body?.avatar ?? child.avatar).slice(0, 20),
+        clampInt(body?.dailyLimitMin ?? child.daily_limit_min, 15, 60, 30),
+        (body?.readAloud === undefined ? child.read_aloud : body.readAloud ? 1 : 0) as number,
+        child.id,
+      );
+      return ok({ updated: true });
+    }
+    if (m && method === "DELETE") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      tx(() => {
+        const id = child.id;
+        const projects = db.prepare(`SELECT id FROM creative_projects WHERE child_id = ?`).all(id) as unknown as { id: number }[];
+        for (const p of projects) db.prepare(`DELETE FROM creative_revisions WHERE project_id = ?`).run(p.id);
+        db.prepare(`DELETE FROM creative_projects WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM attempts WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM level_progress WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM star_ledger WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM wrong_questions WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM child_badges WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM learning_sessions WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM children WHERE id = ?`).run(id);
+      });
+      return ok({ deleted: true });
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/map$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      return ok(buildMap(child.id, child));
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/wrong-questions$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const island = query.get("island");
+      const rows = db
+        .prepare(
+          `SELECT w.id, w.question_id, w.question_version, w.last_answer, w.correct_answer, w.explanation, w.wrong_count, w.retry_count, w.streak, w.mastered, w.updated_at,
+                  q.prompt, q.type, q.payload, q.level_id, q.step, l.title AS level_title, l.island_key, i.name AS island_name
+           FROM wrong_questions w JOIN questions q ON q.id = w.question_id JOIN levels l ON l.id = q.level_id JOIN islands i ON i.key = l.island_key
+           WHERE w.child_id = ? ORDER BY w.mastered ASC, w.updated_at DESC`,
+        )
+        .all(child.id) as any[];
+      const list = rows
+        .filter((r) => !island || r.island_key === island)
+        .map((r) => ({
+          id: r.id,
+          questionId: r.question_id,
+          questionVersion: r.question_version,
+          prompt: r.prompt,
+          type: r.type,
+          payload: parseJson<any>(r.payload, {}),
+          levelId: r.level_id,
+          levelTitle: r.level_title,
+          islandKey: r.island_key,
+          islandName: r.island_name,
+          explanation: r.explanation,
+          wrongCount: r.wrong_count,
+          retryCount: r.retry_count,
+          streak: r.streak,
+          mastered: r.mastered === 1,
+          updatedAt: r.updated_at,
+        }));
+      return ok(list);
+    }
+
+    m = path.match(/^\/api\/wrong-questions\/(\d+)\/retry$/);
+    if (m && method === "POST") {
+      const owner = requireParent(req);
+      const wq = db
+        .prepare(`SELECT w.*, c.parent_id FROM wrong_questions w JOIN children c ON c.id = w.child_id WHERE w.id = ?`)
+        .get(Number(m[1])) as any;
+      if (!wq || wq.parent_id !== owner.id) throw new HttpError(404, "WRONG_NOT_FOUND", "找不到这道错题");
+      const q = db.prepare(`SELECT * FROM questions WHERE id = ?`).get(wq.question_id) as unknown as QuestionRow | undefined;
+      if (!q) throw new HttpError(404, "QUESTION_NOT_FOUND", "题目不存在");
+      const grade = gradeQuestion({ id: q.id, type: q.type as any, payload: parseJson<any>(q.payload, {}), answer: parseJson<any>(q.answer, null), step: q.step }, body?.answer);
+      let streak = 0;
+      let mastered = 0;
+      if (grade.correct) {
+        streak = wq.streak + 1;
+        mastered = streak >= 2 ? 1 : 0;
+      }
+      db.prepare(`UPDATE wrong_questions SET retry_count = retry_count + 1, streak = ?, mastered = ?, updated_at = ? WHERE id = ?`).run(streak, mastered, nowIso(), wq.id);
+      const newBadges = evaluateBadges(wq.child_id);
+      return ok({ correct: grade.correct, detail: grade.detail, explanation: q.explanation, streak, mastered: mastered === 1, newBadges });
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/report$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const period = parsePeriod(query.get("period"));
+      const report = computeReport(child.id, period);
+      if (!report) throw new HttpError(404, "REPORT_EMPTY", "暂时没有可统计的数据");
+      let summary = report.summary;
+      if (query.get("ai") === "1") {
+        summary = await ai.generateParentSummary({
+          nickname: child.nickname,
+          grade: child.grade,
+          levelsCompleted: report.stats.levelsCompleted,
+          questions: report.stats.questions,
+          firstAccuracy: report.stats.firstAccuracy,
+          minutes: report.stats.minutes,
+          weakPoints: report.weakPoints.map((w) => w.name),
+        });
+      }
+      return ok({ ...report, summary, aiProvider: ai.provider });
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/report\/export$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const report = computeReport(child.id, parsePeriod(query.get("period")));
+      if (!report) throw new HttpError(404, "REPORT_EMPTY", "暂时没有可导出的数据");
+      return { status: 200, body: reportToCsv(report), headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="vesper-report-${child.id}.csv"` } };
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/export$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const data = {
+        exportedAt: nowIso(),
+        child: childView(child),
+        map: buildMap(child.id, child),
+        report: computeReport(child.id, "all"),
+        projects: db.prepare(`SELECT * FROM creative_projects WHERE child_id = ?`).all(child.id),
+      };
+      return ok(data);
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/heartbeat$/);
+    if (m && method === "POST") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const seconds = clampHeartbeat(Number(body?.seconds ?? 0));
+      if (seconds > 0) {
+        const day = todayKey();
+        db.prepare(
+          `INSERT INTO learning_sessions (child_id, day, active_seconds, updated_at) VALUES (?, ?, ?, ?)
+           ON CONFLICT(child_id, day) DO UPDATE SET active_seconds = active_seconds + excluded.active_seconds, updated_at = excluded.updated_at`,
+        ).run(child.id, day, seconds, nowIso());
+      }
+      return ok({ recorded: seconds });
+    }
+
+    m = path.match(/^\/api\/children\/(\d+)\/badges$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const all = db.prepare(`SELECT code, name, description FROM badges ORDER BY code`).all() as any[];
+      const earned = db.prepare(`SELECT badge_code, earned_at FROM child_badges WHERE child_id = ?`).all(child.id) as any[];
+      return ok(all.map((b) => ({ ...b, earned: earned.some((e) => e.badge_code === b.code), earnedAt: earned.find((e) => e.badge_code === b.code)?.earned_at ?? null })));
+    }
+
+    /* ---- 关卡 ---- */
+    m = path.match(/^\/api\/levels\/([a-z0-9-]+)$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const childId = Number(query.get("childId"));
+      const child = requireChild(req, owner.id, childId);
+      const level = db.prepare(`SELECT * FROM levels WHERE id = ?`).get(m[1]) as any;
+      if (!level) throw new HttpError(404, "LEVEL_NOT_FOUND", "关卡不存在");
+      const unlocked = unlockedIslandMap(child.id);
+      if (!unlocked.get(level.island_key)) throw new HttpError(403, "ISLAND_LOCKED", "这座岛还没有解锁，先完成前面的岛吧");
+      const island = db.prepare(`SELECT * FROM islands WHERE key = ?`).get(level.island_key) as any;
+      const qs = db.prepare(`SELECT * FROM questions WHERE level_id = ? AND status = 'published' ORDER BY seq`).all(level.id) as unknown as QuestionRow[];
+      const steps = qs.map((q) => {
+        const att = db.prepare(`SELECT correct, answer, created_at FROM attempts WHERE child_id = ? AND question_id = ? ORDER BY id DESC LIMIT 1`).get(child.id, q.id) as { correct: number; answer: string; created_at: string } | undefined;
+        return {
+          key: q.step,
+          label: stepLabel(q.step),
+          question: publicQuestion(q),
+          attempt: att ? { correct: att.correct === 1, answer: parseJson<any>(att.answer, null) } : null,
+        };
+      });
+      const progress = db.prepare(`SELECT stars, status FROM level_progress WHERE child_id = ? AND level_id = ?`).get(child.id, level.id) as { stars: number; status: string } | undefined;
+      return ok({
+        level: { id: level.id, title: level.title, summary: level.summary, minutes: level.minutes, seq: level.seq, islandKey: level.island_key, indicators: parseJson<string[]>(level.indicators, []) },
+        island: { key: island.key, name: island.name, scene: island.scene, color: island.color },
+        steps,
+        progress: { stars: progress?.stars ?? 0, status: progress?.status ?? "not_started" },
+        simulatorRule: "table_v1",
+      });
+    }
+
+    m = path.match(/^\/api\/levels\/([a-z0-9-]+)\/attempts$/);
+    if (m && method === "POST") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(body?.childId));
+      const level = db.prepare(`SELECT * FROM levels WHERE id = ?`).get(m[1]) as any;
+      if (!level) throw new HttpError(404, "LEVEL_NOT_FOUND", "关卡不存在");
+      if (!unlockedIslandMap(child.id).get(level.island_key)) throw new HttpError(403, "ISLAND_LOCKED", "这座岛还没有解锁");
+      const q = db.prepare(`SELECT * FROM questions WHERE id = ? AND level_id = ? AND status = 'published'`).get(String(body?.questionId ?? ""), level.id) as unknown as QuestionRow | undefined;
+      if (!q) throw new HttpError(404, "QUESTION_NOT_FOUND", "题目不存在或已下架");
+      const idem = body?.idempotencyKey ? String(body.idempotencyKey).slice(0, 80) : null;
+      if (idem) {
+        const prev = db.prepare(`SELECT correct, answer FROM attempts WHERE child_id = ? AND idempotency_key = ?`).get(child.id, idem) as { correct: number; answer: string } | undefined;
+        if (prev) {
+          return ok({ correct: prev.correct === 1, detail: "已提交过，结果不变", explanation: q.explanation, correctAnswer: parseJson<any>(q.answer, null), idempotent: true });
+        }
+      }
+      const grade = gradeQuestion({ id: q.id, type: q.type as any, payload: parseJson<any>(q.payload, {}), answer: parseJson<any>(q.answer, null), step: q.step }, body?.answer);
+      const now = nowIso();
+      tx(() => {
+        db.prepare(
+          `INSERT INTO attempts (child_id, level_id, question_id, question_version, step, answer, correct, idempotency_key, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ).run(child.id, level.id, q.id, q.version, q.step, JSON.stringify(body?.answer ?? null), grade.correct ? 1 : 0, idem, now);
+        if (!grade.correct) {
+          const existing = db.prepare(`SELECT id FROM wrong_questions WHERE child_id = ? AND question_id = ?`).get(child.id, q.id) as { id: number } | undefined;
+          if (existing) {
+            db.prepare(`UPDATE wrong_questions SET wrong_count = wrong_count + 1, streak = 0, mastered = 0, last_answer = ?, explanation = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(body?.answer ?? null), q.explanation, now, existing.id);
+          } else {
+            db.prepare(
+              `INSERT INTO wrong_questions (child_id, question_id, question_version, last_answer, correct_answer, explanation, wrong_count, streak, mastered, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, 0, 0, ?)`,
+            ).run(child.id, q.id, q.version, JSON.stringify(body?.answer ?? null), JSON.stringify(parseJson<any>(q.answer, null)), q.explanation, now);
+          }
+        }
+        db.prepare(
+          `INSERT INTO level_progress (child_id, level_id, stars, status, updated_at) VALUES (?, ?, 0, 'in_progress', ?)
+           ON CONFLICT(child_id, level_id) DO UPDATE SET updated_at = excluded.updated_at`,
+        ).run(child.id, level.id, now);
+      });
+      return ok({ correct: grade.correct, detail: grade.detail, explanation: q.explanation, correctAnswer: parseJson<any>(q.answer, null) });
+    }
+
+    m = path.match(/^\/api\/levels\/([a-z0-9-]+)\/complete$/);
+    if (m && method === "POST") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(body?.childId));
+      const result = completeLevel(child.id, m[1]);
+      return ok(result);
+    }
+
+    /* ---- 规则模拟（训练岛） ---- */
+    if (method === "POST" && path === "/api/sim/classifier") {
+      requireParent(req);
+      const cats = clampInt(body?.cats, 0, 6, 0);
+      const dogs = clampInt(body?.dogs, 0, 6, 0);
+      return ok(simulateClassifier(cats, dogs, clampInt(body?.tests, 1, 3, 3)));
+    }
+
+    /* ---- 创作工坊 ---- */
+    m = path.match(/^\/api\/children\/(\d+)\/projects$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const rows = db.prepare(`SELECT * FROM creative_projects WHERE child_id = ? ORDER BY updated_at DESC`).all(child.id) as any[];
+      return ok(
+        rows.map((p) => ({
+          id: p.id,
+          template: p.template,
+          title: p.title,
+          data: parseJson<any>(p.data, {}),
+          createdAt: p.created_at,
+          updatedAt: p.updated_at,
+          revisions: (db.prepare(`SELECT COUNT(*) AS n FROM creative_revisions WHERE project_id = ?`).get(p.id) as { n: number }).n,
+        })),
+      );
+    }
+    if (m && method === "POST") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(m[1]));
+      const template = String(body?.template ?? "storybook");
+      const title = String(body?.title ?? "我的作品").slice(0, 40);
+      const now = nowIso();
+      const projectId = tx(() => {
+        const res = db
+          .prepare(`INSERT INTO creative_projects (child_id, template, title, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`)
+          .run(child.id, template, title, JSON.stringify(body?.data ?? {}), now, now);
+        const id = Number(res.lastInsertRowid);
+        db.prepare(
+          `INSERT INTO creative_revisions (project_id, revision, data, reason, ai_suggestions, declaration, created_at) VALUES (?, 1, ?, ?, ?, ?, ?)`,
+        ).run(id, JSON.stringify(body?.data ?? {}), String(body?.reason ?? "第一次创作"), JSON.stringify(body?.aiSuggestions ?? []), String(body?.declaration ?? ""), now);
+        return id;
+      });
+      evaluateBadges(child.id);
+      return ok({ id: projectId }, 201);
+    }
+
+    m = path.match(/^\/api\/projects\/(\d+)$/);
+    if (m && method === "GET") {
+      const owner = requireParent(req);
+      const p = db.prepare(`SELECT p.*, c.parent_id FROM creative_projects p JOIN children c ON c.id = p.child_id WHERE p.id = ?`).get(Number(m[1])) as any;
+      if (!p || p.parent_id !== owner.id) throw new HttpError(404, "PROJECT_NOT_FOUND", "作品不存在");
+      const revisions = db.prepare(`SELECT * FROM creative_revisions WHERE project_id = ? ORDER BY revision DESC`).all(p.id) as any[];
+      return ok({
+        id: p.id,
+        childId: p.child_id,
+        template: p.template,
+        title: p.title,
+        data: parseJson<any>(p.data, {}),
+        revisions: revisions.map((r) => ({
+          id: r.id,
+          revision: r.revision,
+          data: parseJson<any>(r.data, {}),
+          reason: r.reason,
+          aiSuggestions: parseJson<any>(r.ai_suggestions, []),
+          declaration: r.declaration,
+          createdAt: r.created_at,
+        })),
+      });
+    }
+    if (m && method === "PATCH") {
+      const owner = requireParent(req);
+      const p = db.prepare(`SELECT p.*, c.parent_id FROM creative_projects p JOIN children c ON c.id = p.child_id WHERE p.id = ?`).get(Number(m[1])) as any;
+      if (!p || p.parent_id !== owner.id) throw new HttpError(404, "PROJECT_NOT_FOUND", "作品不存在");
+      const now = nowIso();
+      const maxRev = (db.prepare(`SELECT COALESCE(MAX(revision), 0) AS n FROM creative_revisions WHERE project_id = ?`).get(p.id) as { n: number }).n;
+      tx(() => {
+        db.prepare(`INSERT INTO creative_revisions (project_id, revision, data, reason, ai_suggestions, declaration, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`).run(
+          p.id,
+          maxRev + 1,
+          JSON.stringify(body?.data ?? parseJson<any>(p.data, {})),
+          String(body?.reason ?? "修改并保存"),
+          JSON.stringify(body?.aiSuggestions ?? []),
+          String(body?.declaration ?? ""),
+          now,
+        );
+        db.prepare(`UPDATE creative_projects SET data = ?, title = ?, updated_at = ? WHERE id = ?`).run(
+          JSON.stringify(body?.data ?? parseJson<any>(p.data, {})),
+          String(body?.title ?? p.title).slice(0, 40),
+          now,
+          p.id,
+        );
+      });
+      const newBadges = evaluateBadges(p.child_id);
+      return ok({ id: p.id, revision: maxRev + 1, newBadges });
+    }
+
+    /* ---- AI 服务 ---- */
+    if (method === "POST" && path === "/api/ai/creative-draft") {
+      const owner = requireParent(req);
+      requireChild(req, owner.id, Number(body?.childId));
+      if (!rateLimit(`ai:${owner.id}`, 20, 60000)) throw new HttpError(429, "RATE_LIMITED", "AI 调用太频繁，请稍后再试");
+      const started = Date.now();
+      try {
+        const draft = await ai.generateCreativeDraft({
+          template: String(body?.template ?? "storybook"),
+          role: body?.role,
+          scene: body?.scene,
+          goal: body?.goal,
+          age: body?.age,
+        });
+        db.prepare(`INSERT INTO ai_logs (kind, provider, status, latency_ms, created_at) VALUES ('creative_draft', ?, 'ok', ?, ?)`).run(ai.provider, Date.now() - started, nowIso());
+        return ok(draft);
+      } catch (e) {
+        const code = (e as Error).message === "AI_NOT_CONFIGURED" ? "AI_NOT_CONFIGURED" : "AI_FAILED";
+        db.prepare(`INSERT INTO ai_logs (kind, provider, status, latency_ms, created_at) VALUES ('creative_draft', ?, ?, ?, ?)`).run(ai.provider, code, Date.now() - started, nowIso());
+        throw new HttpError(code === "AI_NOT_CONFIGURED" ? 503 : 502, code, code === "AI_NOT_CONFIGURED" ? "真实模型还没有配置，已可继续使用演示模式" : "模型调用失败，请稍后再试或使用演示模式");
+      }
+    }
+
+    if (method === "POST" && path === "/api/ai/hint") {
+      const owner = requireParent(req);
+      requireChild(req, owner.id, Number(body?.childId));
+      const q = db.prepare(`SELECT prompt, step FROM questions WHERE id = ?`).get(String(body?.questionId ?? "")) as { prompt: string; step: string } | undefined;
+      if (!q) throw new HttpError(404, "QUESTION_NOT_FOUND", "题目不存在");
+      const hint = await ai.generateHint({ prompt: q.prompt, step: q.step });
+      return ok({ hint });
+    }
+
+    /* ---- 管理员认证 ---- */
+    if (method === "POST" && path === "/api/admin/login") {
+      const email = String(body?.email ?? "").trim().toLowerCase();
+      const password = String(body?.password ?? "");
+      if (!rateLimit(`admin-login:${req.ip}`, 10, 60000)) throw new HttpError(429, "RATE_LIMITED", "尝试次数太多，请稍后再试");
+      const row = db.prepare(`SELECT id, email, name, role, password_hash FROM admins WHERE email = ?`).get(email) as any;
+      if (!row || !verifyPassword(password, row.password_hash)) throw new HttpError(401, "BAD_CREDENTIALS", "管理员邮箱或密码不正确");
+      const token = createSession("admin", row.id);
+      return ok({ admin: { id: row.id, email: row.email, name: row.name, role: row.role } }, 200, { "Set-Cookie": cookieFor(ADMIN_COOKIE, token) });
+    }
+    if (method === "POST" && path === "/api/admin/logout") {
+      destroySession(req.cookies[ADMIN_COOKIE] ?? "");
+      return ok({ loggedOut: true }, 200, { "Set-Cookie": cookieFor(ADMIN_COOKIE, "", 0) });
+    }
+    if (method === "GET" && path === "/api/admin/me") {
+      const owner = requireAdmin(req);
+      const row = db.prepare(`SELECT id, email, name, role FROM admins WHERE id = ?`).get(owner.id) as any;
+      return ok({ admin: row });
+    }
+
+    /* ---- 管理员：概览、题目管理 ---- */
+    if (method === "GET" && path === "/api/admin/overview") {
+      requireAdmin(req);
+      const count = (sql: string) => (db.prepare(sql).get() as { n: number }).n;
+      return ok({
+        questions: count(`SELECT COUNT(*) AS n FROM questions`),
+        published: count(`SELECT COUNT(*) AS n FROM questions WHERE status = 'published'`),
+        draft: count(`SELECT COUNT(*) AS n FROM questions WHERE status = 'draft'`),
+        archived: count(`SELECT COUNT(*) AS n FROM questions WHERE status = 'archived'`),
+        levels: count(`SELECT COUNT(*) AS n FROM levels`),
+        parents: count(`SELECT COUNT(*) AS n FROM parents`),
+        children: count(`SELECT COUNT(*) AS n FROM children`),
+        attempts: count(`SELECT COUNT(*) AS n FROM attempts`),
+        aiProvider: ai.provider,
+      });
+    }
+
+    if (method === "GET" && path === "/api/admin/questions") {
+      requireAdmin(req);
+      const status = query.get("status");
+      const island = query.get("island");
+      const rows = db
+        .prepare(
+          `SELECT q.*, l.title AS level_title, COALESCE(l.island_key, q.island_key) AS island_key, COALESCE(i.name, i2.name) AS island_name
+           FROM questions q LEFT JOIN levels l ON l.id = q.level_id
+           LEFT JOIN islands i ON i.key = l.island_key
+           LEFT JOIN islands i2 ON i2.key = q.island_key
+           ORDER BY q.level_id, q.seq`,
+        )
+        .all() as any[];
+      const list = rows
+        .filter((r) => (!status || r.status === status) && (!island || r.island_key === island))
+        .map((r) => ({ ...adminQuestionView(r), levelTitle: r.level_title, islandKey: r.island_key, islandName: r.island_name, check: machineCheck({ prompt: r.prompt, type: r.type, payload: parseJson<any>(r.payload, {}), answer: parseJson<any>(r.answer, null), explanation: r.explanation }) }));
+      return ok(list);
+    }
+
+    m = path.match(/^\/api\/admin\/questions\/([a-z0-9-]+)\/review$/);
+    if (m && method === "POST") {
+      const owner = requireAdmin(req);
+      const q = db.prepare(`SELECT * FROM questions WHERE id = ?`).get(m[1]) as unknown as QuestionRow | undefined;
+      if (!q) throw new HttpError(404, "QUESTION_NOT_FOUND", "题目不存在");
+      const action = String(body?.action ?? "");
+      const comment = String(body?.comment ?? "").slice(0, 300);
+      const now = nowIso();
+      const admin = db.prepare(`SELECT name FROM admins WHERE id = ?`).get(owner.id) as { name: string };
+      let next = "";
+      if (action === "approve") {
+        const check = machineCheck({ prompt: q.prompt, type: q.type, payload: parseJson<any>(q.payload, {}), answer: parseJson<any>(q.answer, null), explanation: q.explanation });
+        if (!check.ok) throw new HttpError(400, "MACHINE_CHECK_FAILED", `机检未通过：${check.reasons.join("；")}`);
+        next = "published";
+      } else if (action === "reject") next = "draft";
+      else if (action === "unpublish") next = "archived";
+      else throw new HttpError(400, "BAD_ACTION", "未知的审核动作");
+      tx(() => {
+        db.prepare(`UPDATE questions SET status = ?, reviewed_by = ?, reviewed_at = ?, updated_at = ? WHERE id = ?`).run(next, admin.name, now, now, q.id);
+        db.prepare(`INSERT INTO content_reviews (question_id, version, reviewer, action, comment, created_at) VALUES (?, ?, ?, ?, ?, ?)`).run(q.id, q.version, admin.name, action, comment, now);
+      });
+      return ok({ id: q.id, status: next });
+    }
+
+    m = path.match(/^\/api\/admin\/questions\/([a-z0-9-]+)$/);
+    if (m && method === "PATCH") {
+      const owner = requireAdmin(req);
+      const q = db.prepare(`SELECT * FROM questions WHERE id = ?`).get(m[1]) as unknown as QuestionRow | undefined;
+      if (!q) throw new HttpError(404, "QUESTION_NOT_FOUND", "题目不存在");
+      const payload = body?.payload ?? parseJson<any>(q.payload, {});
+      const answer = body?.answer ?? parseJson<any>(q.answer, null);
+      const prompt = body?.prompt ?? q.prompt;
+      const explanation = body?.explanation ?? q.explanation;
+      const check = machineCheck({ prompt, type: q.type, payload, answer, explanation });
+      if (!check.ok) throw new HttpError(400, "MACHINE_CHECK_FAILED", `机检未通过：${check.reasons.join("；")}`);
+      const now = nowIso();
+      tx(() => {
+        db.prepare(`INSERT INTO question_versions (question_id, version, prompt, payload, answer, explanation, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(
+          q.id, q.version, q.prompt, q.payload, q.answer, q.explanation, q.status, now,
+        );
+        db.prepare(`UPDATE questions SET prompt = ?, payload = ?, answer = ?, explanation = ?, version = version + 1, status = 'draft', updated_at = ? WHERE id = ?`).run(
+          prompt, JSON.stringify(payload), JSON.stringify(answer), explanation, now, q.id,
+        );
+      });
+      return ok({ id: q.id, version: q.version + 1, status: "draft" });
+    }
+
+    if (method === "POST" && path === "/api/admin/questions/generate") {
+      const owner = requireAdmin(req);
+      if (!rateLimit(`gen:${owner.id}`, 10, 60000)) throw new HttpError(429, "RATE_LIMITED", "生成太频繁，请稍后再试");
+      const island = String(body?.island ?? "know");
+      const topic = body?.topic ? String(body.topic).slice(0, 40) : undefined;
+      const count = clampInt(body?.count, 1, 5, 2);
+      const started = Date.now();
+      let drafts;
+      try {
+        drafts = await ai.generateQuestions({ island, topic, count });
+      } catch (e) {
+        const code = (e as Error).message === "AI_NOT_CONFIGURED" ? "AI_NOT_CONFIGURED" : "AI_FAILED";
+        db.prepare(`INSERT INTO ai_logs (kind, provider, status, latency_ms, created_at) VALUES ('generate_questions', ?, ?, ?, ?)`).run(ai.provider, code, Date.now() - started, nowIso());
+        throw new HttpError(code === "AI_NOT_CONFIGURED" ? 503 : 502, code, code === "AI_NOT_CONFIGURED" ? "真实模型还没有配置，请先在服务端环境变量中设置，或继续使用演示模式" : "模型调用失败，请稍后再试或切换演示模式");
+      }
+      const now = nowIso();
+      const created: any[] = [];
+      for (const [i, d] of drafts.entries()) {
+        const id = `ai-${Date.now().toString(36)}-${i}`;
+        const check = machineCheck(d);
+        db.prepare(
+          `INSERT INTO questions (id, level_id, step, seq, type, difficulty, prompt, payload, answer, explanation, version, status, source_type, island_key, source, created_at, updated_at)
+           VALUES (?, '', 'observe', 0, ?, 1, ?, ?, ?, ?, 1, 'draft', 'ai_generated', ?, ?, ?, ?)`,
+        ).run(id, d.type, d.prompt, JSON.stringify(d.payload), JSON.stringify(d.answer), d.explanation, island, `AI 生成（${ai.provider}）`, now, now);
+        created.push({ id, ...d, check });
+      }
+      db.prepare(`INSERT INTO ai_logs (kind, provider, status, latency_ms, created_at) VALUES ('generate_questions', ?, 'ok', ?, ?)`).run(ai.provider, Date.now() - started, nowIso());
+      return ok({ created, provider: ai.provider });
+    }
+
+    if (method === "POST" && path === "/api/admin/questions/import") {
+      requireAdmin(req);
+      const list = Array.isArray(body?.questions) ? body.questions : [];
+      if (!list.length) throw new HttpError(400, "EMPTY_IMPORT", "没有可导入的题目");
+      const now = nowIso();
+      const created: string[] = [];
+      const errors: { index: number; reasons: string[] }[] = [];
+      list.forEach((q: any, idx: number) => {
+        const check = machineCheck(q);
+        if (!check.ok || !q.id || !q.levelId) {
+          errors.push({ index: idx, reasons: check.ok ? ["缺少 id 或 levelId"] : check.reasons });
+          return;
+        }
+        if (db.prepare(`SELECT 1 FROM questions WHERE id = ?`).get(q.id)) {
+          errors.push({ index: idx, reasons: ["题目 id 已存在"] });
+          return;
+        }
+        db.prepare(
+          `INSERT INTO questions (id, level_id, step, seq, type, difficulty, prompt, payload, answer, explanation, version, status, source_type, source, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'draft', ?, ?, ?, ?)`,
+        ).run(q.id, q.levelId, q.step ?? "observe", Number(q.seq ?? 0), q.type, Number(q.difficulty ?? 1), q.prompt, JSON.stringify(q.payload), JSON.stringify(q.answer), q.explanation ?? "", q.sourceType ?? "imported", q.source ?? "JSON 导入", now, now);
+        created.push(q.id);
+      });
+      return ok({ created, errors });
+    }
+
+    if (method === "GET" && path === "/api/admin/questions/export") {
+      requireAdmin(req);
+      const rows = db.prepare(`SELECT * FROM questions ORDER BY level_id, seq`).all() as unknown as QuestionRow[];
+      return ok(rows.map(adminQuestionView));
+    }
+
+    if (method === "GET" && path === "/api/admin/reviews") {
+      requireAdmin(req);
+      const rows = db.prepare(`SELECT * FROM content_reviews ORDER BY id DESC LIMIT 50`).all() as any[];
+      return ok(rows);
+    }
+
+    return fail(404, "NOT_FOUND", "接口不存在");
+  } catch (e) {
+    if (e instanceof HttpError) return fail(e.status, e.code, e.message);
+    console.error("[api] unexpected error", e);
+    return fail(500, "INTERNAL", "服务器开小差了，请稍后再试");
+  }
+}
+
+function childView(c: ChildRow) {
+  return {
+    id: c.id,
+    nickname: c.nickname,
+    grade: c.grade,
+    avatar: c.avatar,
+    dailyLimitMin: c.daily_limit_min,
+    readAloud: c.read_aloud === 1,
+  };
+}
+function cookieFor(name: string, value: string, overrideMaxAge?: number) {
+  const maxAge = overrideMaxAge ?? (value ? 30 * 24 * 3600 : 0);
+  return `${name}=${encodeURIComponent(value)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
+}
+function clampInt(v: any, min: number, max: number, fallback: number): number {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+function parsePeriod(v: string | null): Period {
+  return v === "month" || v === "all" ? v : "week";
+}
+function stepLabel(step: string): string {
+  return { observe: "观察", predict: "预测", try: "尝试", explain: "解释" }[step] ?? step;
+}
+void periodStart;
