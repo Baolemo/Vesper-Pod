@@ -6,6 +6,7 @@ import EvidenceChallenge from "./challenges/EvidenceChallenge";
 import BridgeChallenge from "./challenges/BridgeChallenge";
 import TrainingChallenge from "./challenges/TrainingChallenge";
 import FairnessChallenge from "./challenges/FairnessChallenge";
+import StoryChallenge from "./challenges/StoryChallenge";
 
 function ComingSoon({ gameId }: { gameId: GameId }) {
   const meta = GAME_META[gameId];
@@ -46,6 +47,8 @@ export default function Challenges() {
       return <TrainingChallenge />;
     case "fairness":
       return <FairnessChallenge />;
+    case "story":
+      return <StoryChallenge />;
     default:
       return <ComingSoon gameId={gameId} />;
   }

@@ -139,3 +139,6 @@
 .ch-opt-line b{flex:none;width:20px;height:20px;border-radius:50%;background:#e9e2fa;color:#5a48a0;display:grid;place-items:center;font-size:11.5px}
 .ch-opt-line.on{border-color:#8170c9;background:#eae3ff}
 .ch-opt-line:disabled{cursor:default;opacity:.85}
+
+/* 绘本导演挑战 + SVG 文字继承页面字体 */
+.ch-board svg text{font-family:"Microsoft YaHei","Segoe UI",sans-serif}
