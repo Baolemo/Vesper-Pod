@@ -5,6 +5,7 @@ import IslandArt from "../components/IslandArt";
 import { ReadButton } from "../components/ReadButton";
 import { stopSpeaking } from "../lib/speech";
 import { buildScenePrompt, classifyToy, featureLabel, trainingToys, testToys, type Feature, type PromptScene, type Toy } from "../lib/play";
+import { GAME_META, GAME_ORDER, readChallengeBadges } from "../lib/challenges";
 import "./play.css";
 
 type Age = "little" | "primary";
@@ -146,6 +147,8 @@ export default function Play() {
   const [game, setGame] = useState<Game | null>(null);
   const [completed, setCompleted] = useState<Game[]>([]);
   const [celebrate, setCelebrate] = useState(false);
+  const [challengeBadges, setChallengeBadges] = useState<string[]>(() => readChallengeBadges());
+  useEffect(() => { setChallengeBadges(readChallengeBadges()); }, [game]);
   useEffect(() => () => stopSpeaking(), []);
   const open = (id: Game) => { stopSpeaking(); setGame(id); setCelebrate(false); };
   const hub = () => { stopSpeaking(); setGame(null); setCelebrate(false); };
@@ -169,6 +172,30 @@ export default function Play() {
         <div className="play-game-grid">{games.map(g => <button type="button" className="play-game-card" key={g.id} onClick={() => open(g.id)}>
           <GameBadge id={g.id} /><div className="game-card-copy"><span className="game-skill">{completed.includes(g.id) ? "✓ 已完成" : g.skill}</span><h3>{g.title}</h3><p>{g.description}</p><b>开始游戏 <span aria-hidden="true">→</span></b></div>
         </button>)}</div>
+      </section>
+      <section className="play-games play-challenges">
+        <div className="play-section-head"><h2>进阶挑战</h2><span>已获得 {challengeBadges.length} / {GAME_ORDER.length} 枚徽章</span></div>
+        <p className="play-challenge-lead">六款动手实验挑战关：规划路线、核实证据、造桥、训练外星生物、公平测试、当绘本导演。免登录，直接在浏览器里玩。</p>
+        <div className="play-game-grid play-challenge-grid">
+          {GAME_ORDER.map(id => {
+            const meta = GAME_META[id];
+            const done = challengeBadges.includes(id);
+            return (
+              <Link key={id} to={`/play/challenge/${id}`} className="play-game-card play-challenge-card">
+                <div className="play-challenge-top" aria-hidden="true">
+                  <span className={`play-challenge-level ${done ? "done" : ""}`}>{done ? "✓ 已获得徽章" : meta.level}</span>
+                  <span className="play-challenge-dots">{GAME_ORDER.indexOf(id) + 1} / {GAME_ORDER.length}</span>
+                </div>
+                <div className="game-card-copy">
+                  <span className="game-skill">{meta.skill} · {meta.age} 岁</span>
+                  <h3>{meta.title}</h3>
+                  <p>{meta.subtitle}</p>
+                  <b>进入挑战 <span aria-hidden="true">→</span></b>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </section>
       <p className="play-foot">体验无需登录。徽章仅在本次打开页面期间保留。</p>
     </> : <section className="play-game-panel">

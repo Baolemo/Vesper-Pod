@@ -108,3 +108,11 @@
 @media (prefers-reduced-motion: reduce) {
   .play-page .play-celebrate > span, .play-page .play-result { animation: none; }
 }
+
+.play-challenges { margin-top: 26px; }
+.play-challenge-lead { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.play-challenge-card { text-decoration: none; }
+.play-challenge-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 18px 0; }
+.play-challenge-level { font-size: 12px; font-weight: 800; color: #59469d; background: #e8dff9; border: 1px solid #d6c8ee; border-radius: 999px; padding: 4px 10px; }
+.play-challenge-level.done { color: #275a4b; background: #e4f1e5; border-color: #c6dfce; }
+.play-challenge-dots { font-size: 12px; font-weight: 700; color: var(--muted); }

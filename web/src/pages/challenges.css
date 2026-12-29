@@ -1,0 +1,94 @@
+/* 小芽游戏岛 · 进阶挑战关共用的页面骨架与组件样式 */
+.ch-page{min-height:100vh;background:#f5f1e8;color:#29264b;font-family:"Microsoft YaHei","Segoe UI",sans-serif;display:flex;flex-direction:column}
+.ch-topbar{height:62px;background:#29244e;color:#fff4d9;display:flex;align-items:center;padding:0 40px;gap:14px;flex:none}
+.ch-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.ch-logo{width:34px;height:34px;display:grid;place-items:center;background:#6656bb;border-radius:12px;color:#ffdd91;font-size:18px}
+.ch-brand b{font-size:20px;font-weight:800}
+.ch-brand em{font-style:normal;color:#c4b9e5;font-size:12px;letter-spacing:.1em}
+.ch-head-chip{margin-left:auto;border:1px solid #736995;border-radius:22px;padding:7px 14px;color:#e4dcf8;font-size:13px}
+.ch-main{width:100%;max-width:1420px;margin:0 auto;padding:20px 40px 22px;box-sizing:border-box}
+.ch-crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#6c6483;font-weight:600}
+.ch-crumb a{color:inherit;text-decoration:none}
+.ch-crumb a:hover{text-decoration:underline}
+.ch-crumb b{color:#544496}
+.ch-title-row{display:flex;align-items:center;gap:14px;margin:10px 0 2px;flex-wrap:wrap}
+.ch-title-row h1{font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:0;font-weight:850;letter-spacing:.015em}
+.ch-level-badge{background:#e8dff9;color:#59469d;border:1px solid #d6c8ee;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.ch-level-pills{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.ch-level-pill{border:1px solid #dfd1bc;background:#fffbf3;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#625876;cursor:pointer;min-height:32px}
+.ch-level-pill.on{background:#eae3ff;border-color:#8170c9;color:#4c3a8f}
+.ch-level-pill.solved{color:#275a4b}
+.ch-level-pill:disabled{opacity:.4;cursor:not-allowed}
+.ch-intro{font-size:15px;color:#625a77;margin:6px 0 14px}
+.ch-layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:20px;align-items:start}
+.ch-left{min-width:0}
+.ch-aside{background:#fffbf3;border:1px solid #dfd1bc;border-radius:24px;padding:20px;box-shadow:0 4px 0 #e4d8c6;position:sticky;top:14px;box-sizing:border-box}
+.ch-aside-inner{display:flex;flex-direction:column}
+.ch-aside-kicker{font-size:12.5px;color:#6451a2;font-weight:800;letter-spacing:.08em}
+.ch-aside-title{font-size:22px;font-weight:800;margin:4px 0 6px}
+.ch-mission{font-size:14.5px;line-height:1.65;color:#48415e;margin:0 0 8px}
+.ch-divider{height:1px;background:#e5d9c6;margin:12px 0}
+.ch-steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ch-steps li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4f4863;line-height:1.45}
+.ch-steps i{font-style:normal;font-weight:800;background:#e9e2fa;color:#5a48a0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px}
+.ch-metric{border:1px solid #c6dfce;background:#e4f1e5;border-radius:14px;padding:10px 12px;color:#275a4b;font-size:15px;font-weight:800;margin-top:12px}
+.ch-metric.warn{background:#fdeae5;border-color:#f1b8aa;color:#a1432f}
+.ch-tip{font-size:13px;line-height:1.6;color:#625876;margin:10px 0}
+.ch-tip b{color:#59449d}
+.ch-action{margin-top:12px;width:100%;background:#ffd27a;border:none;border-bottom:3px solid #d89c3f;border-radius:15px;padding:12px;font-size:17px;font-weight:850;color:#392858;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.ch-action:disabled{opacity:.45;cursor:not-allowed}
+.ch-retry{margin-top:10px;background:#fff;border:1px solid #dfd1bc;border-radius:12px;padding:8px 10px;font-weight:700;font-size:13px;color:#59449d;cursor:pointer;font-family:inherit}
+.ch-link-btn{background:none;border:none;color:#59449d;font-weight:800;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;font-family:inherit}
+.ch-note{margin:8px 0 0;font-size:12.5px;color:#625876}
+.ch-feedback{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.55;font-weight:600;border:1px solid transparent}
+.ch-feedback.ok{background:#e4f1e5;color:#275a4b;border-color:#c6dfce}
+.ch-feedback.hint{background:#f3ecff;color:#544496;border-color:#ddd0f7}
+.ch-feedback.fail{background:#fdeae5;color:#a1432f;border-color:#f1b8aa}
+.ch-discovery{margin-top:12px;display:flex;gap:10px;padding:12px;border-radius:16px;background:#fff7e0;border:1px solid #f0d79a;font-size:13px}
+.ch-discovery-mark{font-size:20px;flex:none}
+.ch-discovery b{color:#84572c}
+.ch-discovery p{margin:4px 0 0;line-height:1.5;color:#5a452e}
+.ch-boardwrap{background:#fffaf1;border:1px solid #ddd1bd;border-radius:24px;padding:10px;box-shadow:0 4px 0 #e5dac8}
+.ch-board{width:100%;border-radius:20px;overflow:hidden;outline:none}
+.ch-board:focus-visible{outline:3px solid #8170c9;outline-offset:2px}
+.ch-board svg{display:block;width:100%;height:auto;border-radius:20px}
+.ch-boardwrap.shake{animation:ch-shake .4s ease}
+@keyframes ch-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.ch-dock{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ch-dock-card{background:#fffaf1;border:1px solid #dfd1bb;border-radius:16px;box-shadow:0 3px 0 #e6dccb;overflow:hidden;min-width:0}
+.ch-dock-card.on{background:#eae3ff;border:2px solid #8170c9}
+.ch-dock-btn{width:100%;display:flex;gap:10px;align-items:center;padding:12px 13px;background:none;border:none;text-align:left;cursor:pointer;min-height:64px;color:inherit;font-family:inherit}
+.ch-dock-btn:disabled{cursor:default}
+.ch-dock-num{display:grid;place-items:center;background:#f7dfaa;border-radius:11px;width:32px;height:32px;font-size:15px;font-weight:800;color:#68452c;flex:none}
+.ch-dock-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ch-dock-copy b{font-size:14px;font-weight:800}
+.ch-dock-copy small{font-size:12px;color:#625b74}
+.ch-dock-extra{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.ch-opts{display:flex;flex-wrap:wrap;gap:6px}
+.ch-opt{border:1px solid #dfd1bc;background:#fff;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;color:#4f4863;cursor:pointer;min-height:36px;font-family:inherit}
+.ch-opt.on{background:#eae3ff;border-color:#8170c9;color:#4c3a8f}
+.ch-opt:disabled{opacity:.45;cursor:not-allowed}
+.ch-footer{display:flex;justify-content:space-between;gap:10px;color:#716981;font-size:12.5px;margin-top:16px;flex-wrap:wrap}
+.ch-soon{background:#fffbf3;border:1px solid #dfd1bc;border-radius:24px;padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ch-soon h1{font-size:30px;margin:4px 0}
+.ch-action-link{display:block;width:auto;min-width:240px;max-width:280px;margin:14px auto 0;padding:12px 20px;font-size:16px}
+
+/* 电量配送挑战 */
+.ch-board-route{cursor:pointer}
+
+@media (max-width: 1040px){
+  .ch-layout{grid-template-columns:1fr}
+  .ch-aside{position:static}
+}
+@media (max-width: 680px){
+  .ch-topbar{padding:0 16px}
+  .ch-main{padding:14px 14px 20px}
+  .ch-dock{grid-template-columns:1fr}
+  .ch-level-pills{margin-left:0}
+  .ch-title-row h1{font-size:26px}
+  .ch-brand em{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .ch-boardwrap.shake{animation:none}
+  .ch-page *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}

@@ -14,6 +14,7 @@ import Admin from "./pages/Admin";
 import Teacher from "./pages/Teacher";
 import Join from "./pages/Join";
 import Play from "./pages/Play";
+import Challenges from "./pages/Challenges";
 
 const CHILD_KEY = "vesper.currentChild";
 
@@ -66,7 +67,7 @@ function Shell() {
     }
   }, []);
 
-  const standalone = location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") || location.pathname.startsWith("/join") || location.pathname === "/play";
+  const standalone = location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") || location.pathname.startsWith("/join") || location.pathname.startsWith("/play");
 
   useEffect(() => {
     if (standalone) {
@@ -106,6 +107,7 @@ function Shell() {
           <Route path="/teacher" element={<Teacher />} />
           <Route path="/join" element={<Join />} />
           <Route path="/play" element={<Play />} />
+          <Route path="/play/challenge/:gameId" element={<Challenges />} />
         </Routes>
       ) : !ready ? (
         <div className="boot">正在打开启明舱…</div>
