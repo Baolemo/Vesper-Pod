@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { GAME_META, isGameId, type GameId } from "../lib/challenges";
 import "./challenges.css";
 import RouteChallenge from "./challenges/RouteChallenge";
+import EvidenceChallenge from "./challenges/EvidenceChallenge";
 
 function ComingSoon({ gameId }: { gameId: GameId }) {
   const meta = GAME_META[gameId];
@@ -34,6 +35,8 @@ export default function Challenges() {
   switch (gameId) {
     case "route":
       return <RouteChallenge />;
+    case "evidence":
+      return <EvidenceChallenge />;
     default:
       return <ComingSoon gameId={gameId} />;
   }

@@ -92,3 +92,34 @@
   .ch-boardwrap.shake{animation:none}
   .ch-page *{transition-duration:.01ms !important;animation-duration:.01ms !important}
 }
+
+/* 证据追踪局 */
+.ch-board-evidence{position:relative;aspect-ratio:920/430;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#393051,#59445a);color:#fff6e3;font-family:"Microsoft YaHei","Segoe UI",sans-serif}
+.ch-board-evidence::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.ch-ev-pill{position:absolute;left:2.6%;top:4%;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:12.5px;font-weight:700;color:#e8dff9;z-index:2}
+.ch-ev-claim{position:absolute;left:3%;bottom:10%;width:36%;background:#fff6e3;border-left:6px solid #f18175;border-radius:12px;padding:12px 14px;transform:rotate(-4deg);box-shadow:0 12px 22px rgba(20,12,30,.35);color:#29264b;z-index:2;box-sizing:border-box}
+.ch-ev-claim small{display:block;font-size:11.5px;font-weight:800;color:#a3554b;letter-spacing:.06em}
+.ch-ev-claim b{display:block;font-size:clamp(14px,2.1vw,22px);margin-top:4px}
+.ch-ev-records{position:absolute;left:3%;top:12%;width:63%;display:flex;gap:10px;z-index:2}
+.ch-ev-card{flex:1 1 0;min-width:0;text-align:left;background:#fff6e3;border:none;border-left:6px solid #5ec9b5;border-radius:12px;padding:10px 12px;box-shadow:0 12px 22px rgba(20,12,30,.35);color:#29264b;cursor:pointer;position:relative;font-family:inherit;transition:transform .15s ease,box-shadow .15s ease}
+.ch-ev-card small{display:block;font-size:11px;font-weight:800;color:#7b7286;letter-spacing:.05em}
+.ch-ev-card b{display:block;font-size:clamp(13px,1.7vw,19px);margin:3px 0}
+.ch-ev-card span{display:block;font-size:clamp(10px,1.15vw,12.5px);color:#5c556c;line-height:1.45}
+.ch-ev-card.on{outline:3px solid #ffd27a;outline-offset:1px}
+.ch-ev-card:disabled{cursor:default}
+.ch-ev-stamp{position:absolute;right:8px;top:8px;font-style:normal;font-size:10.5px;font-weight:800;background:#ffe2a0;color:#7a5a22;border-radius:999px;padding:2px 7px}
+.ch-ev-mag{position:absolute;right:5%;top:11%;width:23%;aspect-ratio:1;z-index:2}
+.ch-ev-lens{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(160,240,235,.4),rgba(56,140,150,.5));border:6px solid #c9a15f;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.ch-ev-lens b{font-size:clamp(26px,4vw,46px);line-height:1}
+.ch-ev-lens small{font-size:clamp(10px,1.2vw,13px);color:#e3fbf8}
+.ch-ev-handle{position:absolute;left:66%;top:86%;width:12%;height:28%;background:linear-gradient(90deg,#a4713b,#7c4f27);border-radius:8px;transform:rotate(-40deg);transform-origin:top left}
+.ch-ev-status{position:absolute;left:3%;bottom:2.5%;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:700;color:#e8dff9;z-index:2}
+.ch-ev-status.on{background:#4e3d74}
+.ch-ev-status.ok{background:#275a4b;color:#e4f1e5}
+@media (max-width: 680px){
+  .ch-board-evidence{aspect-ratio:auto;min-height:540px}
+  .ch-ev-claim{width:54%;bottom:13%}
+  .ch-ev-records{flex-wrap:wrap;width:60%}
+  .ch-ev-card{flex:1 1 46%}
+  .ch-ev-mag{width:27%}
+}
