@@ -130,6 +130,86 @@ const iso = await ev(`(async () => {
 })()`);
 check("跨家庭访问被拒绝", iso.reg && iso.map === 404 && iso.report === 404, JSON.stringify(iso));
 
+// 6. 小芽游戏岛 /play 与 6 个进阶挑战关
+await send("Page.navigate", { url: BASE + "/play" });
+await sleep(1300);
+const challengeTitles = { training: "外星生物训练站", bridge: "造桥指令工坊", evidence: "证据追踪局", route: "电量配送挑战", fairness: "公平测试实验室", story: "绘本导演挑战" };
+const hubOk = await ev(`document.body.innerText.includes("进阶挑战") && ${JSON.stringify(Object.values(challengeTitles))}.every((t) => document.body.innerText.includes(t))`);
+check("/play 显示 6 张进阶挑战卡片", hubOk);
+
+for (const [id, title] of Object.entries(challengeTitles)) {
+  await send("Page.navigate", { url: `${BASE}/play/challenge/${id}` });
+  await sleep(1000);
+  const ok = await ev(`(document.querySelector("h1")?.textContent || "").includes(${JSON.stringify(title)})`);
+  check(`挑战关 ${id} 可打开`, ok);
+}
+
+// route：键盘方向键规划一步 + 小芽估计提示（失败/提示分支）
+await send("Page.navigate", { url: `${BASE}/play/challenge/route` });
+await sleep(1100);
+await ev(`document.querySelector(".ch-board-route")?.focus()`);
+await ev(`(() => { const el = document.querySelector(".ch-board-route"); el?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })); })()`);
+await sleep(300);
+check("route 方向键可规划路线", await ev(`document.body.innerText.includes("已选 1 步")`));
+await ev(`[...document.querySelectorAll(".ch-dock-btn")].find((b) => b.textContent.includes("小芽估计"))?.click()`);
+await sleep(250);
+check("route 小芽估计给出下一步提示", await ev(`document.body.innerText.includes("小芽估计：")`));
+
+// training：点样本卡切换标签 → 开始训练 → 等待 6 只测试生物逐个出结果
+await send("Page.navigate", { url: `${BASE}/play/challenge/training` });
+await sleep(1100);
+await ev(`(() => { const el = document.querySelector(".ch-sample"); el?.dispatchEvent(new MouseEvent("click", { bubbles: true })); })()`);
+await sleep(250);
+await ev(`document.querySelector(".ch-action")?.click()`);
+await sleep(3600);
+check("training 训练并测试后给出反馈", await ev(`!!document.querySelector(".ch-feedback")`));
+
+// evidence：圈一条证据 → 选「矛盾」→ 提交（失败分支也有具体提示）
+await send("Page.navigate", { url: `${BASE}/play/challenge/evidence` });
+await sleep(1100);
+await ev(`document.querySelector(".ch-ev-card")?.click()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".ch-dock-btn")].find((b) => b.textContent.includes("矛盾"))?.click()`);
+await sleep(200);
+await ev(`document.querySelector(".ch-action")?.click()`);
+await sleep(350);
+check("evidence 圈证据并提交后给出反馈", await ev(`!!document.querySelector(".ch-feedback")`));
+
+// bridge：选支撑 0 个 → 测试 → 失败（塌）分支给具体原因
+await send("Page.navigate", { url: `${BASE}/play/challenge/bridge` });
+await sleep(1100);
+await ev(`[...document.querySelectorAll(".ch-dock-btn")].find((b) => b.textContent.includes("支撑"))?.click()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".ch-opt")].find((b) => b.textContent.trim() === "0 个")?.click()`);
+await sleep(200);
+await ev(`document.querySelector(".ch-action")?.click()`);
+await sleep(1700);
+check("bridge 失败后给出具体失败原因", await ev(`(document.querySelector(".ch-feedback")?.textContent || "").includes("支撑")`));
+
+// fairness：选均衡补充 → 重新测试 → 选解释 B → 通过
+await send("Page.navigate", { url: `${BASE}/play/challenge/fairness` });
+await sleep(1100);
+await ev(`[...document.querySelectorAll(".ch-dock-btn")].find((b) => b.textContent.includes("均衡补充"))?.click()`);
+await sleep(200);
+await ev(`document.querySelector(".ch-action")?.click()`);
+await sleep(300);
+await ev(`[...document.querySelectorAll(".ch-opt-line")].find((b) => b.textContent.includes("3 倍"))?.click()`);
+await sleep(300);
+check("fairness 均衡补充 + 正确解释后通过", await ev(`document.body.innerText.includes("说得对")`));
+
+// story：选一张修改卡 → 预览 → 通过
+await send("Page.navigate", { url: `${BASE}/play/challenge/story` });
+await sleep(1100);
+await ev(`document.querySelector(".ch-dock-btn")?.click()`);
+await sleep(200);
+await ev(`document.querySelector(".ch-dock-btn")?.click()`);
+await sleep(200);
+await ev(`document.querySelector(".ch-opt")?.click()`);
+await sleep(200);
+await ev(`document.querySelector(".ch-action")?.click()`);
+await sleep(350);
+check("story 预览新分镜后显示检查结果", await ev(`!!document.querySelector(".ch-feedback")`));
+
 check("浏览器无 console 错误", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | "));
 
 // 清理测试数据

@@ -164,6 +164,42 @@ function studentMeView(room: any, member: any) {
   };
 }
 
+const GAME_IDS = ["training", "bridge", "evidence", "route", "fairness", "story"];
+
+function gameRunView(r: any) {
+  return {
+    id: r.id,
+    gameId: r.game_id,
+    level: r.level,
+    completed: r.completed === 1,
+    attempts: r.attempts,
+    stars: r.stars,
+    score: r.score,
+    insight: r.insight ?? null,
+    createdAt: r.created_at,
+  };
+}
+
+function gameSummary(childId: number) {
+  const rows = getDb()
+    .prepare(
+      `SELECT game_id, COUNT(*) AS runs, COALESCE(SUM(completed), 0) AS completed, COALESCE(MAX(stars), 0) AS best_stars, MAX(created_at) AS last_at
+       FROM game_runs WHERE child_id = ? GROUP BY game_id`,
+    )
+    .all(childId) as any[];
+  return GAME_IDS.map((id) => {
+    const r = rows.find((x) => x.game_id === id);
+    return {
+      gameId: id,
+      runs: r ? r.runs : 0,
+      completed: r ? r.completed : 0,
+      bestStars: r ? r.best_stars : 0,
+      lastAt: r ? r.last_at : null,
+      unlocked: true,
+    };
+  });
+}
+
 function joinResult(room: any, member: any, existing: boolean) {
   const group = getDb().prepare(`SELECT id, name FROM room_groups WHERE id = ?`).get(member.group_id) as any;
   return {
@@ -527,6 +563,7 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
         db.prepare(`DELETE FROM wrong_questions WHERE child_id = ?`).run(id);
         db.prepare(`DELETE FROM child_badges WHERE child_id = ?`).run(id);
         db.prepare(`DELETE FROM learning_sessions WHERE child_id = ?`).run(id);
+        db.prepare(`DELETE FROM game_runs WHERE child_id = ?`).run(id);
         db.prepare(`DELETE FROM children WHERE id = ?`).run(id);
       });
       return ok({ deleted: true });
@@ -663,6 +700,37 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
       const all = db.prepare(`SELECT code, name, description FROM badges ORDER BY code`).all() as any[];
       const earned = db.prepare(`SELECT badge_code, earned_at FROM child_badges WHERE child_id = ?`).all(child.id) as any[];
       return ok(all.map((b) => ({ ...b, earned: earned.some((e) => e.badge_code === b.code), earnedAt: earned.find((e) => e.badge_code === b.code)?.earned_at ?? null })));
+    }
+
+    /* ---- 游戏岛挑战关记录 ---- */
+    if (method === "POST" && path === "/api/games/runs") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(body?.childId));
+      const gameId = String(body?.gameId ?? "");
+      if (!GAME_IDS.includes(gameId)) throw new HttpError(400, "BAD_GAME", "没有这个挑战关");
+      const level = clampInt(body?.level, 1, 3, 1);
+      const attempts = clampInt(body?.attempts, 0, 999, 1);
+      const stars = clampInt(body?.stars, 0, 3, 0);
+      const score = clampInt(body?.score, 0, 1000, 0);
+      const completed = body?.completed ? 1 : 0;
+      const insight = body?.insight == null ? null : String(body.insight).trim().slice(0, 200) || null;
+      const res = db
+        .prepare(`INSERT INTO game_runs (child_id, game_id, level, completed, attempts, stars, score, insight, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .run(child.id, gameId, level, completed, attempts, stars, score, insight, nowIso());
+      return ok(gameRunView(db.prepare(`SELECT * FROM game_runs WHERE id = ?`).get(Number(res.lastInsertRowid))), 201);
+    }
+
+    if (method === "GET" && path === "/api/games/runs") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(query.get("childId")));
+      const rows = db.prepare(`SELECT * FROM game_runs WHERE child_id = ? ORDER BY id DESC LIMIT 100`).all(child.id) as any[];
+      return ok({ runs: rows.map(gameRunView), summary: gameSummary(child.id) });
+    }
+
+    if (method === "GET" && path === "/api/games/summary") {
+      const owner = requireParent(req);
+      const child = requireChild(req, owner.id, Number(query.get("childId")));
+      return ok(gameSummary(child.id));
     }
 
     /* ---- 关卡 ---- */

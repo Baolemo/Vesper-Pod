@@ -57,6 +57,14 @@ npm run dev         # 打开 http://127.0.0.1:5173
 
 打开 `/play` 可体验教小芽分类、画画指令屋、小小核对员。提供幼儿与小学两种体验，采用本地规则模拟，徽章仅在当前页面会话内保留。试课建议见 [幼儿与小学 AI 游戏课程试行建议](docs/幼儿与小学AI游戏课程试行建议.md)。
 
+### 小芽游戏岛 · 进阶挑战关（`/play/challenge/:gameId`）
+
+- 入口在 `/play` 页面底部的「进阶挑战」6 张卡片：`training` 外星生物训练站、`bridge` 造桥指令工坊、`evidence` 证据追踪局、`route` 电量配送挑战、`fairness` 公平测试实验室、`story` 绘本导演挑战。
+- 每款 3 小关，全部是纯前端确定性规则（`web/src/lib/<game>Game.ts` 纯函数，不请求网络、不调用真实模型）；规则、数值、文案与 `docs/reference/challenges/进阶挑战关-6款游戏方案与实现说明.md` 对齐。
+- 统一页面骨架（`web/src/pages/Challenges.tsx` + `challengeKit.tsx` + `challengeRun.ts` + `challenges.css`）：深色棋盘（920×430）+ 三张操作卡 + 右侧任务卡（目标 / 3 步步骤 / 进度 / 小芽提示 / 主按钮）；键盘方向键可操作，`prefers-reduced-motion` 时跳过动画；移动端 390px 上下堆叠。
+- 徽章写入 `sessionStorage('vp.challenge.badges')`；每局草稿写入 `localStorage('vesper.game.<childId|guest>.<gameId>')`，刷新可恢复；三小关全通过时显示「小芽发现卡」。
+- 有登录的孩子上下文时，每通过一小关会静默上报 `POST /api/games/runs`（失败静默降级，不打断孩子）；无登录只在本地保存。家长成长档案新增「游戏岛探索」块（完成次数、六款游戏各自最高星与最近时间、最近发现卡），CSV 同步导出。
+
 ### 学生端
 
 - **探索首页**：孩子昵称 / 年级、星火数、六岛进度卡片、继续探索入口、今日任务。
@@ -87,6 +95,7 @@ npm run dev         # 打开 http://127.0.0.1:5173
 - 注册 / 登录（scrypt 密码哈希 + HttpOnly Cookie 会话）、监护同意记录。
 - 多孩子档案的创建、编辑（昵称 / 年级 / 每日时长提醒）、切换、删除（级联清理）。
 - **真实统计报告**：完成关卡、首次作答题目数、首次正确率（只算每题第一次作答）、有效学习时长（90 秒空闲不计入，心跳累计）、复练次数、错题掌握数、提示词追问次数（统计作答 JSON 的 `__followups`）。
+- **游戏岛探索**：`GET /api/games/runs` / `GET /api/games/summary` 汇总孩子在小芽游戏岛挑战关的上报记录（每款游戏的尝试次数、最高星、最近时间），成长报告展示「游戏岛探索」块与最近的「小芽发现卡」。
 - **AI 素养六力雷达** + 12 项框架指标覆盖情况 + 薄弱知识点 + 近 7 天学习节奏 + 徽章。
 - 报告按 本周 / 本月 / 全部 筛选；导出 CSV；打印报告；成长摘要（Mock 或真实模型，只发送脱敏统计）。
 - 数据导出（JSON）与删除孩子及关联数据。
@@ -118,8 +127,8 @@ Vesper Pod(启明舱)/
 │   ├── App.tsx       路由、登录态、顶栏与移动端标签栏
 │   ├── api.ts        fetch 封装与类型
 │   ├── components/   题型渲染器、原创 SVG 场景 / 图标 / 小芽、朗读按钮
-│   ├── lib/          状态上下文、语音朗读工具
-│   └── pages/        Login / Home / Map / Level / Wrong / Report / Workshop / Admin / Teacher / Join
+│   ├── lib/          状态上下文、语音朗读、小游戏与挑战关纯规则（play.ts / challenges.ts / *Game.ts）
+│   ├── pages/        Login / Home / Map / Level / Wrong / Report / Workshop / Admin / Teacher / Join / Play / Challenges + challenges/*（六款挑战关页面）
 ├── content/          六岛 JSON（36 关、144 题）与 meta.json（12 项指标）
 ├── scripts/          内容生成、开发模式、演示进度、截图、UI 冒烟
 ├── tests/            engine / content / api / speech / teacher / room-join 六组测试
@@ -143,7 +152,7 @@ Vesper Pod(启明舱)/
 | 9 种题型 | 10 种（新增 `sim_train` 分类器实验） | 已实现并测试校验 |
 | 图表 Recharts | 原生 SVG 雷达图 + CSS 柱状图 | 主动优化：减少依赖与包体 |
 | 端点清单 | 全部端点已实现（见 `server/src/routes.ts`） | 含额外的 `/api/sim/classifier`、`/api/projects/:id`、`/api/admin/reviews` |
-| 单元 / 集成 / E2E | 42 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟 | `npm test` 含 API 全流程集成测试 |
+| 单元 / 集成 / E2E | 73 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟（24 项） | `npm test` 含 API 全流程集成测试 |
 | AI Mock + OpenAI 兼容 | `server/src/ai.ts` | 真实模型需配置 `.env`（见下） |
 
 ### 启用真实模型（可选）
@@ -171,8 +180,8 @@ AI_MAX_RETRIES=1
 
 ```text
 $ npm test
-ℹ tests 42
-ℹ pass 42
+ℹ tests 73
+ℹ pass 73
 ℹ fail 0
 ```
 
@@ -182,17 +191,24 @@ $ npm test
 - `tests/speech.test.ts`：朗读可用性检测、中文语音选择、空文本与异常降级。
 - `tests/teacher.test.ts`：教师端注册、房间码、分组、添加学生、开始 / 结束、完成标记、房间码公开查询、跨教师隔离。
 - `tests/room-join.test.ts`：学生自助加入（房间码校验、昵称、分组、重名复用凭证）、学生「我完成了」与教师端统计、自助开关关闭 403、已结束房间不能加入 / 完成。
+- `tests/play.test.ts`：`/play` 三款小游戏的纯规则（分类特征、指令句）。
+- `tests/routeGame.test.ts` / `tests/evidenceGame.test.ts` / `tests/bridgeGame.test.ts` / `tests/trainingGame.test.ts` / `tests/fairnessGame.test.ts` / `tests/storyGame.test.ts`：六款挑战关的纯规则验收用例（最短路径、证据判定、造桥预算、训练泛化、公平测试、绘本一致性检查）。
+- `tests/gamesApi.test.ts`：`/api/games/runs`、`/api/games/summary` 上报与汇总、gameId 校验、跨家长越权、删除孩子级联删除、进入家长报告与 CSV。
 
-浏览器冒烟（真实点击完成 `know-l1` 四步并结算）：
+浏览器冒烟（真实点击完成 `know-l1` 四步并结算 + `/play` 与 6 个挑战关各走一遍）：
 
 ```text
 $ node scripts/ui-smoke.mjs
 ✓ 登录演示家长  ✓ 创建孩子档案  ✓ 四个步骤提交并返回反馈
-✓ 完成关卡并显示结果页  ✓ 首页星火数更新  ✓ 跨家庭访问被拒绝  ✓ 无 console 错误
-结果：10/10 通过
+✓ 完成关卡并显示结果页  ✓ 首页星火数更新  ✓ 跨家庭访问被拒绝
+✓ /play 显示 6 张进阶挑战卡片  ✓ 6 个挑战关均可打开
+✓ route 方向键规划 + 小芽估计  ✓ training 训练并测试  ✓ evidence 圈证据提交
+✓ bridge 失败原因  ✓ fairness 均衡补充 + 正确解释通过  ✓ story 预览新分镜
+✓ 浏览器无 console 错误
+结果：24/24 通过
 ```
 
-运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、手机端首页）。
+运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、`/play` 小芽游戏岛、六款挑战关 `16`–`21`、手机端首页）。
 
 ---
 

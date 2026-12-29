@@ -15,6 +15,13 @@
 | 09-admin.png | 内容管理后台 |
 | 11-teacher.png | 教师端 · 课堂合作挑战 |
 | 12-join.png | 学生自助加入课堂 · 我的挑战（公开页 `/join`） |
+| 15b-play.png | 小芽游戏岛 `/play`（三款免登录小游戏 + 六张进阶挑战卡片） |
+| 16-challenge-training.png | 挑战关 01 外星生物训练站 |
+| 17-challenge-bridge.png | 挑战关 02 造桥指令工坊 |
+| 18-challenge-evidence.png | 挑战关 03 证据追踪局（已圈选一条证据） |
+| 19-challenge-route.png | 挑战关 04 电量配送挑战（已规划一步） |
+| 20-challenge-fairness.png | 挑战关 05 公平测试实验室 |
+| 21-challenge-story.png | 挑战关 06 绘本导演挑战 |
 | 10-mobile-home.png | 手机端首页（390×844） |
 
 重新生成：启动服务后运行 `node scripts/screenshots.mjs`。

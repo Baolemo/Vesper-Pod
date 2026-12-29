@@ -254,6 +254,19 @@ CREATE TABLE IF NOT EXISTS room_members (
   student_token TEXT,
   self_joined INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS game_runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  child_id INTEGER NOT NULL,
+  game_id TEXT NOT NULL,
+  level INTEGER NOT NULL DEFAULT 1,
+  completed INTEGER NOT NULL DEFAULT 0,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  stars INTEGER NOT NULL DEFAULT 0,
+  score INTEGER NOT NULL DEFAULT 0,
+  insight TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_game_runs_child ON game_runs (child_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_attempts_child ON attempts (child_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_questions_level ON questions (level_id, seq);
 `;

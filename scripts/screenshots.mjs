@@ -161,6 +161,27 @@ console.log("join ready:", joinReady, joinCode);
 await goto("/join?code=" + joinCode, 1400);
 await shot("12-join.png");
 
+// 小芽游戏岛 + 6 个进阶挑战关
+await viewport(1440, 900);
+await goto("/play", 1400);
+await shot("15b-play.png", true);
+await goto("/play/challenge/training", 1200);
+await shot("16-challenge-training.png");
+await goto("/play/challenge/bridge", 1200);
+await shot("17-challenge-bridge.png");
+await goto("/play/challenge/evidence", 1200);
+await evaluate(`document.querySelector(".ch-ev-card")?.click()`);
+await sleep(250);
+await shot("18-challenge-evidence.png");
+await goto("/play/challenge/route", 1200);
+await evaluate(`(() => { const el = document.querySelector(".ch-board-route"); el?.focus(); el?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })); el?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })); el?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); })()`);
+await sleep(300);
+await shot("19-challenge-route.png");
+await goto("/play/challenge/fairness", 1200);
+await shot("20-challenge-fairness.png");
+await goto("/play/challenge/story", 1200);
+await shot("21-challenge-story.png");
+
 // 手机端
 await viewport(390, 844, true);
 await goto("/", 1600);

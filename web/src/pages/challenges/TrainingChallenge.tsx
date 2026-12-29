@@ -176,8 +176,8 @@ export default function TrainingChallenge() {
       >
         <rect x={x} y="118" width="110" height="150" rx="15" fill={lit ? "#274b6b" : "#173349"} stroke={lit ? "#ffd27a" : "transparent"} strokeWidth={lit ? 2.5 : 0} />
         <Alien color={sample.color} antenna={sample.antenna} x={x + 55} y={182} scale={0.62} />
-        <text x={x + 55} y="254" textAnchor="middle" fill="#c5e7ec" fontSize="11.5" fontWeight="700">{sampleName(sample)}</text>
-        <text x={x + 55} y={sample.label ? "264" : "262"} textAnchor="middle" fill={sample.label === "泡泡族" ? "#7cf0d0" : "#ffc987"} fontSize="10.5" fontWeight="700">
+        <text x={x + 55} y="246" textAnchor="middle" fill="#c5e7ec" fontSize="11" fontWeight="700">{sampleName(sample)}</text>
+        <text x={x + 55} y="262" textAnchor="middle" fill={sample.label === "泡泡族" ? "#7cf0d0" : "#ffc987"} fontSize="11" fontWeight="800">
           {sample.label ?? ""}
         </text>
       </g>

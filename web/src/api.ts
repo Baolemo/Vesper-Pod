@@ -116,6 +116,11 @@ export interface ReportData {
   weakPoints: { knowledgePoint: string; name: string; wrongCount: number }[];
   daily: { day: string; label: string; minutes: number }[];
   badges: { code: string; name: string; description: string; earned_at: string }[];
+  gameExploration: {
+    completed: number;
+    games: { gameId: string; runs: number; completed: number; bestStars: number; lastAt: string | null }[];
+    latestInsight: string | null;
+  };
   summary: string;
   aiProvider?: string;
 }

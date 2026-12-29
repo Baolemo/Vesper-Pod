@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api, ApiError, type Child, type ReportData } from "../api";
 import { useApp } from "../lib/store";
 import { CheckIcon, LockIcon, Mascot, Spark, StarIcon } from "../components/Icons";
+import { GAME_META, type GameId } from "../lib/challenges";
 
 const PERIODS: [ReportData["period"], string][] = [
   ["week", "本周"],
@@ -199,6 +200,38 @@ export default function Report() {
           </div>
 
           <div className="report-grid two">
+            <div className="panel">
+              <div className="panel-head">
+                <h3>游戏岛探索</h3>
+                <span>已完成挑战关 {report.gameExploration.completed} 次</span>
+              </div>
+              {report.gameExploration.games.every((g) => g.runs === 0) && !report.gameExploration.latestInsight ? (
+                <p className="muted">还没有玩过挑战关。去 <Link to="/play">小芽游戏岛</Link> 试试六款动手实验游戏吧。</p>
+              ) : (
+                <>
+                  <div className="game-explore-list">
+                    {report.gameExploration.games.map((g) => (
+                      <div className="game-explore-row" key={g.gameId}>
+                        <span className="ge-name">{GAME_META[g.gameId as GameId]?.title ?? g.gameId}</span>
+                        <span className="ge-stars" aria-label={`最高 ${g.bestStars} 颗星`}>
+                          {[1, 2, 3].map((n) => (
+                            <StarIcon key={n} size={13} empty={n > g.bestStars} />
+                          ))}
+                        </span>
+                        <span className="ge-meta">{g.runs ? `${g.completed} 次完成 · ${g.lastAt ? g.lastAt.slice(0, 10) : "—"}` : "还没尝试"}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {report.gameExploration.latestInsight ? (
+                    <div className="game-insight">
+                      <b>最近的发现卡</b>
+                      <p>{report.gameExploration.latestInsight}</p>
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </div>
+
             <div className="panel">
               <div className="panel-head">
                 <h3>需要再练一练</h3>

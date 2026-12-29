@@ -172,6 +172,23 @@ export function computeReport(childId: number, period: Period) {
     daily.push({ day: key, label: i === 0 ? "今天" : labels[d.getDay()], minutes: row ? Math.round(row.active_seconds / 60) : 0 });
   }
 
+  const gameIds = ["training", "bridge", "evidence", "route", "fairness", "story"];
+  const gameRows = db
+    .prepare(`SELECT game_id, level, completed, attempts, stars, score, insight, created_at FROM game_runs WHERE child_id = ? AND created_at >= ? ORDER BY created_at DESC, id DESC`)
+    .all(childId, startIso) as { game_id: string; level: number; completed: number; attempts: number; stars: number; score: number; insight: string | null; created_at: string }[];
+  const games = gameIds.map((id) => {
+    const rows = gameRows.filter((r) => r.game_id === id);
+    return {
+      gameId: id,
+      runs: rows.length,
+      completed: rows.filter((r) => r.completed === 1).length,
+      bestStars: rows.reduce((max, r) => Math.max(max, r.stars), 0),
+      lastAt: rows[0]?.created_at ?? null,
+    };
+  });
+  const gameCompleted = gameRows.filter((r) => r.completed === 1).length;
+  const latestInsight = gameRows.find((r) => r.insight)?.insight ?? null;
+
   const wrongAgg = db.prepare(`SELECT COUNT(*) AS total, SUM(mastered) AS mastered, SUM(retry_count) AS retries FROM wrong_questions WHERE child_id = ?`).get(childId) as {
     total: number;
     mastered: number | null;
@@ -216,6 +233,7 @@ export function computeReport(childId: number, period: Period) {
       promptFollowups,
     },
     radar,
+    gameExploration: { completed: gameCompleted, games, latestInsight },
     coverage,
     weakPoints,
     daily,
@@ -239,6 +257,9 @@ export function reportToCsv(report: NonNullable<ReturnType<typeof computeReport>
   rows.push(["错题总数", String(report.stats.wrongTotal)]);
   rows.push(["已掌握错题", String(report.stats.wrongMastered)]);
   rows.push(["复练次数", String(report.stats.retryCount)]);
+  rows.push(["游戏岛探索完成次数", String(report.gameExploration.completed)]);
+  rows.push(["最近发现卡", report.gameExploration.latestInsight ?? ""]);
+  for (const g of report.gameExploration.games) rows.push([`游戏岛 · ${g.gameId} · 最高星`, String(g.bestStars), String(g.completed), g.lastAt ?? ""]);
   rows.push([]);
   rows.push(["AI 素养六力", "得分", "已作答", "已完成关卡"]);
   for (const r of report.radar) rows.push([r.ability, String(r.score), String(r.attempted), String(r.completed)]);
