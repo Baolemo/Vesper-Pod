@@ -123,3 +123,8 @@
   .ch-ev-card{flex:1 1 46%}
   .ch-ev-mag{width:27%}
 }
+
+/* 造桥指令工坊 */
+.ch-prompt-preview{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f3ecff;border:1px solid #ddd0f7}
+.ch-prompt-preview small{display:block;font-size:11.5px;font-weight:800;color:#6451a2}
+.ch-prompt-preview b{display:block;font-size:13.5px;color:#3f3170;margin-top:4px;line-height:1.5}
