@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { ChallengeFrame, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { ChallengeFrame, ChallengeWhy, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { useAgeBand } from "../../lib/useAgeBand";
+import { hintFor } from "../../lib/ageBand";
 import { useChallengeRun } from "../challengeRun";
 import { CASES, VERDICTS, checkCase, type Verdict } from "../../lib/evidenceGame";
 
@@ -8,6 +10,7 @@ const SPINES = ["#5ec9b5", "#ebac61", "#ebac61", "#5ec9b5"];
 
 export default function EvidenceChallenge() {
   const run = useChallengeRun("evidence");
+  const { band } = useAgeBand();
   const level = run.level;
   const c = CASES[level];
   const [selected, setSelected] = useState<string[]>([]);
@@ -63,6 +66,7 @@ export default function EvidenceChallenge() {
     <ChallengeFrame
       gameId="evidence"
       level={level}
+      band={band}
       onLevel={run.setLevel}
       solvedFlags={run.solvedFlags}
       aside={
@@ -71,12 +75,14 @@ export default function EvidenceChallenge() {
           readText={`小芽说：${c.claim.text}。请先圈出能当证据的记录，再判断这句话是支持、矛盾，还是未知。`}
           steps={["读一读小芽的说法，找地点相同的记录", "点记录卡，把它圈成证据", "选一个判断，再点「提交判断」"]}
           metric={`已破案 ${run.solvedFlags.filter(Boolean).length} / 3`}
-          tip="只有地点相同的记录才能当证据。没有相关记录时，可以选「未知」。"
+          tip={hintFor(band, "evidence")}
+        band={band}
           extra={
             <>
               {hint ? <FeedbackBox tone="hint">{hint}</FeedbackBox> : null}
               {feedback ? <FeedbackBox tone={feedback.tone}>{feedback.text}</FeedbackBox> : null}
               {run.allSolved && (showDiscovery || level === 2) ? <DiscoveryCard gameId="evidence" /> : null}
+              {<ChallengeWhy gameId="evidence" level={level} show={run.isSolved(level)} />}
             </>
           }
           actionLabel={actionLabel}

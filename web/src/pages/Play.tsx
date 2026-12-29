@@ -6,6 +6,8 @@ import { ReadButton } from "../components/ReadButton";
 import { stopSpeaking } from "../lib/speech";
 import { buildScenePrompt, classifyToy, featureLabel, trainingToys, testToys, type Feature, type PromptScene, type Toy } from "../lib/play";
 import { GAME_META, GAME_ORDER, readChallengeBadges } from "../lib/challenges";
+import { BAND_IDS, BANDS } from "../lib/ageBand";
+import { useAgeBand } from "../lib/useAgeBand";
 import "./play.css";
 
 type Age = "little" | "primary";
@@ -148,6 +150,7 @@ export default function Play() {
   const [completed, setCompleted] = useState<Game[]>([]);
   const [celebrate, setCelebrate] = useState(false);
   const [challengeBadges, setChallengeBadges] = useState<string[]>(() => readChallengeBadges());
+  const { band, child, choose } = useAgeBand();
   useEffect(() => { setChallengeBadges(readChallengeBadges()); }, [game]);
   useEffect(() => () => stopSpeaking(), []);
   const open = (id: Game) => { stopSpeaking(); setGame(id); setCelebrate(false); };
@@ -158,6 +161,15 @@ export default function Play() {
       <Link to="/login" className="play-brand"><span><SproutMark /></span>启明舱</Link>
       <Link className="play-exit" to="/login">家长入口</Link>
     </header>
+    <div className="band-bar" role="group" aria-label="选择年龄阶段">
+      <span className="band-bar-label">年龄阶段</span>
+      {BAND_IDS.map((b) => (
+        <button key={b} type="button" className={`band-pill ${band === b ? "on" : ""}`} aria-pressed={band === b} onClick={() => void choose(b)}>
+          {BANDS[b].name} <small>{b} 岁</small>
+        </button>
+      ))}
+      <span className="band-bar-note">{child ? `当前孩子：${child.name}` : "游客默认"} · 建议玩 {BANDS[band].session}</span>
+    </div>
     {game === null ? <>
       <section className="play-hero">
         <div className="play-hero-copy"><span className="play-kicker">小芽的游戏岛</span><h1>来教小芽玩游戏！</h1><p>点一点、试一试，看看 AI 是怎样学会新本领的。</p>
@@ -187,9 +199,10 @@ export default function Play() {
                   <span className="play-challenge-dots">{GAME_ORDER.indexOf(id) + 1} / {GAME_ORDER.length}</span>
                 </div>
                 <div className="game-card-copy">
-                  <span className="game-skill">{meta.skill} · {meta.age} 岁</span>
+                  <span className="game-skill">{meta.skill} · 适龄 {meta.age} 岁</span>
                   <h3>{meta.title}</h3>
                   <p>{meta.subtitle}</p>
+                  {band === "3-5" ? <span className="play-gentle">这个阶段建议大人陪着一起玩</span> : null}
                   <b>进入挑战 <span aria-hidden="true">→</span></b>
                 </div>
               </Link>

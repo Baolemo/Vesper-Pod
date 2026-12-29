@@ -41,6 +41,12 @@ export const KP_NAMES: Record<string, string> = {
   review_create: "创造岛综合",
 };
 
+const REPORT_BANDS: Record<string, { name: string; age: string; session: string; advice: string }> = {
+  "3-5": { name: "萌芽探索期", age: "3–5 岁", session: "3–5 分钟", advice: "以语音引导和图形操作为主，单次任务短，反馈直观。" },
+  "6-8": { name: "能力启蒙期", age: "6–8 岁", session: "8–12 分钟", advice: "逐步增加多步骤操作，鼓励观察、分类、尝试和解释。" },
+  "9-12": { name: "创造进阶期", age: "9–12 岁", session: "15–25 分钟", advice: "增加多条件和开放式任务，鼓励说明自己的判断理由。" },
+};
+
 export type Period = "week" | "month" | "all";
 
 export function periodStart(period: Period, now = new Date()): Date | null {
@@ -63,8 +69,12 @@ interface AttemptRow {
 
 export function computeReport(childId: number, period: Period) {
   const db = getDb();
-  const child = db.prepare(`SELECT id, nickname, grade, avatar, daily_limit_min, read_aloud FROM children WHERE id = ?`).get(childId) as any;
+  const child = db.prepare(`SELECT id, nickname, grade, avatar, daily_limit_min, read_aloud, age_band FROM children WHERE id = ?`).get(childId) as any;
   if (!child) return null;
+
+  const ageBand = REPORT_BANDS[child.age_band] ? (child.age_band as string) : child.grade <= 2 ? "6-8" : "9-12";
+  const ageInfo = REPORT_BANDS[ageBand];
+  const ageGuide = { band: ageBand, name: ageInfo.name, age: ageInfo.age, session: ageInfo.session, advice: ageInfo.advice };
 
   const start = periodStart(period);
   const startIso = start ? start.toISOString() : "0000-01-01T00:00:00.000Z";
@@ -187,7 +197,8 @@ export function computeReport(childId: number, period: Period) {
     };
   });
   const gameCompleted = gameRows.filter((r) => r.completed === 1).length;
-  const latestInsight = gameRows.find((r) => r.insight)?.insight ?? null;
+  const latestInsight = gameRows.find((r) => r.insight?.startsWith("我发现了"))?.insight ?? gameRows.find((r) => r.insight)?.insight ?? null;
+  const whyCount = gameRows.filter((r) => r.insight?.startsWith("理由题：")).length;
 
   const wrongAgg = db.prepare(`SELECT COUNT(*) AS total, SUM(mastered) AS mastered, SUM(retry_count) AS retries FROM wrong_questions WHERE child_id = ?`).get(childId) as {
     total: number;
@@ -219,7 +230,9 @@ export function computeReport(childId: number, period: Period) {
       avatar: child.avatar,
       dailyLimitMin: child.daily_limit_min,
       readAloud: child.read_aloud === 1,
+      ageBand,
     },
+    ageGuide,
     stats: {
       levelsCompleted,
       levelsDelta,
@@ -233,7 +246,7 @@ export function computeReport(childId: number, period: Period) {
       promptFollowups,
     },
     radar,
-    gameExploration: { completed: gameCompleted, games, latestInsight },
+    gameExploration: { completed: gameCompleted, games, latestInsight, whyCount },
     coverage,
     weakPoints,
     daily,
@@ -246,6 +259,8 @@ export function reportToCsv(report: NonNullable<ReturnType<typeof computeReport>
   const rows: string[][] = [];
   rows.push(["指标", "数值"]);
   rows.push(["孩子昵称", report.child.nickname]);
+  rows.push(["孩子当前阶段", `${report.ageGuide.name}（${report.ageGuide.age}）`]);
+  rows.push(["适龄建议", `${report.ageGuide.advice} 建议单次 ${report.ageGuide.session}`]);
   rows.push(["年级", String(report.child.grade)]);
   rows.push(["统计周期", report.period]);
   rows.push(["完成关卡", String(report.stats.levelsCompleted)]);
@@ -259,6 +274,7 @@ export function reportToCsv(report: NonNullable<ReturnType<typeof computeReport>
   rows.push(["复练次数", String(report.stats.retryCount)]);
   rows.push(["游戏岛探索完成次数", String(report.gameExploration.completed)]);
   rows.push(["最近发现卡", report.gameExploration.latestInsight ?? ""]);
+  rows.push(["说理由次数（9–12）", String(report.gameExploration.whyCount ?? 0)]);
   for (const g of report.gameExploration.games) rows.push([`游戏岛 · ${g.gameId} · 最高星`, String(g.bestStars), String(g.completed), g.lastAt ?? ""]);
   rows.push([]);
   rows.push(["AI 素养六力", "得分", "已作答", "已完成关卡"]);

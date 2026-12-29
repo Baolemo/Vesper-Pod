@@ -4,6 +4,7 @@ import { api, ApiError, type MapData, type Island } from "../api";
 import { useApp } from "../lib/store";
 import { ArrowIcon, CheckIcon, IslandIcon, LockIcon, Spark, StarIcon } from "../components/Icons";
 import IslandArt from "../components/IslandArt";
+import { BANDS, bandFromGrade, normalizeBand } from "../lib/ageBand";
 
 export default function Home() {
   const { currentChild, children, refresh, toast } = useApp();
@@ -74,6 +75,10 @@ export default function Home() {
 
   const nextLevel = map.islands.filter((i) => i.unlocked).flatMap((i) => i.levels.map((l) => ({ ...l, island: i }))).find((l) => l.state !== "completed");
   const lit = map.islands.filter((i) => i.completed > 0).length;
+  const band = normalizeBand(map.child.ageBand) ?? bandFromGrade(map.child.grade);
+  const bandInfo = BANDS[band];
+  const todayMinutes = map.todayMinutes ?? 0;
+  const overSuggested = todayMinutes > bandInfo.sessionMinutes[1];
 
   return (
     <div className="page">
@@ -81,6 +86,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="hero-eyebrow">
             {map.child.nickname} · {map.child.grade} 年级 · <b>AI 探险季</b>
+            <span className="hero-band">{bandInfo.name} · {bandInfo.age}</span>
           </p>
           <h1>和小芽一起<br />玩懂 AI 的秘密</h1>
           <p className="hero-sub">观察、预测、实验、创造。每一次探索，都让你更懂 AI 一点点。</p>
@@ -102,7 +108,13 @@ export default function Home() {
           <div className="hero-meta">
             <span><Spark size={13} /> 已点亮 {lit} / 6 座岛</span>
             <span><StarIcon size={13} /> 收集 {map.stars} 颗星火</span>
+            <span>建议单次 {bandInfo.session}</span>
           </div>
+          {overSuggested ? (
+            <div className="hero-band-remind" role="note">
+              今天已经学习约 {todayMinutes} 分钟啦，超过「{bandInfo.name}」建议的单次 {bandInfo.session}。先休息一下眼睛，下次再继续探索吧。
+            </div>
+          ) : null}
         </div>
         <div className="hero-art"><IslandArt /></div>
       </div>

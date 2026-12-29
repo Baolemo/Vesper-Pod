@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ChallengeFrame, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { ChallengeFrame, ChallengeWhy, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { useAgeBand } from "../../lib/useAgeBand";
+import { hintFor } from "../../lib/ageBand";
 import { useChallengeRun } from "../challengeRun";
 import {
   LEVELS,
@@ -37,6 +39,7 @@ function MiniMascot({ x, y, testing }: { x: number; y: number; testing: boolean 
 
 export default function BridgeChallenge() {
   const run = useChallengeRun("bridge");
+  const { band } = useAgeBand();
   const level = run.level;
   const lv = LEVELS[level];
   const [length, setLength] = useState(lv.river);
@@ -123,6 +126,7 @@ export default function BridgeChallenge() {
     <ChallengeFrame
       gameId="bridge"
       level={level}
+      band={band}
       onLevel={run.setLevel}
       solvedFlags={run.solvedFlags}
       aside={
@@ -132,7 +136,8 @@ export default function BridgeChallenge() {
           steps={["选好桥面长度、材料和支撑", "读一读小芽照字面会造的桥", "点「测试桥梁」，看失败原因再修改"]}
           metric={`材料预算 ${cost} / ${lv.budget}`}
           metricTone={overBudget ? "warn" : ""}
-          tip="小芽会照着你说的字面意思执行。漏说支撑，桥就会往下弯。"
+          tip={hintFor(band, "bridge")}
+        band={band}
           extra={
             <>
               <div className="ch-prompt-preview">
@@ -145,6 +150,7 @@ export default function BridgeChallenge() {
                 <p className="ch-note">需要至少 {need} 个支撑，材料预算花 {cost} / {lv.budget}。</p>
               )}
               {run.allSolved && (showDiscovery || level === 2) ? <DiscoveryCard gameId="bridge" /> : null}
+              {<ChallengeWhy gameId="bridge" level={level} show={run.isSolved(level)} />}
             </>
           }
           actionLabel={actionLabel}

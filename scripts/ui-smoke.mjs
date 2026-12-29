@@ -210,6 +210,32 @@ await ev(`document.querySelector(".ch-action")?.click()`);
 await sleep(350);
 check("story 预览新分镜后显示检查结果", await ev(`!!document.querySelector(".ch-feedback")`));
 
+// 7. 分龄系统：3–5 看不到 3 步步骤、看到示范提示；9–12 通关后出现「说说你的理由」
+await send("Page.navigate", { url: BASE + "/play" });
+await sleep(1200);
+await ev(`[...document.querySelectorAll(".band-pill")].find((b) => b.textContent.includes("3-5"))?.click()`);
+await sleep(350);
+check("切换到 3–5 阶段后显示「建议玩 3–5 分钟」", await ev(`document.body.innerText.includes("建议玩 3–5 分钟")`));
+await send("Page.navigate", { url: `${BASE}/play/challenge/route` });
+await sleep(1100);
+check("3–5 阶段：有示范提示、看不到 3 步步骤", await ev(`!!document.querySelector(".ch-demo-hint") && !document.querySelector(".ch-steps")`));
+await send("Page.navigate", { url: BASE + "/play" });
+await sleep(1000);
+await ev(`[...document.querySelectorAll(".band-pill")].find((b) => b.textContent.includes("9-12"))?.click()`);
+await sleep(350);
+await send("Page.navigate", { url: `${BASE}/play/challenge/fairness` });
+await sleep(1200);
+const whyShown = await ev(`document.body.innerText.includes("说说你的理由")`);
+if (!whyShown) {
+  await ev(`[...document.querySelectorAll(".ch-dock-btn")].find((b) => b.textContent.includes("均衡补充"))?.click()`);
+  await sleep(200);
+  await ev(`document.querySelector(".ch-action")?.click()`);
+  await sleep(300);
+  await ev(`[...document.querySelectorAll(".ch-opt-line")].find((b) => b.textContent.includes("3 倍"))?.click()`);
+  await sleep(400);
+}
+check("9–12 阶段：通关后出现「说说你的理由」三选一", await ev(`document.body.innerText.includes("说说你的理由") && document.querySelectorAll(".ch-why .ch-opt-line").length === 3`));
+
 check("浏览器无 console 错误", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | "));
 
 // 清理测试数据

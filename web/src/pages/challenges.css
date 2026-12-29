@@ -142,3 +142,10 @@
 
 /* 绘本导演挑战 + SVG 文字继承页面字体 */
 .ch-board svg text{font-family:"Microsoft YaHei","Segoe UI",sans-serif}
+
+/* 分龄系统：阶段标签、3–5 示范提示、9–12 说说理由 */
+.ch-band-chip{margin-left:4px;font-size:12px;font-weight:800;color:#59469d;background:#f1ecff;border:1px solid #ddd0f7;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.ch-demo-hint{display:flex;align-items:center;gap:8px;margin-top:12px;padding:11px 13px;border-radius:14px;background:#fff1d2;border:1px solid #f0d79a;color:#6a4a1c;font-size:15px;font-weight:800;line-height:1.45}
+.ch-demo-hint b{flex:none;background:#ffd27a;color:#5c3d12;border-radius:10px;padding:3px 8px;font-size:12.5px}
+.ch-why{margin-top:12px;padding:12px;border-radius:14px;background:#f7f3ff;border:1px solid #ddd0f7;display:flex;flex-direction:column;gap:6px}
+.ch-why-q{margin:0 0 2px;font-size:13.5px;font-weight:800;color:#3f3170;line-height:1.5}

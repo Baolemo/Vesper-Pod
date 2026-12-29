@@ -52,6 +52,7 @@ interface ChildRow {
   avatar: string;
   daily_limit_min: number;
   read_aloud: number;
+  age_band: string;
 }
 interface QuestionRow {
   id: string;
@@ -72,6 +73,17 @@ interface QuestionRow {
   reviewed_at: string | null;
   created_at: string;
   updated_at: string;
+}
+
+const AGE_BANDS = ["3-5", "6-8", "9-12"] as const;
+type AgeBand = (typeof AGE_BANDS)[number];
+
+function parseAgeBand(v: unknown): AgeBand | null {
+  return v === "3-5" || v === "6-8" || v === "9-12" ? v : null;
+}
+
+function bandForGrade(grade: number): AgeBand {
+  return grade <= 2 ? "6-8" : "9-12";
 }
 
 function requireParent(req: ApiRequest) {
@@ -281,9 +293,19 @@ function buildMap(childId: number, child: ChildRow) {
   const done = completedLevelIds(childId);
   const stars = starsByLevel(childId);
   const unlocked = unlockedIslandMap(childId);
+  const todayRow = getDb().prepare(`SELECT active_seconds FROM learning_sessions WHERE child_id = ? AND day = ?`).get(childId, todayKey()) as { active_seconds: number } | undefined;
   return {
-    child: { id: child.id, nickname: child.nickname, grade: child.grade, avatar: child.avatar, dailyLimitMin: child.daily_limit_min, readAloud: child.read_aloud === 1 },
+    child: {
+      id: child.id,
+      nickname: child.nickname,
+      grade: child.grade,
+      avatar: child.avatar,
+      dailyLimitMin: child.daily_limit_min,
+      readAloud: child.read_aloud === 1,
+      ageBand: parseAgeBand(child.age_band) ?? bandForGrade(child.grade),
+    },
     stars: starTotal(childId),
+    todayMinutes: Math.round((todayRow?.active_seconds ?? 0) / 60),
     islands: islands.map((isl) => {
       const lvls = levels.filter((l) => l.island_key === isl.key);
       return {
@@ -508,7 +530,7 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
     if (method === "GET" && path === "/api/auth/me") {
       const owner = requireParent(req);
       const parent = db.prepare(`SELECT id, email, name FROM parents WHERE id = ?`).get(owner.id) as any;
-      const children = db.prepare(`SELECT id, nickname, grade, avatar, daily_limit_min, read_aloud FROM children WHERE parent_id = ? ORDER BY id`).all(owner.id) as any[];
+      const children = db.prepare(`SELECT * FROM children WHERE parent_id = ? ORDER BY id`).all(owner.id) as unknown as ChildRow[];
       return ok({ parent, children: children.map(childView) });
     }
 
@@ -525,10 +547,14 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
       const grade = Number(body?.grade ?? 3);
       if (!nickname || nickname.length > 12) throw new HttpError(400, "BAD_NICKNAME", "昵称需要 1–12 个字（请使用昵称，不要填真实姓名）");
       if (![1, 2, 3, 4, 5, 6].includes(grade)) throw new HttpError(400, "BAD_GRADE", "年级需要在 1–6 之间");
+      const hasBand = body?.ageBand !== undefined && body?.ageBand !== null && body?.ageBand !== "";
+      const requestedBand = hasBand ? parseAgeBand(body.ageBand) : null;
+      if (hasBand && !requestedBand) throw new HttpError(400, "BAD_AGE_BAND", "年龄阶段只能是 3-5、6-8 或 9-12");
+      const ageBand = requestedBand ?? bandForGrade(grade);
       const res = db
-        .prepare(`INSERT INTO children (parent_id, nickname, grade, avatar, daily_limit_min, read_aloud, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-        .run(owner.id, nickname, grade, String(body?.avatar ?? "sprout").slice(0, 20), clampInt(body?.dailyLimitMin, 15, 60, 30), body?.readAloud === false ? 0 : 1, nowIso());
-      return ok({ id: Number(res.lastInsertRowid), nickname, grade }, 201);
+        .prepare(`INSERT INTO children (parent_id, nickname, grade, avatar, daily_limit_min, read_aloud, age_band, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+        .run(owner.id, nickname, grade, String(body?.avatar ?? "sprout").slice(0, 20), clampInt(body?.dailyLimitMin, 15, 60, 30), body?.readAloud === false ? 0 : 1, ageBand, nowIso());
+      return ok({ id: Number(res.lastInsertRowid), nickname, grade, ageBand }, 201);
     }
 
     let m = path.match(/^\/api\/children\/(\d+)$/);
@@ -539,15 +565,24 @@ export async function handleApi(req: ApiRequest): Promise<ApiResult> {
       const grade = body?.grade !== undefined ? Number(body.grade) : child.grade;
       if (!nickname || nickname.length > 12) throw new HttpError(400, "BAD_NICKNAME", "昵称需要 1–12 个字");
       if (![1, 2, 3, 4, 5, 6].includes(grade)) throw new HttpError(400, "BAD_GRADE", "年级需要在 1–6 之间");
-      db.prepare(`UPDATE children SET nickname = ?, grade = ?, avatar = ?, daily_limit_min = ?, read_aloud = ? WHERE id = ?`).run(
+      let ageBand: AgeBand = parseAgeBand(child.age_band) ?? bandForGrade(child.grade);
+      if (body?.ageBand !== undefined) {
+        const parsed = parseAgeBand(body.ageBand);
+        if (!parsed) throw new HttpError(400, "BAD_AGE_BAND", "年龄阶段只能是 3-5、6-8 或 9-12");
+        ageBand = parsed;
+      } else if (body?.grade !== undefined && grade !== child.grade) {
+        ageBand = bandForGrade(grade);
+      }
+      db.prepare(`UPDATE children SET nickname = ?, grade = ?, avatar = ?, daily_limit_min = ?, read_aloud = ?, age_band = ? WHERE id = ?`).run(
         nickname,
         grade,
         String(body?.avatar ?? child.avatar).slice(0, 20),
         clampInt(body?.dailyLimitMin ?? child.daily_limit_min, 15, 60, 30),
         (body?.readAloud === undefined ? child.read_aloud : body.readAloud ? 1 : 0) as number,
+        ageBand,
         child.id,
       );
-      return ok({ updated: true });
+      return ok({ updated: true, ageBand });
     }
     if (m && method === "DELETE") {
       const owner = requireParent(req);
@@ -1333,6 +1368,7 @@ function childView(c: ChildRow) {
     avatar: c.avatar,
     dailyLimitMin: c.daily_limit_min,
     readAloud: c.read_aloud === 1,
+    ageBand: parseAgeBand(c.age_band) ?? bandForGrade(c.grade),
   };
 }
 function cookieFor(name: string, value: string, overrideMaxAge?: number) {

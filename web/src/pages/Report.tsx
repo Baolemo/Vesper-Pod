@@ -4,6 +4,7 @@ import { api, ApiError, type Child, type ReportData } from "../api";
 import { useApp } from "../lib/store";
 import { CheckIcon, LockIcon, Mascot, Spark, StarIcon } from "../components/Icons";
 import { GAME_META, type GameId } from "../lib/challenges";
+import { BAND_IDS, BANDS, bandFromGrade, normalizeBand } from "../lib/ageBand";
 
 const PERIODS: [ReportData["period"], string][] = [
   ["week", "本周"],
@@ -127,6 +128,11 @@ export default function Report() {
             <Stat label="提示词追问" value={report.stats.promptFollowups} unit="次" delta="对话岛多轮追问互动次数" />
           </div>
 
+          <div className="age-guide-line">
+            <b>{report.ageGuide.name}（{report.ageGuide.age}）</b>
+            <span>　适龄建议：{report.ageGuide.advice} 建议单次 {report.ageGuide.session}。</span>
+          </div>
+
           <div className="report-grid">
             <div className="panel">
               <div className="panel-head">
@@ -227,6 +233,9 @@ export default function Report() {
                       <b>最近的发现卡</b>
                       <p>{report.gameExploration.latestInsight}</p>
                     </div>
+                  ) : null}
+                  {report.gameExploration.whyCount ? (
+                    <p className="muted small">9–12 岁「说说你的理由」已作答 {report.gameExploration.whyCount} 次。</p>
                   ) : null}
                 </>
               )}
@@ -364,6 +373,7 @@ function ChildManager() {
   const [editName, setEditName] = useState("");
   const [editGrade, setEditGrade] = useState(3);
   const [editLimit, setEditLimit] = useState(30);
+  const [editBand, setEditBand] = useState<"3-5" | "6-8" | "9-12">("9-12");
 
   const add = async () => {
     if (!nickname.trim()) return toast("请填写孩子昵称");
@@ -380,7 +390,7 @@ function ChildManager() {
   const save = async () => {
     if (!editing) return;
     try {
-      await api(`/api/children/${editing.id}`, { method: "PATCH", body: { nickname: editName.trim(), grade: editGrade, dailyLimitMin: editLimit } });
+      await api(`/api/children/${editing.id}`, { method: "PATCH", body: { nickname: editName.trim(), grade: editGrade, dailyLimitMin: editLimit, ageBand: editBand } });
       setEditing(null);
       await refresh();
       toast("已保存");
@@ -401,7 +411,7 @@ function ChildManager() {
             <div className="child-avatar"><Mascot size={30} /></div>
             <div className="child-main">
               <b>{c.nickname}</b>
-              <span>{c.grade} 年级 · 每日提醒 {c.dailyLimitMin} 分钟</span>
+              <span>{c.grade} 年级 · {BANDS[normalizeBand(c.ageBand) ?? bandFromGrade(c.grade)].name}（建议单次 {BANDS[normalizeBand(c.ageBand) ?? bandFromGrade(c.grade)].session}） · 每日提醒 {c.dailyLimitMin} 分钟</span>
             </div>
             {editing?.id === c.id ? (
               <div className="child-edit">
@@ -412,6 +422,9 @@ function ChildManager() {
                 <select className="select input-sm" value={editLimit} onChange={(e) => setEditLimit(Number(e.target.value))} aria-label="每日时长提醒">
                   {[15, 20, 30, 45, 60].map((m) => (<option key={m} value={m}>{m} 分钟</option>))}
                 </select>
+                <select className="select input-sm" value={editBand} onChange={(e) => setEditBand(e.target.value as "3-5" | "6-8" | "9-12")} aria-label="年龄阶段">
+                  {BAND_IDS.map((b) => (<option key={b} value={b}>{BANDS[b].name} · {b} 岁</option>))}
+                </select>
                 <button className="btn btn-gold btn-sm" type="button" onClick={save}>保存</button>
                 <button className="btn btn-ghost btn-sm" type="button" onClick={() => setEditing(null)}>取消</button>
               </div>
@@ -420,7 +433,7 @@ function ChildManager() {
                 <button className="btn btn-ghost btn-sm" type="button" onClick={() => setCurrentChildId(c.id)} disabled={currentChild?.id === c.id}>
                   {currentChild?.id === c.id ? "当前查看" : "切换查看"}
                 </button>
-                <button className="btn btn-ghost btn-sm" type="button" onClick={() => { setEditing(c); setEditName(c.nickname); setEditGrade(c.grade); setEditLimit(c.dailyLimitMin); }}>
+                <button className="btn btn-ghost btn-sm" type="button" onClick={() => { setEditing(c); setEditName(c.nickname); setEditGrade(c.grade); setEditLimit(c.dailyLimitMin); setEditBand(normalizeBand(c.ageBand) ?? bandFromGrade(c.grade)); }}>
                   编辑
                 </button>
               </div>

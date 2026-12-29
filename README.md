@@ -65,6 +65,15 @@ npm run dev         # 打开 http://127.0.0.1:5173
 - 徽章写入 `sessionStorage('vp.challenge.badges')`；每局草稿写入 `localStorage('vesper.game.<childId|guest>.<gameId>')`，刷新可恢复；三小关全通过时显示「小芽发现卡」。
 - 有登录的孩子上下文时，每通过一小关会静默上报 `POST /api/games/runs`（失败静默降级，不打断孩子）；无登录只在本地保存。家长成长档案新增「游戏岛探索」块（完成次数、六款游戏各自最高星与最近时间、最近发现卡），CSV 同步导出。
 
+### 分龄系统（3–5 / 6–8 / 9–12）
+
+- 三阶段数据与规则在 `web/src/lib/ageBand.ts`：萌芽探索期（3–5 岁，建议 3–5 分钟，`hintMode=demo`，不显示 3 步步骤，最小触控 56px，不做理由题）、能力启蒙期（6–8 岁，8–12 分钟，guided）、创造进阶期（9–12 岁，15–25 分钟，challenge + 理由题）。
+- `children.age_band` 增量列（`PRAGMA table_info` + `ALTER TABLE`；老数据按年级推导：1–2 年级 → 6-8，3–6 年级 → 9-12）。`POST /api/children`、`PATCH /api/children/:id` 接受 `ageBand`（只允许 `3-5` / `6-8` / `9-12`，非法值 400 `BAD_AGE_BAND`；不传时按年级推导）；`/api/auth/me`、`/api/children`、`/api/children/:id/map`、成长报告均返回 `ageBand`。
+- `/play` 顶部三枚阶段胶囊：游客默认 `6-8`；已登录且有当前孩子时以孩子档案为准并显示孩子昵称，切换时 `PATCH /api/children/:id` 保存，切换后立即生效。挑战关卡片显示「适龄 X 岁」；3–5 阶段卡片上多一行「这个阶段建议大人陪着一起玩」（不阻止进入）。
+- 挑战关：3–5 隐藏 3 步步骤，主按钮上方直接显示一句示范提示（≤ 20 字），按钮最小触控高度 56px，页头显示「建议玩 3–5 分钟」；6–8 保持 3 步 + 线索提示；9–12 在通关面板追加三选一「说说你的理由」，答对显示解析、答错显示正确解释，选择写入 `game_runs.insight`（不拦徽章）。
+- 六岛关卡页：3–5 在题干区固定显示一句分龄小芽提示，题干字号更大；家长朗读开关与 ReadButton 行为不变。
+- 首页 / 孩子档案：显示阶段名与建议单次时长；当天学习时长超过建议上限时在首页给一句温和提醒；家长成长报告新增「孩子当前阶段 + 适龄建议」一行（`report.ts` + CSV 列），并把 9–12 理由题作答次数计入「游戏岛探索」块。
+
 ### 学生端
 
 - **探索首页**：孩子昵称 / 年级、星火数、六岛进度卡片、继续探索入口、今日任务。
@@ -152,7 +161,7 @@ Vesper Pod(启明舱)/
 | 9 种题型 | 10 种（新增 `sim_train` 分类器实验） | 已实现并测试校验 |
 | 图表 Recharts | 原生 SVG 雷达图 + CSS 柱状图 | 主动优化：减少依赖与包体 |
 | 端点清单 | 全部端点已实现（见 `server/src/routes.ts`） | 含额外的 `/api/sim/classifier`、`/api/projects/:id`、`/api/admin/reviews` |
-| 单元 / 集成 / E2E | 73 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟（24 项） | `npm test` 含 API 全流程集成测试 |
+| 单元 / 集成 / E2E | 83 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟（27 项） | `npm test` 含 API 全流程集成测试 |
 | AI Mock + OpenAI 兼容 | `server/src/ai.ts` | 真实模型需配置 `.env`（见下） |
 
 ### 启用真实模型（可选）
@@ -180,8 +189,8 @@ AI_MAX_RETRIES=1
 
 ```text
 $ npm test
-ℹ tests 73
-ℹ pass 73
+ℹ tests 83
+ℹ pass 83
 ℹ fail 0
 ```
 
@@ -194,6 +203,8 @@ $ npm test
 - `tests/play.test.ts`：`/play` 三款小游戏的纯规则（分类特征、指令句）。
 - `tests/routeGame.test.ts` / `tests/evidenceGame.test.ts` / `tests/bridgeGame.test.ts` / `tests/trainingGame.test.ts` / `tests/fairnessGame.test.ts` / `tests/storyGame.test.ts`：六款挑战关的纯规则验收用例（最短路径、证据判定、造桥预算、训练泛化、公平测试、绘本一致性检查）。
 - `tests/gamesApi.test.ts`：`/api/games/runs`、`/api/games/summary` 上报与汇总、gameId 校验、跨家长越权、删除孩子级联删除、进入家长报告与 CSV。
+- `tests/ageBand.test.ts`：`bandFromGrade`、`normalizeBand`、三阶段字段差异、`hintFor` 三档互不相同且 3–5 示范句 ≤ 20 字、`whyPrompt`/`judgeWhy` 答案正确性。
+- `tests/age-band-api.test.ts`：建孩子带 `ageBand` / 不传按年级推导 / 非法值 400、`PATCH` 改 band、只改年级推导、`map` 与 `report` 带 `ageBand` 与适龄建议、CSV 含阶段列、理由题写入 `whyCount`。
 
 浏览器冒烟（真实点击完成 `know-l1` 四步并结算 + `/play` 与 6 个挑战关各走一遍）：
 
@@ -204,11 +215,13 @@ $ node scripts/ui-smoke.mjs
 ✓ /play 显示 6 张进阶挑战卡片  ✓ 6 个挑战关均可打开
 ✓ route 方向键规划 + 小芽估计  ✓ training 训练并测试  ✓ evidence 圈证据提交
 ✓ bridge 失败原因  ✓ fairness 均衡补充 + 正确解释通过  ✓ story 预览新分镜
+✓ 切到 3–5：显示「建议玩 3–5 分钟」，挑战关有示范提示、无 3 步步骤
+✓ 切到 9–12：通关后出现「说说你的理由」三选一
 ✓ 浏览器无 console 错误
-结果：24/24 通过
+结果：27/27 通过
 ```
 
-运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、`/play` 小芽游戏岛、六款挑战关 `16`–`21`、手机端首页）。
+运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、`/play` 小芽游戏岛、六款挑战关 `16`–`21`、分龄 `22`–`23`、手机端首页）。
 
 ---
 

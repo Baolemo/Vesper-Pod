@@ -38,6 +38,7 @@ export interface Child {
   avatar: string;
   dailyLimitMin: number;
   readAloud: boolean;
+  ageBand?: "3-5" | "6-8" | "9-12";
   stars?: number;
   completed?: number;
 }
@@ -68,6 +69,7 @@ export interface LevelBrief {
 export interface MapData {
   child: Child;
   stars: number;
+  todayMinutes?: number;
   islands: Island[];
 }
 
@@ -116,10 +118,12 @@ export interface ReportData {
   weakPoints: { knowledgePoint: string; name: string; wrongCount: number }[];
   daily: { day: string; label: string; minutes: number }[];
   badges: { code: string; name: string; description: string; earned_at: string }[];
+  ageGuide: { band: "3-5" | "6-8" | "9-12"; name: string; age: string; session: string; advice: string };
   gameExploration: {
     completed: number;
     games: { gameId: string; runs: number; completed: number; bestStars: number; lastAt: string | null }[];
     latestInsight: string | null;
+    whyCount?: number;
   };
   summary: string;
   aiProvider?: string;

@@ -22,6 +22,8 @@
 | 19-challenge-route.png | 挑战关 04 电量配送挑战（已规划一步） |
 | 20-challenge-fairness.png | 挑战关 05 公平测试实验室 |
 | 21-challenge-story.png | 挑战关 06 绘本导演挑战 |
+| 22-band-3-5.png | 分龄 3–5 阶段：建议玩 3–5 分钟、示范提示、无 3 步步骤 |
+| 23-band-9-12.png | 分龄 9–12 阶段：通关后「说说你的理由」三选一 |
 | 10-mobile-home.png | 手机端首页（390×844） |
 
 重新生成：启动服务后运行 `node scripts/screenshots.mjs`。

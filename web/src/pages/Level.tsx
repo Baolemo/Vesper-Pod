@@ -5,6 +5,7 @@ import { useApp } from "../lib/store";
 import { QuestionView } from "../components/Question";
 import { ReadButton } from "../components/ReadButton";
 import { ArrowIcon, CheckIcon, Mascot, StarIcon } from "../components/Icons";
+import { bandFromGrade, levelHintFor, normalizeBand } from "../lib/ageBand";
 
 interface Feedback {
   correct: boolean;
@@ -47,6 +48,8 @@ export default function Level() {
   const { id } = useParams();
   const { currentChild, refresh, toast } = useApp();
   const navigate = useNavigate();
+  const band = normalizeBand(currentChild?.ageBand) ?? bandFromGrade(currentChild?.grade ?? 3);
+  const young = band === "3-5";
   const [data, setData] = useState<LevelData | null>(null);
   const [error, setError] = useState("");
   const [stepIdx, setStepIdx] = useState(0);
@@ -262,8 +265,14 @@ export default function Level() {
             <span className="pill lav">{step.label}</span>
             <span className="muted small">第 {stepIdx + 1} / {data.steps.length} 步</span>
           </div>
+          {young ? (
+            <div className="level-young-hint" role="note">
+              <b>小芽说</b>
+              <span>{levelHintFor(band, data.island.key)}</span>
+            </div>
+          ) : null}
           <div className="prompt-row">
-            <h2 className="question-prompt">{q.prompt}</h2>
+            <h2 className={`question-prompt ${young ? "prompt-big" : ""}`}>{q.prompt}</h2>
             <ReadButton text={q.prompt} enabled={currentChild?.readAloud ?? true} label="🔊 朗读题目" />
           </div>
 

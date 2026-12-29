@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChallengeFrame, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { ChallengeFrame, ChallengeWhy, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { useAgeBand } from "../../lib/useAgeBand";
+import { hintFor } from "../../lib/ageBand";
 import { useChallengeRun } from "../challengeRun";
 import { MAPS, cellKey, isAdjacent, isWall, manhattan, runPlan, shortestPath, sameCell, type Cell } from "../../lib/routeGame";
 
@@ -15,6 +17,7 @@ function arrowDelta(key: string): [number, number] | null {
 
 export default function RouteChallenge() {
   const run = useChallengeRun("route");
+  const { band } = useAgeBand();
   const level = run.level;
   const map = MAPS[level];
   const [path, setPath] = useState<Cell[]>([map.start]);
@@ -178,14 +181,15 @@ export default function RouteChallenge() {
   };
 
   return (
-    <ChallengeFrame gameId="route" level={level} onLevel={run.setLevel} solvedFlags={run.solvedFlags} aside={
+    <ChallengeFrame gameId="route" level={level} band={band} onLevel={run.setLevel} solvedFlags={run.solvedFlags} aside={
       <TaskAside
         mission={`让配送机器人绕过障碍，在 ${map.battery} 点电量内抵达终点。比较不同路线的成本。`}
         readText={`让配送机器人绕过障碍，在 ${map.battery} 点电量内抵达终点。`}
         steps={["点相邻的格子，把整条路线先规划好", "看看终点旁小芽的估计：至少还要几步", "点「运行路线」，检查电量够不够"]}
         metric={`已选 ${steps} 步 / 电量 ${map.battery}`}
         metricTone={steps > map.battery ? "warn" : ""}
-        tip="每步消耗 1 点电量。终点旁边的小气泡写着「至少还要几步」。"
+        tip={hintFor(band, "route")}
+        band={band}
         extra={
           <>
             {hint ? <FeedbackBox tone="hint">{hint}</FeedbackBox> : null}
@@ -196,6 +200,7 @@ export default function RouteChallenge() {
             ) : null}
             {solvedThisLevel && !result ? <p className="ch-note">这一关已经通过，可以再规划一条更短的路线。</p> : null}
             {run.allSolved && (showDiscovery || level === 2) ? <DiscoveryCard gameId="route" /> : null}
+              {<ChallengeWhy gameId="route" level={level} show={run.isSolved(level)} />}
           </>
         }
         actionLabel={actionLabel}

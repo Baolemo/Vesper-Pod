@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { ChallengeFrame, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { ChallengeFrame, ChallengeWhy, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { useAgeBand } from "../../lib/useAgeBand";
+import { hintFor } from "../../lib/ageBand";
 import { useChallengeRun } from "../challengeRun";
 import {
   EXPLANATIONS,
@@ -55,6 +57,7 @@ function RobotPanel({
 
 export default function FairnessChallenge() {
   const run = useChallengeRun("fairness");
+  const { band } = useAgeBand();
   const level = run.level;
   const [option, setOption] = useState<OptionId | null>(null);
   const [outcome, setOutcome] = useState<Outcome>(INITIAL);
@@ -133,6 +136,7 @@ export default function FairnessChallenge() {
     <ChallengeFrame
       gameId="fairness"
       level={level}
+      band={band}
       onLevel={run.setLevel}
       solvedFlags={run.solvedFlags}
       aside={
@@ -142,7 +146,8 @@ export default function FairnessChallenge() {
           steps={["看看两组正确率差多少", "选一个补充样本方案，再点「重新测试」", "选一选：为什么两组正确率不一样？"]}
           metric={`正确率差距 ${percent} 个百分点`}
           metricTone={fair ? "" : "warn"}
-          tip="正确率差距提供线索。还要检查样本数量和测试条件。"
+          tip={hintFor(band, "fairness")}
+        band={band}
           extra={
             <>
               {tested && outcome.note ? <FeedbackBox tone="hint">{outcome.note}</FeedbackBox> : null}
@@ -167,6 +172,7 @@ export default function FairnessChallenge() {
               {feedback ? <FeedbackBox tone={solvedRound ? "ok" : "hint"}>{feedback}</FeedbackBox> : null}
               {tested && !solvedRound ? <button type="button" className="ch-link-btn" onClick={resetRound}>重来一次</button> : null}
               {run.allSolved && showDiscovery ? <DiscoveryCard gameId="fairness" /> : null}
+              {<ChallengeWhy gameId="fairness" level={level} show={run.isSolved(level)} />}
             </>
           }
           actionLabel={actionLabel}

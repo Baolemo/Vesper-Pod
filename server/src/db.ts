@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS children (
   avatar TEXT NOT NULL DEFAULT 'sprout',
   daily_limit_min INTEGER NOT NULL DEFAULT 30,
   read_aloud INTEGER NOT NULL DEFAULT 1,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  age_band TEXT NOT NULL DEFAULT '9-12'
 );
 CREATE TABLE IF NOT EXISTS admins (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -285,12 +286,18 @@ const COLUMN_MIGRATIONS: { table: string; column: string; ddl: string }[] = [
   { table: "rooms", column: "allow_self_join", ddl: "allow_self_join INTEGER NOT NULL DEFAULT 1" },
   { table: "room_members", column: "student_token", ddl: "student_token TEXT" },
   { table: "room_members", column: "self_joined", ddl: "self_joined INTEGER NOT NULL DEFAULT 0" },
+  { table: "children", column: "age_band", ddl: "age_band TEXT NOT NULL DEFAULT '9-12'" },
 ];
 
 function migrate(d: DatabaseSync): void {
   for (const m of COLUMN_MIGRATIONS) {
     const cols = d.prepare(`PRAGMA table_info(${m.table})`).all() as { name: string }[];
-    if (!cols.some((c) => c.name === m.column)) d.exec(`ALTER TABLE ${m.table} ADD COLUMN ${m.ddl}`);
+    if (!cols.some((c) => c.name === m.column)) {
+      d.exec(`ALTER TABLE ${m.table} ADD COLUMN ${m.ddl}`);
+      if (m.table === "children" && m.column === "age_band") {
+        d.exec(`UPDATE children SET age_band = CASE WHEN grade <= 2 THEN '6-8' ELSE '9-12' END`);
+      }
+    }
   }
   d.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_room_members_token ON room_members (student_token)`);
 }

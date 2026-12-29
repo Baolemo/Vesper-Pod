@@ -1,7 +1,10 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ReadButton } from "../components/ReadButton";
-import { CHALLENGE_INSIGHTS, GAME_META, GAME_ORDER, type GameId } from "../lib/challenges";
+import { CHALLENGE_INSIGHTS, GAME_META, GAME_ORDER, readStoredChildId, type GameId } from "../lib/challenges";
+import { BANDS, whyInsight, whyPrompt, type AgeBand, type WhyChoice } from "../lib/ageBand";
+import { useAgeBand } from "../lib/useAgeBand";
+import { reportRun } from "./challengeRun";
 
 export function ChallengeFrame({
   gameId,
@@ -10,6 +13,7 @@ export function ChallengeFrame({
   solvedFlags,
   children,
   aside,
+  band,
 }: {
   gameId: GameId;
   level: number;
@@ -17,6 +21,7 @@ export function ChallengeFrame({
   solvedFlags: boolean[];
   children: ReactNode;
   aside: ReactNode;
+  band?: AgeBand;
 }) {
   const meta = GAME_META[gameId];
   const idx = GAME_ORDER.indexOf(gameId) + 1;
@@ -41,6 +46,7 @@ export function ChallengeFrame({
         <div className="ch-title-row">
           <span className="ch-level-badge">{meta.level}</span>
           <h1>{meta.title}</h1>
+          {band ? <span className="ch-band-chip">建议玩 {BANDS[band].session} · {BANDS[band].name}</span> : null}
           <div className="ch-level-pills" role="group" aria-label="选择小关">
             {[0, 1, 2].map((i) => (
               <button
@@ -135,6 +141,7 @@ export function TaskAside({
   onRetry,
   retryLabel = "再试一次",
   footer,
+  band = "6-8",
 }: {
   mission: string;
   readText?: string;
@@ -149,7 +156,10 @@ export function TaskAside({
   onRetry?: () => void;
   retryLabel?: string;
   footer?: ReactNode;
+  band?: AgeBand;
 }) {
+  const info = BANDS[band];
+  const demo = info.hintMode === "demo";
   return (
     <div className="ch-aside-inner">
       <div className="ch-aside-kicker">本关任务</div>
@@ -157,24 +167,79 @@ export function TaskAside({
       <p className="ch-mission">{mission}</p>
       {readText ? <ReadButton text={readText} enabled label="🔊 读一读" /> : null}
       <div className="ch-divider" />
-      <ol className="ch-steps">
-        {steps.map((s, i) => (
-          <li key={i}>
-            <i>{i + 1}</i>
-            <span>{s}</span>
-          </li>
-        ))}
-      </ol>
+      {info.showSteps ? (
+        <ol className="ch-steps">
+          {steps.map((s, i) => (
+            <li key={i}>
+              <i>{i + 1}</i>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       <div className={`ch-metric ${metricTone ?? ""}`}>{metric}</div>
-      <p className="ch-tip"><b>小芽提示</b>　{tip}</p>
+      {!demo ? <p className="ch-tip"><b>小芽提示</b>　{tip}</p> : null}
       {extra}
       {onRetry ? (
         <button type="button" className="ch-retry" onClick={onRetry}>{retryLabel}</button>
       ) : null}
-      <button type="button" className="ch-action" onClick={onAction} disabled={actionDisabled}>
+      {demo ? (
+        <div className="ch-demo-hint" role="note">
+          <b>小芽说</b>
+          <span>{tip}</span>
+        </div>
+      ) : null}
+      <button type="button" className="ch-action" style={{ minHeight: info.minTouchPx }} onClick={onAction} disabled={actionDisabled}>
         {actionLabel}
       </button>
       {footer}
     </div>
   );
+}
+
+export function WhyPanel({ gameId, level }: { gameId: GameId; level: number }) {
+  const prompt = whyPrompt(gameId);
+  const [chosen, setChosen] = useState<WhyChoice | null>(null);
+  const pick = (id: WhyChoice) => {
+    setChosen(id);
+    void reportRun(readStoredChildId(), {
+      gameId,
+      level: level + 1,
+      completed: false,
+      attempts: 1,
+      stars: 0,
+      score: 0,
+      insight: whyInsight(gameId, id),
+    });
+  };
+  const right = chosen === prompt.answer;
+  return (
+    <div className="ch-why">
+      <p className="ch-why-q">说说你的理由：{prompt.question}</p>
+      {prompt.options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          className={`ch-opt-line ${chosen === o.id ? "on" : ""}`}
+          aria-pressed={chosen === o.id}
+          onClick={() => pick(o.id)}
+        >
+          <b>{o.id}</b>
+          <span>{o.text}</span>
+        </button>
+      ))}
+      {chosen ? (
+        <FeedbackBox tone={right ? "ok" : "hint"}>
+          {right ? "答对了！" : `正确答案是 ${prompt.answer}。`}
+          {prompt.explain}
+        </FeedbackBox>
+      ) : null}
+    </div>
+  );
+}
+
+export function ChallengeWhy({ gameId, level, show }: { gameId: GameId; level: number; show: boolean }) {
+  const { band } = useAgeBand();
+  if (band !== "9-12" || !show) return null;
+  return <WhyPanel gameId={gameId} level={level} />;
 }

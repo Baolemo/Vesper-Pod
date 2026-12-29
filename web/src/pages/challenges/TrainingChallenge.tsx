@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ChallengeFrame, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { ChallengeFrame, ChallengeWhy, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { useAgeBand } from "../../lib/useAgeBand";
+import { hintFor } from "../../lib/ageBand";
 import { useChallengeRun } from "../challengeRun";
 import {
   COLOR_INFO,
@@ -54,6 +56,7 @@ const sampleName = (s: Sample) => `${COLOR_INFO[s.color].name}${s.antenna === 1 
 
 export default function TrainingChallenge() {
   const run = useChallengeRun("training");
+  const { band } = useAgeBand();
   const level = run.level;
   const levelDef = LEVELS[level];
   const [samples, setSamples] = useState<Sample[]>(() => cloneSamples(levelDef.samples));
@@ -188,6 +191,7 @@ export default function TrainingChallenge() {
     <ChallengeFrame
       gameId="training"
       level={level}
+      band={band}
       onLevel={run.setLevel}
       solvedFlags={run.solvedFlags}
       aside={
@@ -196,12 +200,14 @@ export default function TrainingChallenge() {
           readText="让小芽认出两类外星生物。给训练样本贴好标签，看看它能不能认出没见过的新颜色组合。"
           steps={["点击样本卡，给它贴对家族标签", "点「开始训练」，看小芽怎么猜测试样本", "补充或改正样本，再测一次"]}
           metric={`测试识别 ${correctSoFar} / 6`}
-          tip={level === 2 ? "新颜色从没见过，小芽还会自信地猜。补充新样本再训练试试。" : "只告诉小芽颜色会有麻烦。试试给橙色单天线也贴好标签。"}
+          tip={hintFor(band, "training")}
+        band={band}
           extra={
             <>
               {hint ? <FeedbackBox tone={solvedAll ? "ok" : "hint"}>{hint}</FeedbackBox> : null}
               {phase === "edit" ? <p className="ch-note">点一下样本卡会在「泡泡族 → 闪闪族 → 不贴标签」之间循环。</p> : null}
               {run.allSolved && (showDiscovery || level === 2) ? <DiscoveryCard gameId="training" /> : null}
+              {<ChallengeWhy gameId="training" level={level} show={run.isSolved(level)} />}
             </>
           }
           actionLabel={actionLabel}

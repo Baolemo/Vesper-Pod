@@ -182,6 +182,26 @@ await shot("20-challenge-fairness.png");
 await goto("/play/challenge/story", 1200);
 await shot("21-challenge-story.png");
 
+// 分龄系统：3–5 阶段（示范提示、无 3 步步骤）与 9–12 阶段（说说你的理由）
+await goto("/play", 1300);
+await evaluate(`[...document.querySelectorAll(".band-pill")].find((b) => b.textContent.includes("3-5"))?.click()`);
+await sleep(450);
+await goto("/play/challenge/route", 1300);
+await shot("22-band-3-5.png");
+await goto("/play", 1300);
+await evaluate(`[...document.querySelectorAll(".band-pill")].find((b) => b.textContent.includes("9-12"))?.click()`);
+await sleep(450);
+await goto("/play/challenge/fairness", 1300);
+await evaluate(`[...document.querySelectorAll(".ch-dock-btn")].find((b) => b.textContent.includes("均衡补充"))?.click()`);
+await sleep(250);
+await evaluate(`document.querySelector(".ch-action")?.click()`);
+await sleep(300);
+await evaluate(`[...document.querySelectorAll(".ch-opt-line")].find((b) => b.textContent.includes("3 倍"))?.click()`);
+await sleep(450);
+await evaluate(`document.querySelector(".ch-why")?.scrollIntoView({ block: "center" })`);
+await sleep(300);
+await shot("23-band-9-12.png");
+
 // 手机端
 await viewport(390, 844, true);
 await goto("/", 1600);

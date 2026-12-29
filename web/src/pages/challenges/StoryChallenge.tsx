@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { ChallengeFrame, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { ChallengeFrame, ChallengeWhy, DiscoveryCard, DockCard, FeedbackBox, TaskAside } from "../challengeKit";
+import { useAgeBand } from "../../lib/useAgeBand";
+import { hintFor } from "../../lib/ageBand";
 import { useChallengeRun } from "../challengeRun";
 import { STORY_LEVELS, applyCards, checkStory, type Frame, type Hero, type TimeWord } from "../../lib/storyGame";
 
@@ -93,6 +95,7 @@ function StoryScene({ frame, index }: { frame: Frame; index: number }) {
 
 export default function StoryChallenge() {
   const run = useChallengeRun("story");
+  const { band } = useAgeBand();
   const level = run.level;
   const levelDef = STORY_LEVELS[level];
   const [picks, setPicks] = useState<Record<string, string | undefined>>({});
@@ -152,6 +155,7 @@ export default function StoryChallenge() {
     <ChallengeFrame
       gameId="story"
       level={level}
+      band={band}
       onLevel={run.setLevel}
       solvedFlags={run.solvedFlags}
       aside={
@@ -161,7 +165,8 @@ export default function StoryChallenge() {
           steps={["看看哪一格画了 ✓，哪一格画了 ✗", "在修改卡里选一个方案", "点「预览新分镜」检查是否全部通过"]}
           metric={`分镜 ${passPanels} / 3`}
           metricTone={passPanels === 3 ? "" : "warn"}
-          tip="检查四条：主角一致、种子从哪来、事件先后、时间顺序。"
+          tip={hintFor(band, "story")}
+        band={band}
           extra={
             <>
               {checked ? (
@@ -170,6 +175,7 @@ export default function StoryChallenge() {
                 </FeedbackBox>
               ) : null}
               {run.allSolved && (showDiscovery || level === 2) ? <DiscoveryCard gameId="story" /> : null}
+              {<ChallengeWhy gameId="story" level={level} show={run.isSolved(level)} />}
             </>
           }
           actionLabel={actionLabel}
