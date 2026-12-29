@@ -26,7 +26,7 @@ test("内容规模：6 岛 × 6 关 = 36 关，题目 ≥ 120 道", () => {
 test("每关都有观察、预测、尝试、解释四个步骤", () => {
   for (const f of files) {
     for (const lv of f.levels) {
-      assert.deepEqual(lv.steps.map((s) => s.key), ["observe", "predict", "try", "explain"], `${lv.id}`);
+      assert.deepEqual(lv.steps.map((s: any) => s.key), ["observe", "predict", "try", "explain"], `${lv.id}`);
     }
   }
 });

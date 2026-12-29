@@ -3,6 +3,7 @@ import { api, ApiError } from "../api";
 import { useApp } from "../lib/store";
 import { StoryScene } from "../components/Scenes";
 import { CheckIcon, Spark } from "../components/Icons";
+import { ReadButton } from "../components/ReadButton";
 
 const TEMPLATES: { key: string; name: string; desc: string }[] = [
   { key: "storybook", name: "我的 AI 绘本", desc: "三格分镜，小芽给建议，我来改" },
@@ -236,6 +237,7 @@ export default function Workshop() {
                 <div key={i} className={`dialogue-line ${i % 2 === 0 ? "me" : "sprout"}`}>
                   <span className="dl-who">{i % 2 === 0 ? currentChild.nickname : "小芽"}</span>
                   <p>{line}</p>
+                  <ReadButton text={line} enabled={currentChild.readAloud} label="🔊" />
                 </div>
               ))}
               <p className="muted small">可以先跟着读一遍，再试着自己说一句新的。语音朗读可以在家长中心关闭。</p>

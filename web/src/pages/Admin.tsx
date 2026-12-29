@@ -206,6 +206,7 @@ function AdminConsole({ admin, onLogout }: { admin: any; onLogout: () => void })
         </div>
         <div className="admin-bar-right">
           <span className="muted small">{admin.name}（{admin.role}）</span>
+          <Link className="btn btn-ghost btn-sm" to="/teacher">教师端</Link>
           <Link className="btn btn-ghost btn-sm" to="/">返回家长端</Link>
           <button className="btn btn-ghost btn-sm" type="button" onClick={async () => { await api("/api/admin/logout", { method: "POST" }).catch(() => undefined); onLogout(); }}>
             退出

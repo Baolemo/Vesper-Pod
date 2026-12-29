@@ -219,6 +219,38 @@ CREATE TABLE IF NOT EXISTS content_reviews (
   comment TEXT,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS teachers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rooms (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  teacher_id INTEGER NOT NULL,
+  code TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'waiting',
+  created_at TEXT NOT NULL,
+  started_at TEXT,
+  ended_at TEXT
+);
+CREATE TABLE IF NOT EXISTS room_groups (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  color TEXT NOT NULL DEFAULT '#6C5BC9',
+  sort INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS room_members (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room_id INTEGER NOT NULL,
+  group_id INTEGER NOT NULL,
+  nickname TEXT NOT NULL,
+  completed INTEGER NOT NULL DEFAULT 0,
+  joined_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_attempts_child ON attempts (child_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_questions_level ON questions (level_id, seq);
 `;

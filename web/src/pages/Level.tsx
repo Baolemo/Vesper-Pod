@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, ApiError, idem, type LevelData, type Question } from "../api";
 import { useApp } from "../lib/store";
 import { QuestionView } from "../components/Question";
+import { ReadButton } from "../components/ReadButton";
 import { ArrowIcon, CheckIcon, Mascot, StarIcon } from "../components/Icons";
 
 interface Feedback {
@@ -32,7 +33,7 @@ export function formatAnswer(q: Question, answer: any): string {
         ? answer.map((id) => (q.payload.spots ?? []).find((s: any) => s.id === id)?.label ?? id).join("、")
         : String(answer);
     case "prompt_builder":
-      return Object.values(answer).join("、");
+      return Object.entries(answer).filter(([k]) => !k.startsWith("__")).map(([, v]) => v).join("、");
     case "canvas_draw":
       return `完成描画练习（至少 ${answer?.minStrokes ?? 1} 笔）即可`;
     case "sim_train":
@@ -261,7 +262,10 @@ export default function Level() {
             <span className="pill lav">{step.label}</span>
             <span className="muted small">第 {stepIdx + 1} / {data.steps.length} 步</span>
           </div>
-          <h2 className="question-prompt">{q.prompt}</h2>
+          <div className="prompt-row">
+            <h2 className="question-prompt">{q.prompt}</h2>
+            <ReadButton text={q.prompt} enabled={currentChild?.readAloud ?? true} label="🔊 朗读题目" />
+          </div>
 
           <QuestionView question={q} value={answers[q.id] ?? (q.type === "ordering" || q.type === "multi_select" || q.type === "hotspot" ? undefined : q.type === "sim_train" ? undefined : undefined)} onChange={setAnswer} disabled={submitting || Boolean(fb?.correct)} />
 

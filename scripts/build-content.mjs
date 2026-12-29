@@ -78,7 +78,7 @@ const hs = (prompt, scene, spots, answer, explanation) => ({
   answer,
   explanation,
 });
-const pb = (prompt, intro, slots, explanation) => ({
+const pb = (prompt, intro, slots, explanation, followups = []) => ({
   prompt,
   type: "prompt_builder",
   payload: {
@@ -88,6 +88,7 @@ const pb = (prompt, intro, slots, explanation) => ({
       label: s.label,
       options: s.options.map(([text, ok]) => ({ text, ok: !!ok })),
     })),
+    followups: followups.map(([label, reply]) => ({ label, reply })),
   },
   answer: Object.fromEntries(slots.map((s) => [s.key, s.options.filter((o) => o[1]).map((o) => o[0])])),
   explanation,
@@ -274,7 +275,10 @@ content.talk = [
       { key: "role", label: "角色", options: [["儿童插画师", true], ["随便", false]] },
       { key: "detail", label: "细节", options: [["蓝色夜空和星星", true], ["没有", false]] },
       { key: "format", label: "格式", options: [["卡通风格", true], ["随便", false]] },
-    ], "角色、细节、格式都选对了，小芽就能画出你想要的鲸鱼。"),
+    ], "角色、细节、格式都选对了，小芽就能画出你想要的鲸鱼。", [
+      ["把雨伞换成彩色彩虹", "好的，我把雨伞换成彩虹色，画面上多了一道亮亮的彩虹。"],
+      ["让鲸鱼笑一笑，再加一朵云", "收到！鲸鱼咧开嘴笑了，旁边还飘来一朵软软的云。"]
+    ]),
     sc("四块积木里，哪一块告诉小芽「你是谁」？", ["角色", "任务", "细节"], "角色", "「你是一位儿童插画师」就是在给小芽分配角色。"),
   ]),
   L("talk-l3", 3, "再追问一句：多轮交互", "结果不满意？告诉它哪里要改。", ["prompt_followup"], ["S6", "S8"], 8, [
@@ -296,7 +300,10 @@ content.talk = [
       { key: "role", label: "角色", options: [["儿童故事作家", true], ["路人", false]] },
       { key: "detail", label: "细节", options: [["50 字以内，结局很温暖", true], ["随便写", false]] },
       { key: "format", label: "格式", options: [["三句话", true], ["随便", false]] },
-    ], "角色、细节、格式都具体，小芽写的故事会更合你的心意。"),
+    ], "角色、细节、格式都具体，小芽写的故事会更合你的心意。", [
+      ["让结尾更温暖一点", "好呀，我让小芽把包裹送到后，又说了一句话道别。"],
+      ["加一个雨天的小插曲", "收到，我在故事里加上一场小雨，小芽用包裹挡住雨点。"]
+    ]),
     sc("跟 AI 说话，最重要的是什么？", ["说清楚、说具体", "说得越快越好", "说得越短越好"], "说清楚、说具体", "清楚具体，是提示词的灵魂。"),
   ]),
   L("talk-l6", 6, "电台直播夜", "在人机协作里，完成一次清楚的表达。", ["review_talk"], ["S5", "S6", "V1"], 9, [
@@ -306,7 +313,10 @@ content.talk = [
       { key: "role", label: "角色", options: [["电台主持人", true], ["陌生人", false]] },
       { key: "detail", label: "细节", options: [["要提到小芽和 AI 小知识", true], ["不用提", false]] },
       { key: "format", label: "格式", options: [["两句话", true], ["越乱越好", false]] },
-    ], "把四块积木拼齐，开场白就清楚了。"),
+    ], "把四块积木拼齐，开场白就清楚了。", [
+      ["让开场白更有趣", "好，我加入一句小芽的俏皮话：今天的 AI 小知识，由我来播报！"],
+      ["提醒听众注意隐私", "好的，我会加上一句：同学们，记住不要告诉 AI 家庭住址哦。"]
+    ]),
     sc("人机合作里，谁来做最后的决定？", ["我", "AI", "小芽"], "我", "AI 帮忙想、帮忙做，最后决定和负责的还是人。"),
   ]),
 ];

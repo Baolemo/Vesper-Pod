@@ -11,6 +11,7 @@ import Wrong from "./pages/Wrong";
 import Report from "./pages/Report";
 import Workshop from "./pages/Workshop";
 import Admin from "./pages/Admin";
+import Teacher from "./pages/Teacher";
 
 const CHILD_KEY = "vesper.currentChild";
 
@@ -64,7 +65,7 @@ function Shell() {
   }, []);
 
   useEffect(() => {
-    if (location.pathname.startsWith("/admin")) {
+    if (location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher")) {
       setReady(true);
       return;
     }
@@ -95,9 +96,10 @@ function Shell() {
 
   return (
     <AppCtx.Provider value={state}>
-      {location.pathname.startsWith("/admin") ? (
+      {location.pathname.startsWith("/admin") || location.pathname.startsWith("/teacher") ? (
         <Routes>
           <Route path="/admin" element={<Admin />} />
+          <Route path="/teacher" element={<Teacher />} />
         </Routes>
       ) : !ready ? (
         <div className="boot">正在打开启明舱…</div>

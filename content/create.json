@@ -348,7 +348,8 @@
               }
             ]
           }
-        ]
+        ],
+        "followups": []
       },
       "answer": {
         "role": [

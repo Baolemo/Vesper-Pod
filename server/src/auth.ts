@@ -17,9 +17,12 @@ export function verifyPassword(password: string, stored: string): boolean {
 
 export const SESSION_COOKIE = "vp_session";
 export const ADMIN_COOKIE = "vp_admin";
+export const TEACHER_COOKIE = "vp_teacher";
 const SESSION_DAYS = 30;
 
-export function createSession(ownerType: "parent" | "admin", ownerId: number): string {
+export type SessionType = "parent" | "admin" | "teacher";
+
+export function createSession(ownerType: SessionType, ownerId: number): string {
   const token = randomBytes(32).toString("hex");
   const expires = new Date(Date.now() + SESSION_DAYS * 24 * 3600 * 1000).toISOString();
   getDb().prepare(`INSERT INTO sessions (token, owner_type, owner_id, expires_at, created_at) VALUES (?, ?, ?, ?, ?)`).run(token, ownerType, ownerId, expires, nowIso());
@@ -31,11 +34,11 @@ export function destroySession(token: string): void {
 }
 
 export interface SessionOwner {
-  type: "parent" | "admin";
+  type: SessionType;
   id: number;
 }
 
-export function resolveSession(token: string | undefined, type: "parent" | "admin"): SessionOwner | null {
+export function resolveSession(token: string | undefined, type: SessionType): SessionOwner | null {
   if (!token) return null;
   const row = getDb().prepare(`SELECT owner_type, owner_id, expires_at FROM sessions WHERE token = ?`).get(token) as
     | { owner_type: string; owner_id: number; expires_at: string }

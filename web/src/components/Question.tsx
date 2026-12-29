@@ -245,6 +245,9 @@ function Hotspot({ q, value, onChange, disabled }: { q: Question; value: string[
 
 function PromptBuilder({ q, value, onChange, disabled }: { q: Question; value: Record<string, string>; onChange: (v: any) => void; disabled?: boolean }) {
   const { intro, slots } = q.payload;
+  const followups: { label: string; reply: string }[] = q.payload.followups ?? [];
+  const chosen: string[] = Array.isArray((value as any).__followups) ? (value as any).__followups : [];
+  const ready = slots.every((s: any) => Boolean(value[s.key]));
   const text = slots.reduce((acc: string, s: any) => acc.replace(`{${s.key}}`, value[s.key] ? `「${value[s.key]}」` : `「___${s.label}___」`), intro);
   return (
     <div className="prompt-builder">
@@ -267,6 +270,38 @@ function PromptBuilder({ q, value, onChange, disabled }: { q: Question; value: R
           </div>
         </div>
       ))}
+      {ready && followups.length > 0 && (
+        <div className="followup-box">
+          <b className="small-title">再追问一句（可以多轮）</b>
+          <div className="pb-opts">
+            {followups.map((f) => (
+              <button
+                key={f.label}
+                type="button"
+                className={`word-chip ${chosen.includes(f.label) ? "on" : ""}`}
+                disabled={disabled || chosen.includes(f.label)}
+                onClick={() => onChange({ ...value, __followups: [...chosen, f.label] })}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          {chosen.length > 0 && (
+            <div className="follow-turns">
+              {chosen.map((c) => {
+                const f = followups.find((x) => x.label === c);
+                return (
+                  <div key={c} className="follow-turn">
+                    <span className="ft-q">我：{c}</span>
+                    <span className="ft-a">小芽：{f?.reply ?? "好的，我按这个方向再试一试！"}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <span className="muted small">提示词工坊不接真实模型：小芽的回复来自规则表，点击追问按钮看看会怎么改。</span>
+        </div>
+      )}
     </div>
   );
 }

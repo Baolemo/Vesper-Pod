@@ -100,11 +100,44 @@ await evaluate(`document.querySelectorAll(".tab-chip")[0]?.click()`);
 await sleep(300);
 await shot("08-workshop.png");
 
+// 对话岛提示词积木 + 多轮追问
+await goto("/level/talk-l2", 1600);
+await evaluate(`document.querySelectorAll(".stepper .step")[2]?.click()`);
+await sleep(400);
+for (let i = 0; i < 3; i++) {
+  await evaluate('document.querySelectorAll(".prompt-builder .pb-row")[' + i + ']?.querySelectorAll(".word-chip")[0]?.click()');
+  await sleep(250);
+}
+await evaluate("document.querySelectorAll('.followup-box .word-chip')[0]?.click()");
+await sleep(400);
+await shot("08b-level-followup.png");
+
 // 管理员
 await goto("/admin", 1200);
 await evaluate(`fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"admin@demo.local",password:"Admin1234!"})}).then(r=>r.ok)`);
 await goto("/admin", 1600);
 await shot("09-admin.png");
+
+// 教师端课堂合作挑战
+await goto("/teacher", 1200);
+await evaluate(`fetch("/api/teacher/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"teacher@demo.local",password:"Teacher1234!"})}).then(r=>r.ok)`);
+const roomReady = await evaluate(`(async () => {
+  const rooms = await (await fetch("/api/teacher/rooms")).json();
+  if (rooms.data?.length) return true;
+  const r = await (await fetch("/api/teacher/rooms",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"三年级 AI 素养合作课",groupCount:4})})).json();
+  const id = r.data.id;
+  const g = r.data.groups[0].id;
+  for (const nick of ["小满","小禾","阿星","果果"]) {
+    await fetch("/api/teacher/rooms/" + id + "/members",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nickname:nick,groupId:g})});
+  }
+  await fetch("/api/teacher/rooms/" + id + "/start",{method:"POST"});
+  return true;
+})()`);
+console.log("teacher room ready:", roomReady);
+await goto("/teacher", 1600);
+await evaluate(`document.querySelector(".room-item")?.click()`);
+await sleep(400);
+await shot("11-teacher.png");
 
 // 手机端
 await viewport(390, 844, true);

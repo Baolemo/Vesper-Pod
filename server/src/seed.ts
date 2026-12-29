@@ -44,7 +44,9 @@ export function seedContent(): { levels: number; questions: number } {
      ON CONFLICT(id) DO UPDATE SET seq=excluded.seq, title=excluded.title, summary=excluded.summary,
        knowledge_points=excluded.knowledge_points, indicators=excluded.indicators, minutes=excluded.minutes, steps=excluded.steps`,
   );
-  const hasQ = db.prepare(`SELECT 1 FROM questions WHERE id = ?`);
+  const hasQ = db.prepare(`SELECT id, prompt, payload, answer, explanation, version, status FROM questions WHERE id = ?`);
+  const snapQ = db.prepare(`INSERT INTO question_versions (question_id, version, prompt, payload, answer, explanation, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
+  const updateQ = db.prepare(`UPDATE questions SET prompt = ?, payload = ?, answer = ?, explanation = ?, version = ?, updated_at = ? WHERE id = ?`);
   const insQ = db.prepare(
     `INSERT INTO questions (id, level_id, step, seq, type, difficulty, prompt, payload, answer, explanation, version, status, source_type, source, reviewed_by, reviewed_at, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -62,7 +64,14 @@ export function seedContent(): { levels: number; questions: number } {
       levelCount++;
     }
     for (const q of file.questions) {
-      if (hasQ.get(q.id)) {
+      const existing = hasQ.get(q.id) as { prompt: string; payload: string; answer: string; explanation: string; version: number; status: string } | undefined;
+      if (existing) {
+        const payloadStr = JSON.stringify(q.payload);
+        const answerStr = JSON.stringify(q.answer);
+        if (existing.prompt !== q.prompt || existing.payload !== payloadStr || existing.answer !== answerStr || existing.explanation !== (q.explanation ?? "")) {
+          snapQ.run(q.id, existing.version, existing.prompt, existing.payload, existing.answer, existing.explanation, existing.status, now);
+          updateQ.run(q.prompt, payloadStr, answerStr, q.explanation ?? "", existing.version + 1, now, q.id);
+        }
         done.push(q.id);
         continue;
       }
@@ -97,6 +106,11 @@ export function seedDemoAccounts(): { parentId: number; adminId: number } {
     insChild.run(parentId, "小禾", 1, "sprout", 20, 1, now);
     parent = { id: parentId };
   }
+  let teacher = db.prepare(`SELECT id FROM teachers WHERE email = ?`).get("teacher@demo.local") as { id: number } | undefined;
+  if (!teacher) {
+    const res = db.prepare(`INSERT INTO teachers (email, password_hash, name, created_at) VALUES (?, ?, ?, ?)`).run("teacher@demo.local", hashPassword("Teacher1234!"), "王老师", now);
+    teacher = { id: Number(res.lastInsertRowid) };
+  }
   let admin = db.prepare(`SELECT id FROM admins WHERE email = ?`).get("admin@demo.local") as { id: number } | undefined;
   if (!admin) {
     const res = db.prepare(`INSERT INTO admins (email, password_hash, name, role, created_at) VALUES (?, ?, ?, ?, ?)`).run("admin@demo.local", hashPassword("Admin1234!"), "内容管理员", "admin", now);
@@ -118,6 +132,6 @@ if (isMain) {
   const qTotal = (db.prepare(`SELECT COUNT(*) AS n FROM questions`).get() as { n: number }).n;
   const lTotal = (db.prepare(`SELECT COUNT(*) AS n FROM levels`).get() as { n: number }).n;
   console.log(`seed 完成：关卡 ${lTotal} 个，题目 ${qTotal} 道（本次新增 ${c.questions} 道）`);
-  console.log("演示家长：parent@demo.local / Demo1234!；演示管理员：admin@demo.local / Admin1234!");
+  console.log("演示家长：parent@demo.local / Demo1234!；演示管理员：admin@demo.local / Admin1234!；演示教师：teacher@demo.local / Teacher1234!");
   void parseJson;
 }
