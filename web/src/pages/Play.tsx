@@ -6,11 +6,10 @@ import { ReadButton } from "../components/ReadButton";
 import { stopSpeaking } from "../lib/speech";
 import { buildScenePrompt, classifyToy, featureLabel, trainingToys, testToys, type Feature, type PromptScene, type Toy } from "../lib/play";
 import { GAME_META, GAME_ORDER, readChallengeBadges } from "../lib/challenges";
-import { BAND_IDS, BANDS } from "../lib/ageBand";
+import { BAND_IDS, BANDS, modeForBand, type GameMode } from "../lib/ageBand";
 import { useAgeBand } from "../lib/useAgeBand";
 import "./play.css";
 
-type Age = "little" | "primary";
 type Game = "train" | "prompt" | "check";
 
 const games: { id: Game; title: string; description: string; skill: string }[] = [
@@ -72,7 +71,7 @@ function GameBadge({ id }: { id: Game }) {
   return <div className="game-badge"><SceneArt scene="moon" count={3} cover /></div>;
 }
 
-function TrainGame({ age, complete }: { age: Age; complete: () => void }) {
+function TrainGame({ age, complete }: { age: GameMode; complete: () => void }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [tested, setTested] = useState(false);
   const [feature, setFeature] = useState<Feature>("shape");
@@ -102,7 +101,7 @@ function TrainGame({ age, complete }: { age: Age; complete: () => void }) {
   </>;
 }
 
-function PromptGame({ age, complete }: { age: Age; complete: () => void }) {
+function PromptGame({ age, complete }: { age: GameMode; complete: () => void }) {
   const [scene, setScene] = useState<PromptScene>("garden");
   const [count, setCount] = useState(1);
   const [drawn, setDrawn] = useState(false);
@@ -123,7 +122,7 @@ function PromptGame({ age, complete }: { age: Age; complete: () => void }) {
   </>;
 }
 
-function CheckGame({ age, complete }: { age: Age; complete: () => void }) {
+function CheckGame({ age, complete }: { age: GameMode; complete: () => void }) {
   const rounds = age === "little" ? [{ actual: 2, claim: 3 }, { actual: 1, claim: 1 }] : [{ actual: 3, claim: 2 }, { actual: 2, claim: 2 }, { actual: 1, claim: 3 }];
   const [round, setRound] = useState(0);
   const [choice, setChoice] = useState<boolean | null>(null);
@@ -145,12 +144,12 @@ function CheckGame({ age, complete }: { age: Age; complete: () => void }) {
 }
 
 export default function Play() {
-  const [age, setAge] = useState<Age>("little");
   const [game, setGame] = useState<Game | null>(null);
   const [completed, setCompleted] = useState<Game[]>([]);
   const [celebrate, setCelebrate] = useState(false);
   const [challengeBadges, setChallengeBadges] = useState<string[]>(() => readChallengeBadges());
   const { band, child, choose } = useAgeBand();
+  const age = modeForBand(band);
   useEffect(() => { setChallengeBadges(readChallengeBadges()); }, [game]);
   useEffect(() => () => stopSpeaking(), []);
   const open = (id: Game) => { stopSpeaking(); setGame(id); setCelebrate(false); };
@@ -173,10 +172,6 @@ export default function Play() {
     {game === null ? <>
       <section className="play-hero">
         <div className="play-hero-copy"><span className="play-kicker">小芽的游戏岛</span><h1>来教小芽玩游戏！</h1><p>点一点、试一试，看看 AI 是怎样学会新本领的。</p>
-          <div className="age-picker" aria-label="选择体验年龄">
-            <button type="button" aria-pressed={age === "little"} onClick={() => setAge("little")}>幼儿体验</button>
-            <button type="button" aria-pressed={age === "primary"} onClick={() => setAge("primary")}>小学体验</button>
-          </div>
         </div>
         <div className="play-hero-art"><IslandArt /><div className="play-mascot"><Mascot size={105} /></div></div>
       </section>

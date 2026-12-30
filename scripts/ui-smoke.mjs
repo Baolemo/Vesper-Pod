@@ -237,6 +237,40 @@ if (!whyShown) {
 check("9–12 阶段：通关后出现「说说你的理由」三选一", await ev(`document.body.innerText.includes("说说你的理由") && document.querySelectorAll(".ch-why .ch-opt-line").length === 3`));
 
 
+// 6b. 免登录小游戏的难度由年龄阶段派生（不再有独立的「幼儿体验 / 小学体验」开关）
+await send("Page.navigate", { url: `${BASE}/play` });
+await sleep(1400);
+check(
+  "/play 只有一个年龄开关，没有第二套「幼儿体验 / 小学体验」",
+  await ev(`!document.querySelector(".age-picker") && !document.body.innerText.includes("幼儿体验") && !document.body.innerText.includes("小学体验") && document.querySelectorAll(".band-pill").length === 3`),
+);
+const pickBand = async (label) => {
+  await ev(`[...document.querySelectorAll(".band-pill")].find((b) => b.textContent.includes(${JSON.stringify(label)}))?.click()`);
+  await sleep(400);
+};
+await pickBand("6-8");
+await ev(`[...document.querySelectorAll(".play-game-card")].find((c) => c.textContent.includes("画画指令屋"))?.click()`);
+await sleep(500);
+const primaryGoal = await ev(`document.body.innerText.includes("画上 3 朵花")`);
+await ev(`document.querySelector(".play-back")?.click()`);
+await sleep(400);
+await pickBand("3-5");
+await ev(`[...document.querySelectorAll(".play-game-card")].find((c) => c.textContent.includes("画画指令屋"))?.click()`);
+await sleep(500);
+const littleGoal = await ev(`document.body.innerText.includes("画上 2 朵花")`);
+await ev(`document.querySelector(".play-back")?.click()`);
+await sleep(400);
+await pickBand("9-12");
+await ev(`[...document.querySelectorAll(".play-game-card")].find((c) => c.textContent.includes("教小芽分类"))?.click()`);
+await sleep(500);
+check(
+  "小游戏难度跟着阶段变：6–8 要 3 朵花、3–5 要 2 朵花、9–12 出现「按形状 / 按颜色」",
+  primaryGoal && littleGoal && (await ev(`document.body.innerText.includes("按形状") && document.body.innerText.includes("按颜色")`)),
+  JSON.stringify({ primaryGoal, littleGoal }),
+);
+await ev(`document.querySelector(".play-back")?.click()`);
+await sleep(300);
+
 // 7. 创客工坊：三个 AI 创造模块（绘画实验室 / 故事工厂 / 发明家工作室）
 await ev(`fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"parent@demo.local",password:"Demo1234!"})}).then(r=>r.ok)`);
 await ev(`localStorage.setItem("vesper.currentChild", ${JSON.stringify(String(childId))})`);
@@ -250,6 +284,10 @@ check("工坊有六个模板标签（含三个新模块）", await ev(`document.
 
 await tabClick("AI 绘画实验室");
 check("绘画实验室：标明本地模拟", await ev(`document.body.innerText.includes("本地模拟 · 不是真实 AI 生成")`));
+check(
+  "绘画实验室：蜡笔风格是实线粗描边（不再是虚线段）",
+  await ev(`(() => { const g = document.querySelector(".ws-canvas svg g[stroke-width]"); return !!g && !document.querySelector(".ws-canvas svg [stroke-dasharray]") && Number(g.getAttribute("stroke-width")) >= 4; })()`),
+);
 const svgBefore = await ev(`document.querySelector(".ws-canvas svg")?.outerHTML || ""`);
 await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "水彩")?.click()`);
 await sleep(200);

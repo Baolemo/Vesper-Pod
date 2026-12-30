@@ -88,6 +88,12 @@ export function writeLocalBand(band: AgeBand): void {
   }
 }
 
+export type GameMode = "little" | "primary";
+
+export function modeForBand(band: AgeBand): GameMode {
+  return band === "3-5" ? "little" : "primary";
+}
+
 export function sessionAdvice(band: AgeBand): string {
   const info = BANDS[band];
   return `${info.name}（${info.age}）：建议单次 ${info.session}，${info.style}为主，学习重点：${info.focus}。`;

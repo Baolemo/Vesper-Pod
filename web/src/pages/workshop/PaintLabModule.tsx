@@ -211,8 +211,9 @@ function PaintSceneSvg({ scene, idPrefix }: { scene: PaintScene; idPrefix: strin
   const p = scene.prompt;
   const placeDecor = scene.decorations[1] ?? "";
   const neon = scene.light.stroke === "neon";
-  const dash = scene.light.stroke === "crayon" ? "7 5" : undefined;
-  const outline = neon ? scene.light.tint : p.style === "papercut" ? "#FFFFFF" : "#3B3475";
+  const crayon = p.style === "crayon";
+  const outline = neon || crayon ? scene.light.tint : p.style === "papercut" ? "#FFFFFF" : "#3B3475";
+  const outlineWidth = crayon ? scene.light.strokeWidth + 1 : neon ? scene.light.strokeWidth : p.style === "papercut" ? 3 : scene.light.strokeWidth - 1;
   const ink = "#2B2A4C";
 
   return (
@@ -310,9 +311,9 @@ function PaintSceneSvg({ scene, idPrefix }: { scene: PaintScene; idPrefix: strin
       <g
         filter={neon ? `url(#${idPrefix}-neon)` : undefined}
         stroke={outline}
-        strokeWidth={neon ? scene.light.strokeWidth : p.style === "papercut" ? 3 : scene.light.strokeWidth - 1}
-        strokeDasharray={dash}
+        strokeWidth={outlineWidth}
         strokeLinejoin="round"
+        strokeLinecap="round"
         opacity={p.style === "watercolor" ? 0.92 : 1}
       >
         <Subject kind={scene.subject.kind} color={scene.subject.color} accent={scene.subject.accent} ink={ink} />

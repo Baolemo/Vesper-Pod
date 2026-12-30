@@ -8,6 +8,7 @@ import {
   bandFromGrade,
   hintFor,
   judgeWhy,
+  modeForBand,
   normalizeBand,
   whyInsight,
   whyPrompt,
@@ -82,4 +83,13 @@ test("whyPrompt：每款游戏都是 3 选 1，judgeWhy 只对正确答案为 tr
   }
   assert.equal(WHY_PROMPTS.training.answer, "B");
   assert.equal(WHY_PROMPTS.bridge.answer, "C");
+});
+
+test("modeForBand：3–5 用 little 版小游戏，6–8 与 9–12 用 primary 版", () => {
+  assert.equal(modeForBand("3-5"), "little");
+  assert.equal(modeForBand("6-8"), "primary");
+  assert.equal(modeForBand("9-12"), "primary");
+  for (const band of BAND_IDS) {
+    assert.ok(["little", "primary"].includes(modeForBand(band)));
+  }
 });
