@@ -207,8 +207,6 @@ await viewport(1440, 900);
 await goto("/workshop", 1500);
 await evaluate(`[...document.querySelectorAll(".tab-chip")].find((b) => b.textContent.includes("AI 绘画实验室"))?.click()`);
 await sleep(400);
-await evaluate(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "霓虹")?.click()`);
-await sleep(300);
 await shot("24-paint-lab.png", true);
 await goto("/workshop", 1500);
 await evaluate(`[...document.querySelectorAll(".tab-chip")].find((b) => b.textContent.includes("AI 故事工厂"))?.click()`);
