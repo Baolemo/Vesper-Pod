@@ -236,6 +236,120 @@ if (!whyShown) {
 }
 check("9–12 阶段：通关后出现「说说你的理由」三选一", await ev(`document.body.innerText.includes("说说你的理由") && document.querySelectorAll(".ch-why .ch-opt-line").length === 3`));
 
+
+// 7. 创客工坊：三个 AI 创造模块（绘画实验室 / 故事工厂 / 发明家工作室）
+await ev(`fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"parent@demo.local",password:"Demo1234!"})}).then(r=>r.ok)`);
+await ev(`localStorage.setItem("vesper.currentChild", ${JSON.stringify(String(childId))})`);
+await send("Page.navigate", { url: `${BASE}/workshop` });
+await sleep(1400);
+const tabClick = async (name) => {
+  await ev(`[...document.querySelectorAll(".tab-chip")].find((b) => b.textContent.includes(${JSON.stringify(name)}))?.click()`);
+  await sleep(400);
+};
+check("工坊有六个模板标签（含三个新模块）", await ev(`document.querySelectorAll(".tab-chip").length === 6 && ["AI 绘画实验室","AI 故事工厂","AI 发明家工作室"].every((n) => document.body.innerText.includes(n))`));
+
+await tabClick("AI 绘画实验室");
+check("绘画实验室：标明本地模拟", await ev(`document.body.innerText.includes("本地模拟 · 不是真实 AI 生成")`));
+const svgBefore = await ev(`document.querySelector(".ws-canvas svg")?.outerHTML || ""`);
+await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "水彩")?.click()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "霓虹")?.click()`);
+await sleep(200);
+const svgAfter = await ev(`document.querySelector(".ws-canvas svg")?.outerHTML || ""`);
+check("绘画实验室：改词卡后预览变化并更新要求文案", Boolean(svgBefore) && svgBefore !== svgAfter && (await ev(`document.body.innerText.includes("我给 AI 的要求") && document.body.innerText.includes("霓虹")`)));
+check("绘画实验室：有 3 个可选难度提示", await ev(`document.querySelectorAll(".ws-hint").length === 3`));
+await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "发光")?.click()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("保存这一版"))?.click()`);
+await sleep(1100);
+check("绘画实验室：保存后出现版本记录", await ev(`document.querySelectorAll(".ws-ver").length >= 1 && document.body.innerText.includes("保存新版本")`));
+await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "下雨")?.click()`);
+await sleep(300);
+check("绘画实验室：并排对比 + 改动清单", await ev(`document.querySelectorAll(".ws-compare .ws-canvas").length === 2 && document.body.innerText.includes("改动了") && document.body.innerText.includes("细节：发光 → 下雨")`));
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("拿上一版再改改"))?.click()`);
+await sleep(300);
+check("绘画实验室：拿上一版再改改能把旧要求放回编辑器", await ev(`document.querySelectorAll(".ws-diff-row.none").length >= 1`));
+await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "霓虹")?.click()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "小猫")?.click()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("保存新版本"))?.click()`);
+await sleep(1100);
+check("绘画实验室：再保存得到第 2 版", await ev(`document.querySelectorAll(".ws-ver").length >= 2`));
+
+await tabClick("AI 故事工厂");
+check("故事工厂：标明本地模拟生成", await ev(`document.body.innerText.includes("本地模拟生成")`));
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("生成故事板"))?.click()`);
+await sleep(400);
+check("故事工厂：生成固定四格故事板", await ev(`document.querySelectorAll(".ws-frame").length === 4 && document.body.innerText.includes("开场") && document.body.innerText.includes("遇到问题") && document.body.innerText.includes("想办法") && document.body.innerText.includes("结尾")`));
+await ev(`(() => { const ta = document.querySelectorAll(".ws-frame textarea")[1]; const set = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set; set.call(ta, ""); ta.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+await sleep(250);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("检查前后逻辑"))?.click()`);
+await sleep(400);
+check("故事工厂：删掉正文后检查报出第 2 格的问题", await ev(`!!document.querySelector(".ws-result.bad") && document.body.innerText.includes("第 2 格") && !!document.querySelector(".ws-issue")`));
+check("故事工厂：有问题时给出改这一格 / 换结局 / 重新生成", await ev(`document.body.innerText.includes("改这一格") && document.body.innerText.includes("换一个结局") && document.body.innerText.includes("重新生成")`));
+await ev(`[...document.querySelectorAll(".ws-result button")].find((b) => b.textContent.includes("重新生成"))?.click()`);
+await sleep(400);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("检查前后逻辑"))?.click()`);
+await sleep(350);
+check("故事工厂：重新生成后前后逻辑检查通过", await ev(`!!document.querySelector(".ws-result.ok")`));
+await ev(`(() => { const ta = document.querySelectorAll(".ws-frame textarea")[1]; const set = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set; set.call(ta, ta.value + "小芽决定自己去找。"); ta.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+await sleep(200);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("检查前后逻辑"))?.click()`);
+await sleep(350);
+check("故事工厂：逐格改正文后仍能通过检查", await ev(`!!document.querySelector(".ws-result.ok")`));
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("保存我的故事"))?.click()`);
+await sleep(1100);
+check("故事工厂：保存后出现历史版本与恢复按钮", await ev(`document.querySelectorAll(".ws-ver").length >= 1 && document.body.innerText.includes("恢复这一版")`));
+
+await tabClick("AI 发明家工作室");
+check("发明家工作室：标明本地规则引擎", await ev(`document.body.innerText.includes("本地规则引擎 · 不是真实 AI 训练")`));
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("测试我的发明"))?.click()`);
+await sleep(400);
+check("发明家工作室：初始规则首测出现 ✗", await ev(`document.querySelectorAll(".ws-case.bad").length > 0 && document.body.innerText.includes("✗")`));
+check("发明家工作室：✗ 给出小芽建议但不给答案", await ev(`document.body.innerText.includes("小芽的建议") && document.body.innerText.includes("没走对") && !document.body.innerText.includes("可以试着给「是纸、塑料或玻璃」")`));
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("添加一条规则"))?.click()`);
+await sleep(150);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("添加一条规则"))?.click()`);
+await sleep(200);
+const rulesFilled = await ev(`(() => {
+  const setSel = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set; s.call(el, v); el.dispatchEvent(new Event("change", { bubbles: true })); };
+  const rows = [...document.querySelectorAll(".ws-rule")];
+  const plan = [["是纸、塑料或玻璃", "放进可回收桶"], ["是果皮或菜叶", "放进厨余桶"], ["是电池或过期药品", "放进有害垃圾桶"]];
+  if (rows.length !== 3) return false;
+  rows.forEach((row, i) => { const [w, t] = row.querySelectorAll("select"); setSel(w, plan[i][0]); setSel(t, plan[i][1]); });
+  return true;
+})()`);
+await sleep(300);
+await ev(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("测试我的发明"))?.click()`);
+await sleep(400);
+check("发明家工作室：改对规则后 5 条测试全部 ✓", rulesFilled && (await ev(`document.querySelectorAll(".ws-case.bad").length === 0 && document.querySelectorAll(".ws-case.good").length === 5`)));
+check("发明家工作室：全过后保存按钮可用", await ev(`!([...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("保存我的小发明"))?.disabled)`));
+await ev(`[...document.querySelectorAll(".ws-btn, .btn")].find((b) => b.textContent.includes("保存我的小发明"))?.click()`);
+await sleep(1100);
+check("发明家工作室：保存后出现版本记录", await ev(`document.querySelectorAll(".ws-ver").length >= 1`));
+
+const wsAudit = await ev(`(async () => {
+  const list = await fetch("/api/children/${childId}/projects").then(r => r.json()).then(j => j.data);
+  const tpls = list.map((p) => p.template).sort();
+  const inv = list.find((p) => p.template === "inventor");
+  const full = inv ? await fetch("/api/projects/" + inv.id).then(r => r.json()).then(j => j.data) : null;
+  const paint = list.find((p) => p.template === "paintlab");
+  const paintFull = paint ? await fetch("/api/projects/" + paint.id).then(r => r.json()).then(j => j.data) : null;
+  return {
+    tpls,
+    invDecl: full?.revisions?.[0]?.declaration || "",
+    invRules: full?.data?.rules?.length || 0,
+    paintRevisions: paintFull?.revisions?.length || 0,
+    paintReason: paintFull?.revisions?.[0]?.reason || "",
+  };
+})()`);
+check(
+  "工坊接口能读回三个新模板作品并带声明与多版本",
+  ["inventor", "paintlab", "storyfactory"].every((t) => wsAudit.tpls.includes(t)) && wsAudit.invDecl.includes("本地规则引擎") && wsAudit.invRules === 3 && wsAudit.paintRevisions >= 2 && wsAudit.paintReason.includes("第"),
+  JSON.stringify(wsAudit),
+);
+
 check("浏览器无 console 错误", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | "));
 
 // 清理测试数据

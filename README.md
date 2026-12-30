@@ -84,7 +84,10 @@ npm run dev         # 打开 http://127.0.0.1:5173
 - **提示词工坊**：角色 + 任务 + 细节 + 格式四槽位，实时预览提示词；服务端按规则返回预设结果。
 - **成长激励**：星火与星星规则公开（完成 1 星、预测正确 +1、解释完整 +1），唯一约束防重复发放；6 枚徽章，不排名、不攀比。
 - **错题本**：答错自动收集；展示解析；复练连续 2 次正确标记「已掌握」，再错则重置连续次数；支持按岛筛选。
-- **创作工坊**：三个模板（我的 AI 绘本 / 设计数学小游戏 / 我的英语情景对话）；AI 建议 → 孩子选择、修改、写下理由 → 保存历史版本；自动记录「AI 协作声明」。
+- **创作工坊**：两个部分共六个模板。原有三个（我的 AI 绘本 / 设计数学小游戏 / 我的英语情景对话）不变：AI 建议 → 孩子选择、修改、写下理由 → 保存历史版本；自动记录「AI 协作声明」。新增三个 AI 创造工坊模块，都沿用同一套作品表与历史版本接口（`/api/children/:id/projects`、`/api/projects/:id`），**全部是本地确定性规则 / 模拟，没有调用真实模型，页面与声明里都写明**：
+  - **AI 绘画实验室**（`paintlab`，`web/src/lib/paintLab.ts`）：主体 / 地点 / 风格 / 细节四槽各 4 张词卡，`composePaint` 用固定映射合成一张内联 SVG 画面；改任意一个词卡画面即变；`describePrompt` 把词卡拼成孩子能读懂的「我给 AI 的要求」；`diffPaint` 输出「改动了 风格：蜡笔 → 水彩」清单；右侧把上一版与现在并排对比、可「拿上一版再改改」，另有 3 个可选难度提示。
+  - **AI 故事工厂**（`storyfactory`，`web/src/lib/storyFactory.ts`）：`buildStory` 按主角 / 地点 / 问题 / 结局固定生成四格（开场 → 遇到问题 → 想办法 → 结尾）；逐格可改小标题与正文；`checkStoryLogic` 用 4 条规则检查（空正文、主角换人 / 文字里出现别的主角、前面没找到就用上道具、结尾没解决问题），报出「第几格 + 为什么」，并给「改这一格 / 换一个结局 / 重新生成」；保存时带修改理由与声明「故事骨架由本地规则生成，文字由我自己修改」，历史版本可恢复。
+  - **AI 发明家工作室**（`inventor`，`web/src/lib/inventorStudio.ts`）：2 个选题（垃圾分类助手 / 教室小管家），每个 5 条测试情况；孩子拼最多 3 条「当……就……」规则；`runRules` 先命中的规则生效、都不命中走默认动作；初始给一条错误规则，所以第一次测试**必然出现 ✗**（实际 vs 期望逐条列出）；`suggestNext` 只指「哪条没走对、可以试试改哪里」，不直接给答案；全部 ✓ 后才允许「保存我的小发明」并填写「我改了什么」。
 - **语音朗读**：使用浏览器 `speechSynthesis`，只在孩子主动点击时播放题目 / 英语对话；先做可用性检测，不支持或失败时给出文字提示并可直接看文字继续；家长在成长档案关闭 `readAloud` 后按钮不再出现。
 - **提示词多轮追问**：对话岛提示词积木拼好后可点「再追问一句」的预设选项，小芽按规则表返回追问后的修改结果（不接真实模型、不开放自由输入），追问记录随作答保存。
 - **移动端**：390px 下折叠导航、底部标签栏、两列岛屿卡片、触控友好。
@@ -140,7 +143,7 @@ Vesper Pod(启明舱)/
 │   ├── pages/        Login / Home / Map / Level / Wrong / Report / Workshop / Admin / Teacher / Join / Play / Challenges + challenges/*（六款挑战关页面）
 ├── content/          六岛 JSON（36 关、144 题）与 meta.json（12 项指标）
 ├── scripts/          内容生成、开发模式、演示进度、截图、UI 冒烟
-├── tests/            engine / content / api / speech / teacher / room-join 六组测试
+├── tests/            纯逻辑、内容校验、API 集成、教师端与课堂加入、挑战关、分龄、创造工坊测试
 ├── docs/             截图、功能清单、优化说明、已知问题
 ├── server/data/      SQLite 数据文件（已 gitignore）
 ├── .env.example
@@ -161,7 +164,7 @@ Vesper Pod(启明舱)/
 | 9 种题型 | 10 种（新增 `sim_train` 分类器实验） | 已实现并测试校验 |
 | 图表 Recharts | 原生 SVG 雷达图 + CSS 柱状图 | 主动优化：减少依赖与包体 |
 | 端点清单 | 全部端点已实现（见 `server/src/routes.ts`） | 含额外的 `/api/sim/classifier`、`/api/projects/:id`、`/api/admin/reviews` |
-| 单元 / 集成 / E2E | 83 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟（27 项） | `npm test` 含 API 全流程集成测试 |
+| 单元 / 集成 / E2E | 102 项 `npm test` + `scripts/ui-smoke.mjs` 浏览器冒烟（49 项） | `npm test` 含 API 全流程集成测试 |
 | AI Mock + OpenAI 兼容 | `server/src/ai.ts` | 真实模型需配置 `.env`（见下） |
 
 ### 启用真实模型（可选）
@@ -189,8 +192,8 @@ AI_MAX_RETRIES=1
 
 ```text
 $ npm test
-ℹ tests 83
-ℹ pass 83
+ℹ tests 102
+ℹ pass 102
 ℹ fail 0
 ```
 
@@ -205,6 +208,10 @@ $ npm test
 - `tests/gamesApi.test.ts`：`/api/games/runs`、`/api/games/summary` 上报与汇总、gameId 校验、跨家长越权、删除孩子级联删除、进入家长报告与 CSV。
 - `tests/ageBand.test.ts`：`bandFromGrade`、`normalizeBand`、三阶段字段差异、`hintFor` 三档互不相同且 3–5 示范句 ≤ 20 字、`whyPrompt`/`judgeWhy` 答案正确性。
 - `tests/age-band-api.test.ts`：建孩子带 `ageBand` / 不传按年级推导 / 非法值 400、`PATCH` 改 band、只改年级推导、`map` 与 `report` 带 `ageBand` 与适龄建议、CSV 含阶段列、理由题写入 `whyCount`。
+- `tests/paintLab.test.ts`：四槽词卡数量与 id 唯一、`composePaint` 确定性、任一槽改动都会改画面、`describePrompt` 用词卡中文名、`diffPaint` 只列真正改动的槽位、`normalizePrompt` 兜底。
+- `tests/storyFactory.test.ts`：固定四格结构、4×4×4×4 全部组合生成的故事都通过逻辑检查，以及四条规则（空正文 / 换主角 / 道具没找到就用到 / 结尾没解决）各自的反例、`normalizeFrames` 与 `normalizeSpec` 兜底。
+- `tests/inventorStudio.test.ts`：两选题各 5 条测试、初始规则必然失败、3 条规则内可全过、默认动作与「先写的规则优先」、`suggestNext` 不泄露答案、规则增删改与 3 条上限、`normalizeRules` 过滤非法词卡。
+- `tests/api.test.ts`（新增 `H2`）：`paintlab` / `storyfactory` / `inventor` 三个新模板能 POST 建作品、PATCH 存多版本、GET 读回声明（含「本地规则」字样）并在作品列表里出现。
 
 浏览器冒烟（真实点击完成 `know-l1` 四步并结算 + `/play` 与 6 个挑战关各走一遍）：
 
@@ -217,11 +224,20 @@ $ node scripts/ui-smoke.mjs
 ✓ bridge 失败原因  ✓ fairness 均衡补充 + 正确解释通过  ✓ story 预览新分镜
 ✓ 切到 3–5：显示「建议玩 3–5 分钟」，挑战关有示范提示、无 3 步步骤
 ✓ 切到 9–12：通关后出现「说说你的理由」三选一
+✓ 工坊有六个模板标签（含三个新模块）
+✓ 绘画实验室：标明本地模拟 / 改词卡后预览变化 / 3 个可选难度提示
+✓ 绘画实验室：保存后出现版本记录 / 并排对比 + 改动清单（「改动了 细节：发光 → 下雨」）/ 拿上一版再改改 / 再保存得到第 2 版
+✓ 故事工厂：标明本地模拟生成 / 生成固定四格故事板
+✓ 故事工厂：删掉正文后检查报出第 2 格的问题，给出改这一格 / 换结局 / 重新生成
+✓ 故事工厂：重新生成后检查通过 / 逐格改正文后仍通过 / 保存后出现历史版本与恢复按钮
+✓ 发明家工作室：标明本地规则引擎 / 初始规则首测出现 ✗ / ✗ 给出小芽建议但不给答案
+✓ 发明家工作室：改对 3 条规则后 5 条测试全部 ✓ → 保存按钮可用 → 保存后出现版本记录
+✓ 工坊接口能读回三个新模板作品，带本地模拟声明与多版本
 ✓ 浏览器无 console 错误
-结果：27/27 通过
+结果：49/49 通过
 ```
 
-运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、`/play` 小芽游戏岛、六款挑战关 `16`–`21`、分龄 `22`–`23`、手机端首页）。
+运行截图见 `docs/screenshots/`（登录、首页、地图、训练关、线索热点关、提示词关、多轮追问、错题本、成长报告、创作工坊、内容后台、教师端、学生自助加入、`/play` 小芽游戏岛、六款挑战关 `16`–`21`、分龄 `22`–`23`、创造工坊三个新模块 `24`–`26`、手机端首页）。
 
 ---
 

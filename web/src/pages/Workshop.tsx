@@ -4,12 +4,22 @@ import { useApp } from "../lib/store";
 import { StoryScene } from "../components/Scenes";
 import { CheckIcon, Spark } from "../components/Icons";
 import { ReadButton } from "../components/ReadButton";
+import PaintLabModule from "./workshop/PaintLabModule";
+import StoryFactoryModule from "./workshop/StoryFactoryModule";
+import InventorStudioModule from "./workshop/InventorStudioModule";
+import type { OpenedProject } from "./workshop/workshopApi";
+import "./workshop/workshop.css";
 
 const TEMPLATES: { key: string; name: string; desc: string }[] = [
   { key: "storybook", name: "我的 AI 绘本", desc: "三格分镜，小芽给建议，我来改" },
   { key: "mathgame", name: "设计数学小游戏", desc: "选规则、数量和挑战形式，预览模板" },
   { key: "english", name: "我的英语情景对话", desc: "选场景和角色，练习预设对话" },
+  { key: "paintlab", name: "AI 绘画实验室", desc: "选主体、地点、风格和细节，看画面怎么变（本地模拟）" },
+  { key: "storyfactory", name: "AI 故事工厂", desc: "四格故事板，自己改文字，再检查前后逻辑（本地模拟）" },
+  { key: "inventor", name: "AI 发明家工作室", desc: "拼「当……就……」规则，测试小管家（本地规则引擎）" },
 ];
+
+const MODULE_TEMPLATES = ["paintlab", "storyfactory", "inventor"];
 
 interface ProjectBrief {
   id: number;
@@ -49,6 +59,7 @@ export default function Workshop() {
   const [aiBusy, setAiBusy] = useState(false);
   const [saveBusy, setSaveBusy] = useState(false);
   const [title, setTitle] = useState("小芽的月球快递");
+  const [openedProject, setOpenedProject] = useState<OpenedProject | null>(null);
 
   const loadProjects = useCallback(async () => {
     if (!currentChild) return;
@@ -66,6 +77,7 @@ export default function Workshop() {
   const resetForm = (tpl: string) => {
     setTemplate(tpl);
     setProjectId(null);
+    setOpenedProject(null);
     setSuggestions([]);
     setChosen("");
     setReason("");
@@ -73,6 +85,9 @@ export default function Workshop() {
     if (tpl === "storybook") setTitle("小芽的月球快递");
     if (tpl === "mathgame") setTitle("我的数学小游戏");
     if (tpl === "english") setTitle("我的英语情景对话");
+    if (tpl === "paintlab") setTitle("我的 AI 画作");
+    if (tpl === "storyfactory") setTitle("我的 AI 故事");
+    if (tpl === "inventor") setTitle("我的小发明");
   };
 
   const buildData = () => {
@@ -139,6 +154,17 @@ export default function Workshop() {
       setProjectId(p.id);
       setTemplate(p.template);
       setTitle(p.title);
+      if (MODULE_TEMPLATES.includes(p.template)) {
+        setOpenedProject({
+          id: p.id,
+          template: p.template,
+          title: p.title,
+          data: p.data ?? {},
+          revisions: Array.isArray(p.revisions) ? p.revisions : [],
+        });
+        return;
+      }
+      setOpenedProject(null);
       setRevisions(p.revisions.map((r: any) => ({ revision: r.revision, reason: r.reason, createdAt: r.createdAt })));
       const d = p.data ?? {};
       if (p.template === "storybook") {
@@ -163,6 +189,9 @@ export default function Workshop() {
 
   if (!currentChild) return null;
 
+  const isModule = MODULE_TEMPLATES.includes(template);
+  const moduleKey = `${template}-${openedProject ? openedProject.id : "new"}`;
+
   return (
     <div className="page">
       <div className="page-head">
@@ -184,6 +213,19 @@ export default function Workshop() {
         ))}
       </div>
 
+      {isModule ? (
+        <>
+          {template === "paintlab" && (
+            <PaintLabModule key={moduleKey} childId={currentChild.id} project={openedProject} defaultTitle="我的 AI 画作" onSaved={(id) => { setProjectId(id); void loadProjects(); }} toast={toast} />
+          )}
+          {template === "storyfactory" && (
+            <StoryFactoryModule key={moduleKey} childId={currentChild.id} project={openedProject} defaultTitle="我的 AI 故事" onSaved={(id) => { setProjectId(id); void loadProjects(); }} toast={toast} />
+          )}
+          {template === "inventor" && (
+            <InventorStudioModule key={moduleKey} childId={currentChild.id} project={openedProject} defaultTitle="我的小发明" onSaved={(id) => { setProjectId(id); void loadProjects(); }} toast={toast} />
+          )}
+        </>
+      ) : (
       <div className="create-layout">
         <div className="card create-main">
           {template === "storybook" && (
@@ -362,6 +404,7 @@ export default function Workshop() {
           )}
         </aside>
       </div>
+      )}
 
       <div className="panel projects-panel">
         <div className="panel-head">

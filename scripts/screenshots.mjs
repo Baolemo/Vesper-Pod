@@ -202,6 +202,29 @@ await evaluate(`document.querySelector(".ch-why")?.scrollIntoView({ block: "cent
 await sleep(300);
 await shot("23-band-9-12.png");
 
+// 创客工坊：三个 AI 创造模块（本地确定性模拟，不是真实模型）
+await viewport(1440, 900);
+await goto("/workshop", 1500);
+await evaluate(`[...document.querySelectorAll(".tab-chip")].find((b) => b.textContent.includes("AI 绘画实验室"))?.click()`);
+await sleep(400);
+await evaluate(`[...document.querySelectorAll(".ws-chip")].find((b) => b.textContent === "霓虹")?.click()`);
+await sleep(300);
+await shot("24-paint-lab.png", true);
+await goto("/workshop", 1500);
+await evaluate(`[...document.querySelectorAll(".tab-chip")].find((b) => b.textContent.includes("AI 故事工厂"))?.click()`);
+await sleep(400);
+await evaluate(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("生成故事板"))?.click()`);
+await sleep(500);
+await evaluate(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("检查前后逻辑"))?.click()`);
+await sleep(500);
+await shot("25-story-factory.png", true);
+await goto("/workshop", 1500);
+await evaluate(`[...document.querySelectorAll(".tab-chip")].find((b) => b.textContent.includes("AI 发明家工作室"))?.click()`);
+await sleep(400);
+await evaluate(`[...document.querySelectorAll(".btn")].find((b) => b.textContent.includes("测试我的发明"))?.click()`);
+await sleep(500);
+await shot("26-inventor.png", true);
+
 // 手机端
 await viewport(390, 844, true);
 await goto("/", 1600);

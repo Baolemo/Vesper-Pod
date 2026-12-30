@@ -323,6 +323,66 @@ test("H 创作工坊：Mock 模式创建、修改、保存并重新打开作品"
   assert.equal(other.status, 404);
 });
 
+test("H2 创作工坊：绘画/故事/发明三个新模板能保存版本、写清声明并重新打开", async () => {
+  const paint = await parent.call("POST", `/api/children/${childId}/projects`, {
+    template: "paintlab",
+    title: "我的 AI 画作",
+    data: { prompt: { subject: "xiaoya", place: "garden", style: "crayon", detail: "glow" }, scene: { sky: ["#bfe9ff", "#fff2c7"] }, version: 1 },
+    reason: "保存第 1 版画面",
+    declaration: "画面由本地规则按我选的词卡合成，是我自己选择并修改的。",
+  });
+  assert.equal(paint.status, 201);
+  const paintId = paint.json.data.id;
+
+  const paint2 = await parent.call("PATCH", `/api/projects/${paintId}`, {
+    title: "我的 AI 画作",
+    data: { prompt: { subject: "xiaoya", place: "garden", style: "neon", detail: "rain" }, scene: { sky: ["#bfe9ff", "#fff2c7"] }, version: 2 },
+    reason: "保存第 2 版画面",
+    declaration: "画面由本地规则按我选的词卡合成，是我自己选择并修改的。",
+  });
+  assert.equal(paint2.json.data.revision, 2);
+
+  const paintOpened = await parent.call("GET", `/api/projects/${paintId}`);
+  assert.equal(paintOpened.json.data.template, "paintlab");
+  assert.equal(paintOpened.json.data.revisions.length, 2);
+  assert.equal(paintOpened.json.data.revisions[0].data.prompt.style, "neon");
+  assert.equal(paintOpened.json.data.revisions[0].reason, "保存第 2 版画面");
+  assert.equal(paintOpened.json.data.revisions[1].data.prompt.style, "crayon");
+  assert.ok(paintOpened.json.data.revisions[0].declaration.includes("本地规则"));
+
+  const story = await parent.call("POST", `/api/children/${childId}/projects`, {
+    template: "storyfactory",
+    title: "我的 AI 故事",
+    data: { spec: { hero: "xiaoya", place: "garden", problem: "lost", ending: "grow" }, frames: [{ title: "开场", text: "小芽来到花园。" }] },
+    reason: "我自己改过的故事",
+    declaration: "故事骨架由本地规则生成，文字由我自己修改。",
+  });
+  assert.equal(story.status, 201);
+  const storyOpened = await parent.call("GET", `/api/projects/${story.json.data.id}`);
+  assert.equal(storyOpened.json.data.template, "storyfactory");
+  assert.equal(storyOpened.json.data.data.frames[0].text, "小芽来到花园。");
+  assert.equal(storyOpened.json.data.revisions[0].declaration, "故事骨架由本地规则生成，文字由我自己修改。");
+
+  const inventor = await parent.call("POST", `/api/children/${childId}/projects`, {
+    template: "inventor",
+    title: "我的小发明",
+    data: { topicId: "sorting", rules: [{ when: "是纸、塑料或玻璃", then: "放进可回收桶" }] },
+    reason: "我改好了规则",
+    declaration: "规则是我自己拼出来的，测试结果由本地规则引擎算出，没有用真实模型训练。",
+  });
+  assert.equal(inventor.status, 201);
+  const inventorOpened = await parent.call("GET", `/api/projects/${inventor.json.data.id}`);
+  assert.equal(inventorOpened.json.data.template, "inventor");
+  assert.equal(inventorOpened.json.data.data.rules.length, 1);
+  assert.equal(inventorOpened.json.data.data.topicId, "sorting");
+
+  const list = await parent.call("GET", `/api/children/${childId}/projects`);
+  const templates = list.json.data.map((p: any) => p.template).sort();
+  for (const t of ["inventor", "paintlab", "storyfactory", "storybook"]) {
+    assert.ok(templates.includes(t), `作品列表应当包含 ${t} 模板`);
+  }
+});
+
 test("删除孩子会级联清理其全部数据", async () => {
   const del = await parent.call("DELETE", `/api/children/${child2Id}`);
   assert.equal(del.json.data.deleted, true);
